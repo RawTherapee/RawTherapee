@@ -1212,56 +1212,56 @@ HISTORY_MSG_979;局部 - 對數編碼 亮度 Q
 HISTORY_MSG_980;局部 - 對數編碼 鮮豔度 M
 HISTORY_MSG_981;局部 - 對數編碼 強度
 HISTORY_MSG_982;局部 - 均衡器色相
-HISTORY_MSG_983;局部 - 降噪閾值遮罩高
-HISTORY_MSG_984;局部 - 降噪閾值遮罩低
+HISTORY_MSG_983;局部 - 降噪高閾值遮罩
+HISTORY_MSG_984;局部 - 降噪低閾值遮罩
 HISTORY_MSG_985;局部 - 降噪拉普拉斯
 HISTORY_MSG_986;局部 - 降噪強化
 HISTORY_MSG_987;局部 - GF 恢復閾值
-HISTORY_MSG_988;局部 - GF 閾值遮罩低
-HISTORY_MSG_989;局部 - GF 閾值遮罩高
+HISTORY_MSG_988;局部 - GF 低閾值遮罩
+HISTORY_MSG_989;局部 - GF 高閾值遮罩
 HISTORY_MSG_990;局部 - 降噪恢復閾值
-HISTORY_MSG_991;局部 - 降噪閾值遮罩低
-HISTORY_MSG_992;局部 - 降噪閾值遮罩高
+HISTORY_MSG_991;局部 - 降噪低閾值遮罩
+HISTORY_MSG_992;局部 - 降噪高閾值遮罩
 HISTORY_MSG_993;局部 - 降噪反向演算法
 HISTORY_MSG_994;局部 - GF 反向演算法
 HISTORY_MSG_995;局部 - 降噪衰減
 HISTORY_MSG_996;局部 - 色彩恢復閾值
-HISTORY_MSG_997;局部 - 色彩閾值遮罩低
-HISTORY_MSG_998;局部 - 色彩閾值遮罩高
+HISTORY_MSG_997;局部 - 色彩低閾值遮罩
+HISTORY_MSG_998;局部 - 色彩高閾值遮罩
 HISTORY_MSG_999;局部 - 色彩衰減
 HISTORY_MSG_1000;局部 - 降噪亮度灰階
 HISTORY_MSG_1001;局部 - 對數編碼 恢復閾值
-HISTORY_MSG_1002;局部 - 對數編碼 閾值遮罩低
-HISTORY_MSG_1003;局部 - 對數編碼 閾值遮罩高
+HISTORY_MSG_1002;局部 - 對數編碼 低閾值遮罩
+HISTORY_MSG_1003;局部 - 對數編碼 高閾值遮罩
 HISTORY_MSG_1004;局部 - 對數編碼 衰減
 HISTORY_MSG_1005;局部 - 曝光恢復閾值
-HISTORY_MSG_1006;局部 - 曝光閾值遮罩低
-HISTORY_MSG_1007;局部 - 曝光閾值遮罩高
+HISTORY_MSG_1006;局部 - 曝光低閾值遮罩
+HISTORY_MSG_1007;局部 - 曝光高閾值遮罩
 HISTORY_MSG_1008;局部 - 曝光衰減
 HISTORY_MSG_1009;局部 - 暗部／亮部恢復閾值
-HISTORY_MSG_1010;局部 - 暗部／亮部閾值遮罩低
-HISTORY_MSG_1011;局部 - 暗部／亮部閾值遮罩高
+HISTORY_MSG_1010;局部 - 暗部／亮部低閾值遮罩
+HISTORY_MSG_1011;局部 - 暗部／亮部高閾值遮罩
 HISTORY_MSG_1012;局部 - 暗部／亮部衰減
 HISTORY_MSG_1013;局部 - 自然飽和度 恢復閾值
-HISTORY_MSG_1014;局部 - 自然飽和度 閾值遮罩低
-HISTORY_MSG_1015;局部 - 自然飽和度 閾值遮罩高
+HISTORY_MSG_1014;局部 - 自然飽和度 低閾值遮罩
+HISTORY_MSG_1015;局部 - 自然飽和度 高閾值遮罩
 HISTORY_MSG_1016;局部 - 自然飽和度 衰減
 HISTORY_MSG_1017;局部對比 - 恢復閾值
-HISTORY_MSG_1018;局部對比 - 閾值遮罩低
-HISTORY_MSG_1019;局部對比 - 閾值遮罩高
+HISTORY_MSG_1018;局部對比 - 低閾值遮罩
+HISTORY_MSG_1019;局部對比 - 高閾值遮罩
 HISTORY_MSG_1020;局部對比 - 衰減
 HISTORY_MSG_1021;局部 - 降噪色度灰階
 HISTORY_MSG_1022;局部 - TM 恢復閾值
-HISTORY_MSG_1023;局部 - TM 閾值遮罩低
-HISTORY_MSG_1024;局部 - TM 閾值遮罩高
+HISTORY_MSG_1023;局部 - TM 低閾值遮罩
+HISTORY_MSG_1024;局部 - TM 高閾值遮罩
 HISTORY_MSG_1025;局部 - TM 衰減
 HISTORY_MSG_1026;局部 - CBDL 恢復閾值
-HISTORY_MSG_1027;局部 - CBDL 閾值遮罩低
-HISTORY_MSG_1028;局部 - CBDL 閾值遮罩高
+HISTORY_MSG_1027;局部 - CBDL 低閾值遮罩
+HISTORY_MSG_1028;局部 - CBDL 高閾值遮罩
 HISTORY_MSG_1029;局部 - CBDL 衰減
 HISTORY_MSG_1030;局部 - Retinex 恢復閾值
-HISTORY_MSG_1031;局部 - Retinex 閾值遮罩低
-HISTORY_MSG_1032;局部 - Retinex 閾值遮罩高
+HISTORY_MSG_1031;局部 - Retinex 低閾值遮罩
+HISTORY_MSG_1032;局部 - Retinex 高閾值遮罩
 HISTORY_MSG_1033;局部 - Retinex 衰減
 HISTORY_MSG_1034;局部 - Nlmeans - 強度
 HISTORY_MSG_1035;局部 - Nlmeans - 細節
@@ -3341,7 +3341,7 @@ TP_LOCALLAB_DENOIWAVLUM;小波：亮度
 TP_LOCALLAB_DENOI_EXP;降噪
 TP_LOCALLAB_DENOI_MASK;降噪對比遮罩
 TP_LOCALLAB_DENOI_TOOLTIP;此模組可單獨用於降噪（在處理流程末端），或搭配「細節」標籤中的降噪模組一併使用（後者在流程起始處運作）。\n範圍允許您依色彩（ΔE）區分作用範圍。\n最小點尺寸：128x128。
-TP_LOCALLAB_DENORADIUS_TOOLTIP;允許您根據影像細節與均勻背景來區分降噪作用。\n最終效果是降噪與「對比閾值」所建立遮罩的綜合結果。\n對雜訊極多的影像，您可降低遮罩雜訊。\n您也可以使用「均衡器雜訊遮罩」曲線進一步區分作用範圍。\n平坦區與結構區的比例可讓您調整兩者之間的作用修正。\n\n對於雜訊多的 RAW 格式影像，建議使用「銳化前降噪」與「銳化後降噪」功能，以獲得更有效的遮罩作用。
+TP_LOCALLAB_DENORADIUS_TOOLTIP;可讓您依據影像細節與均勻背景來區分降噪作用。\n最終作用會結合降噪與「對比度閾值」建立的遮罩效果。\n在雜訊很多的影像上，您可以降低遮罩雜訊；也能透過「均衡器降噪遮罩」曲線進一步區分作用。\n平坦區與結構區的比例可用來調整兩者之間的降噪作用。\n\n針對高雜訊影像與 Raw 格式，建議使用「預銳化降噪」與「後銳化降噪」功能，以獲得更有效的遮罩作用。
 TP_LOCALLAB_DEPTH;深度
 TP_LOCALLAB_DETAIL;局部對比
 TP_LOCALLAB_DETAILFRA;邊緣偵測 - DCT
@@ -3454,7 +3454,7 @@ TP_LOCALLAB_GHSMAT5;Cat16（RGB 和諧）
 TP_LOCALLAB_GHSMATO;無（中性）
 TP_LOCALLAB_GHSMAXRGB;RGB 最大值與 3 個標準差：最大值=%1 3S=%2
 TP_LOCALLAB_GHSMAXRGBNO;---
-TP_LOCALLAB_GHSMAXRGB_TOOLTIP;此功能可讓您預覽所做的變更。影響最大的主要設定為「延伸係數 (D)」和「局部強度 (b)」。\n\n試著使「估計中間灰」的數值接近或低於 0.18（依個人喜好），但這並非強制要求，因為後續還有其他處理步驟。\n\n「RGB 最大值」對應資料的最大值，可能僅影響少數像素；「3 Sigmas」對應真正具顯著性資料的上限。您可以調整所有 GHS 設定，但特別建議調整「保護亮部 (HP)」和「亮部衰減」，以盡可能避免其超過 1 的數值。\n\nGHS 的目的並非產生完美的影像，而是在為影像保留一定的調整空間，以便進行後續處理。
+TP_LOCALLAB_GHSMAXRGB_TOOLTIP;此功能可讓您預覽所做的變更。影響最大的主要設定為「延伸係數 (D)」和「局部強度 (b)」。\n\n試著使「估計中間灰」的數值接近或低於 0.18（依個人喜好），但這並非強制要求，因為後續還有其他處理步驟。\n\n「RGB 最大值」對應資料的最大值，可能僅影響少數像素；「3 Sigmas」對應真正具顯著性資料的上限。您可以調整所有 GHS 設定，但特別建議調整「保護亮部 (HP)」和「亮部衰減」，以盡可能避免其超過 1 的數值。\n\nGHS 的目的並非產生完美影像，而是為後續處理預備影像，同時保留一些調整空間。
 TP_LOCALLAB_GHSMIDGREY;估計中間灰=%1
 TP_LOCALLAB_GHSMIDGREYNO;---
 TP_LOCALLAB_GHSRGBLUM;RGB 亮度
@@ -3516,7 +3516,7 @@ TP_LOCALLAB_GRADSTRHUE2;色相漸層強度
 TP_LOCALLAB_GRADSTRHUE_TOOLTIP;調整色相漸層強度。
 TP_LOCALLAB_GRADSTRLUM;亮度漸層強度
 TP_LOCALLAB_GRADWAV;漸層層級
-TP_LOCALLAB_GRADWAV_TOOLTIP;控制小波層級 3 及更高層級的「局部對比」調整強度。當「小波級別閾值調整器」右上角數值至少為 6 時發揮完整效果；數值為 4 與 5 時發揮一半效果；數值為 3 或更低時則無效
+TP_LOCALLAB_GRADWAV_TOOLTIP;控制小波層級 3 及更高層級的「局部對比」調整強度。當「小波層級閾值調整器」右上角數值至少為 6 時發揮完整效果；數值為 4 與 5 時發揮一半效果；數值為 3 或更低時則無效
 TP_LOCALLAB_GRAINFRA;底片顆粒 1:1
 TP_LOCALLAB_GRAINFRA2;粗糙度
 TP_LOCALLAB_GRAIN_TOOLTIP;為影像加入底片風格顆粒。
@@ -3682,7 +3682,7 @@ TP_LOCALLAB_MASK2;對比曲線
 TP_LOCALLAB_MASKCOM;共用色彩遮罩
 TP_LOCALLAB_MASKCOM_TOOLNAME;共用色彩遮罩
 TP_LOCALLAB_MASKCOM_TOOLTIP;這是一個獨立工具。\n可根據範圍調整影像的外觀（色度、亮度、對比度）與紋理。
-TP_LOCALLAB_MASKCURVE_TOOLTIP;這 3 條曲線預設均設為 1（最大值）：\nC=f(C) 彩度隨色度變化。您可以降低彩度以改善選取範圍。將此曲線設為接近零（搭配較低的 C 值以啟用曲線），即可在反轉模式下降低背景飽和度。\nL=f(L) 亮度隨亮度變化，因此您可以降低明度以改善選取範圍。\nL 與 C = f(H) 亮度與彩度隨色相變化，因此您可以降低亮度與彩度以改善選取範圍。
+TP_LOCALLAB_MASKCURVE_TOOLTIP;這 3 條曲線預設均設為 1（最大值）：\nC=f(C) 彩度隨色度變化。您可以降低彩度以改善選取範圍。將此曲線設為接近零（搭配較低的 C 值以啟用曲線），即可在反轉模式下降低背景飽和度。\nL=f(L) 亮度隨亮度變化，因此您可以降低亮度以改善選取範圍。\nL 與 C = f(H) 亮度與彩度隨色相變化，因此您可以降低亮度與彩度以改善選取範圍。
 TP_LOCALLAB_MASKDDECAY;衰減強度
 TP_LOCALLAB_MASKDECAY_TOOLTIP;控制遮罩灰階的衰減速率。\n衰減 = 1 為線性；衰減 > 1 為較銳利的拋物線過渡；衰減 < 1 為較平緩的過渡。
 TP_LOCALLAB_MASKDEINV_TOOLTIP;反轉演算法解讀遮罩的方式。\n勾選後，黑色與非常明亮的區域會降低。
@@ -3708,9 +3708,9 @@ TP_LOCALLAB_MASKLCTHRMID;中間調區域亮度降噪
 TP_LOCALLAB_MASKLCTHRMIDCH;中間調區域彩度降噪
 TP_LOCALLAB_MASKLC_TOOLTIP;由小波亮度使用。\n此功能可讓您根據 L(L) 或 LC(H) 遮罩（遮罩與修改）中包含的影像亮度資訊，針對性地進行降噪。\n 必須啟用 L(L) 遮罩或 LC(H) 遮罩才能使用此功能。\n 「暗部區域亮度閾值」：若「加強暗部與亮部區域降噪」> 1，降噪效果將從閾值設定處的 0% 逐漸增加至最大黑色值（由遮罩決定）處的 100%。\n 「明亮區域亮度閾值」：降噪效果從閾值設定處的 100% 逐漸降低至最大白色值（由遮罩決定）處的 0%。\n 在兩個閾值之間的區域，降噪設定不受遮罩影響。
 TP_LOCALLAB_MASKLNOISELOW;加強暗部／亮部區域
-TP_LOCALLAB_MASKLOWTHRESCB_TOOLTIP;暗調上限，低於此值時，CBDL 參數（僅亮度）將逐漸恢復至受 CBDL 設定修改前的原始數值。\n 您可以使用「遮罩與修改」中的特定工具來變更灰階：「平滑半徑」、伽瑪與斜率、「對比度曲線」。\n 在遮罩上使用「可鎖定色彩選取器」以查看哪些區域會受到影響。請務必在設定中將「背景色彩遮罩」設為 0。
+TP_LOCALLAB_MASKLOWTHRESCB_TOOLTIP;暗調下限，低於此值時，CBDL 參數（僅亮度）將逐漸恢復至受 CBDL 設定修改前的原始數值。\n 您可以使用「遮罩與修改」中的特定工具來變更灰階：「平滑半徑」、伽瑪與斜率、「對比度曲線」。\n 在遮罩上使用「可鎖定色彩選取器」以查看哪些區域會受到影響。請務必在設定中將「背景色彩遮罩」設為 0。
 TP_LOCALLAB_MASKLOWTHRESC_TOOLTIP;暗調下限，低於此限後參數將逐漸恢復至「色彩與光線」設定修改前的原始值。\n 您可以使用「遮罩與修改」中的某些工具來變更灰階：「結構遮罩」、「模糊遮罩」、「平滑半徑」、伽瑪與斜率、「對比曲線」、「局部對比」（小波）。\n 在遮罩上使用「可鎖定色彩選取器」，以查看哪些區域將受到影響。請確保在設定中將「背景色彩遮罩」設為 0。
-TP_LOCALLAB_MASKLOWTHRESD_TOOLTIP;降噪效果從閾值設定處的 0% 逐漸增加至遮罩判定的最黑值（由遮罩決定）處的 100%。\n 您可以使用「遮罩與修改」中的某些工具來變更灰階：「結構遮罩」、「平滑半徑」、伽瑪與斜率、「對比曲線」、「局部對比」（小波）。\n 在遮罩上使用「可鎖定色彩選取器」，以查看哪些區域將受到影響。請確保在設定中將「背景色彩遮罩」設為 0。
+TP_LOCALLAB_MASKLOWTHRESD_TOOLTIP;降噪效果從閾值設定處的 0% 逐漸增加至遮罩判定的最黑值處的 100%。\n 您可以使用「遮罩與修改」中的某些工具來變更灰階：「結構遮罩」、「平滑半徑」、伽瑪與斜率、「對比曲線」、「局部對比」（小波）。\n 在遮罩上使用「可鎖定色彩選取器」，以查看哪些區域將受到影響。請確保在設定中將「背景色彩遮罩」設為 0。
 TP_LOCALLAB_MASKLOWTHRESE_TOOLTIP;暗調下限，低於此限後參數將逐漸恢復至「動態範圍與曝光」設定修改前的原始值。\n 您可以使用「遮罩與修改」中的某些工具來變更灰階：「平滑半徑」、伽瑪與斜率、「對比曲線」。\n 在遮罩上使用「可鎖定色彩選取器」，以查看哪些區域將受到影響。請確保在設定中將「背景色彩遮罩」設為 0。
 TP_LOCALLAB_MASKLOWTHRESL_TOOLTIP;暗調下限，低於此限後參數將逐漸恢復至對數編碼設定修改前的原始值。\n 您可以使用「遮罩與修改」中的某些工具來變更灰階：「平滑半徑」、「對比曲線」。\n 在遮罩上使用「可鎖定色彩選取器」，以查看哪些區域將受到影響。請確保在設定中將「背景色彩遮罩」設為 0。
 TP_LOCALLAB_MASKLOWTHRESRETI_TOOLTIP;暗調下限，低於此限後 Retinex（僅亮度）參數將逐漸恢復至 Retinex 設定修改前的原始值。\n 您可以使用「遮罩與修改」中的某些工具來變更灰階：「平滑半徑」、伽瑪與斜率、「對比曲線」。\n 在遮罩上使用「可鎖定色彩選取器」，以查看哪些區域將受到影響。請確保在設定中將「背景色彩遮罩」設為 0。
@@ -3898,7 +3898,7 @@ TP_LOCALLAB_RET_TOOLNAME;去霾與 Retinex
 TP_LOCALLAB_REWEI;重新加權迭代
 TP_LOCALLAB_RGB;RGB 色調曲線
 TP_LOCALLAB_RGBCURVE_TOOLTIP;在 RGB 模式下有 4 種選擇：標準、加權標準、亮度與類底片。
-TP_LOCALLAB_RGBMAXDATA_TOOLTIP;顯示最大 RGB 數值與飽和度，可用於判斷是否有色彩超出色域。「最終最大 RGB」與「最終飽和度最大值」大於 1 的數值一律表示超出色域的色彩；小於 1 的數值則無法定論，因為取決於亮度等其他因素。此檢查會在工具最後階段執行，並考量目前定位點之前套用的所有調整，但不包含流程後續的調整，例如「抽象描述檔」或「色彩外觀與照明」。\n\n最大 RGB 數值與飽和度反映套用「增益 (Ev)」及「色域壓縮（目標色域與次方）」調整後的影像狀態，數值會以工作描述檔的線性空間顯示。\n\n僅在啟用「目標色域」或「增益 (Ev)」不等於 0 時顯示資料。
+TP_LOCALLAB_RGBMAXDATA_TOOLTIP;顯示「最終最大 RGB 最大值」與「最終飽和度最大值」，可用於判斷是否有色彩超出色域。「最終最大 RGB 最大值」與「最終飽和度最大值」大於 1 的數值一律表示超出色域的色彩；小於 1 的數值則無法定論，因為取決於亮度等其他因素。此檢查會在工具最後階段執行，並考量目前定位點之前套用的所有調整，但不包含流程後續的調整，例如「抽象描述檔」或「色彩外觀與照明」。\n\n最大 RGB 數值與飽和度反映套用「增益 (Ev)」及「色域壓縮（目標色域與次方）」調整後的影像狀態，數值會以工作描述檔的線性空間顯示。\n\n僅在啟用「目標色域」或「增益 (Ev)」不等於 0 時顯示資料。
 TP_LOCALLAB_ROW_NVIS;不可見
 TP_LOCALLAB_ROW_VIS;可見
 TP_LOCALLAB_RSTPROTECT_TOOLTIP;紅色與膚色保護會影響飽和度、彩度與鮮豔度滑桿。
@@ -4665,9 +4665,9 @@ TP_WAVELET_LARGEST;最粗層級
 TP_WAVELET_LEVCH;彩度
 TP_WAVELET_LEVDEN;層級 5-6 降噪
 TP_WAVELET_LEVDIR_ALL;所有層級，所有方向
-TP_WAVELET_LEVDIR_INF;包含所選層級在內的較細的細節層級（包含所選層級）
+TP_WAVELET_LEVDIR_INF;較細的細節層級（包含所選層級）
 TP_WAVELET_LEVDIR_ONE;單一層級
-TP_WAVELET_LEVDIR_SUP;不包含所選層級的較粗的細節層級（不含所選層級）
+TP_WAVELET_LEVDIR_SUP;較粗的細節層級（不含所選層級）
 TP_WAVELET_LEVELHIGH;半徑 5-6
 TP_WAVELET_LEVELLOW;半徑 1-4
 TP_WAVELET_LEVELS;小波層級
@@ -4844,7 +4844,7 @@ TP_WBALANCE_ITCWCUSTOM_TOOLTIP;允許您使用自訂的「色溫」與「綠色�
 TP_WBALANCE_ITCWFORCED_TOOLTIP;在預設情況下（未勾選核取方塊），取樣期間掃描到的資料會轉換回最通用的 sRGB 描述檔，無論是使用 Colorchecker24 校準 DCP 或 ICC 描述檔，或是用於網頁瀏覽皆十分普遍。\n 若您處理的是極高色域的影像（例如某些花卉、人造色彩），則可能需要使用整個 CIExy 色度圖，此時使用的描述檔將為 ACESP0。在第二種情況下，演算法內部可運用的色彩數量將會更為龐大。
 TP_WBALANCE_ITCWGREEN;綠色細化
 TP_WBALANCE_ITCWGREEN_TOOLTIP;允許您變更「色調」（綠色），此值將作為演算法啟動時的參考基準。其對綠色的作用，與「AWB 色溫偏移」對色溫的作用大致相同。\n整個演算法將重新計算。
-TP_WBALANCE_ITCWPRIM_TOOLTIP;可讓您選擇影像取樣方式。\n「接近完整 CIE 色度圖」幾乎使用感光元件上的原始資料，可能包含虛構色。\n「相機 XYZ 矩陣」－使用直接衍生自色彩矩陣的矩陣。\n「中等取樣」（預設）－接近 Pointer 色域：大體上對應大多數常見的人類視覺情況。\n另一個選項「低取樣並忽略相機設定」可讓您隔離影像中的高色域部分，並在某些情況下（色調 > 0.8 等）強制演算法忽略相機設定。這顯然會對結果產生影響。\n\n此取樣僅會影響通道乘數，與「工作色彩設定檔」無關，也不會修改影像的色域。
+TP_WBALANCE_ITCWPRIM_TOOLTIP;可讓您選擇影像取樣方式。\n「接近完整 CIE 色度圖」幾乎使用感光元件上的原始資料，可能包含虛色。\n「相機 XYZ 矩陣」－使用直接衍生自色彩矩陣的矩陣。\n「中等取樣」（預設）－接近 Pointer 色域：大體上對應大多數常見的人類視覺情況。\n另一個選項「低取樣並忽略相機設定」可讓您隔離影像中的高色域部分，並在某些情況下（色調 > 0.8 等）強制演算法忽略相機設定。這顯然會對結果產生影響。\n\n此取樣僅會影響通道乘數，與「工作色彩設定檔」無關，也不會修改影像的色域。
 TP_WBALANCE_ITCWSAMPLING_TOOLTIP;允許您使用舊版取樣演算法，以確保與 5.9 版本的更佳相容性。您必須啟用觀測者 10°（預設值）。
 TP_WBALANCE_JUDGEIII;JudgeIII
 TP_WBALANCE_LABEL;白平衡
