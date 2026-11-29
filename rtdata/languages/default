@@ -1546,25 +1546,15 @@ HISTORY_MSG_LOCAL_CIE_BLUYL;Local - CIECAM - Blue Y
 HISTORY_MSG_LOCAL_CIE_BRICOMP;Local - CIECAM - Brightness compression
 HISTORY_MSG_LOCAL_CIE_BRICOMPTH;Local - CIECAM - Brightness compression threshold
 HISTORY_MSG_LOCAL_CIE_BWCIE;Local - CIECAM - Black and white
-HISTORY_MSG_LOCAL_CIE_GAMGAIN;Local - CIECAM - Gain
-HISTORY_MSG_LOCAL_CIE_GAMPOWER;Local - CIECAM - Power
-HISTORY_MSG_LOCAL_CIE_GAMLIST;Local - CIECAM - Target Gamut
 HISTORY_MSG_LOCAL_CIE_CAT;Local - Matrix adaptation
-HISTORY_MSG_LOCAL_CIE_RGB_BRIGHTHRES;Local - CIECAM - Brightness curves threshold
-HISTORY_MSG_LOCAL_CIE_RGB_COLORHRED;Local - CIECAM - Hue red
-HISTORY_MSG_LOCAL_CIE_RGB_SCHROMARED;Local - CIECAM - Sat red
-HISTORY_MSG_LOCAL_CIE_RGB_SHAPERED;Local - CIECAM - Brightness red
-HISTORY_MSG_LOCAL_CIE_RGB_COLORHGREEN;Local - CIECAM - Hue green
-HISTORY_MSG_LOCAL_CIE_RGB_SCHROMAGREEN;Local - CIECAM - Sat green
-HISTORY_MSG_LOCAL_CIE_RGB_SHAPEGREEN;Local - CIECAM - Brightness green
-HISTORY_MSG_LOCAL_CIE_RGB_COLORHBLUE;Local - CIECAM - Hue blue
-HISTORY_MSG_LOCAL_CIE_RGB_SCHROMABLUE;Local - CIECAM - Sat blue
-HISTORY_MSG_LOCAL_CIE_RGB_SHAPEBLUE;Local - CIECAM - Brightness blue
 HISTORY_MSG_LOCAL_CIE_CONTSIG;Local CIECAM - Sigmoid contrast
 HISTORY_MSG_LOCAL_CIE_DETAILJZ;Local - JzCzHz - Local contrast
 HISTORY_MSG_LOCAL_CIE_ENAMASKALL;Local - CIECAM - All mask tools
 HISTORY_MSG_LOCAL_CIE_EXPPRECAM;Local - CIECAM - Pre-Cam
 HISTORY_MSG_LOCAL_CIE_GAM;Local - CIECAM - Gamma
+HISTORY_MSG_LOCAL_CIE_GAMGAIN;Local - CIECAM - Gain
+HISTORY_MSG_LOCAL_CIE_GAMLIST;Local - CIECAM - Target Gamut
+HISTORY_MSG_LOCAL_CIE_GAMPOWER;Local - CIECAM - Power
 HISTORY_MSG_LOCAL_CIE_GAMUTCIE;Local - CIECAM - Gamut
 HISTORY_MSG_LOCAL_CIE_GREXL;Local - CIECAM - Green X
 HISTORY_MSG_LOCAL_CIE_GREYL;Local - CIECAM - Green Y
@@ -1577,6 +1567,16 @@ HISTORY_MSG_LOCAL_CIE_PRIM;Local - CIECAM - TRC primaries
 HISTORY_MSG_LOCAL_CIE_REDXL;Local - CIECAM - Red X
 HISTORY_MSG_LOCAL_CIE_REDYL;Local - CIECAM - Red Y
 HISTORY_MSG_LOCAL_CIE_REFI;Local - CIECAM - Refinement colors
+HISTORY_MSG_LOCAL_CIE_RGB_BRIGHTHRES;Local - CIECAM - Brightness curves threshold
+HISTORY_MSG_LOCAL_CIE_RGB_COLORHBLUE;Local - CIECAM - Hue blue
+HISTORY_MSG_LOCAL_CIE_RGB_COLORHGREEN;Local - CIECAM - Hue green
+HISTORY_MSG_LOCAL_CIE_RGB_COLORHRED;Local - CIECAM - Hue red
+HISTORY_MSG_LOCAL_CIE_RGB_SCHROMABLUE;Local - CIECAM - Sat blue
+HISTORY_MSG_LOCAL_CIE_RGB_SCHROMAGREEN;Local - CIECAM - Sat green
+HISTORY_MSG_LOCAL_CIE_RGB_SCHROMARED;Local - CIECAM - Sat red
+HISTORY_MSG_LOCAL_CIE_RGB_SHAPEBLUE;Local - CIECAM - Brightness blue
+HISTORY_MSG_LOCAL_CIE_RGB_SHAPEGREEN;Local - CIECAM - Brightness green
+HISTORY_MSG_LOCAL_CIE_RGB_SHAPERED;Local - CIECAM - Brightness red
 HISTORY_MSG_LOCAL_CIE_SAT;Local - CIECAM - Saturation
 HISTORY_MSG_LOCAL_CIE_SATCIE;Local - CIECAM - Saturation control
 HISTORY_MSG_LOCAL_CIE_SHIFTXL;Local - CIECAM - Shift x
@@ -1592,9 +1592,9 @@ HISTORY_MSG_LOCAL_CIE_SLOPESMOG;Local - CIECAM - Green balance
 HISTORY_MSG_LOCAL_CIE_SLOPESMOQ;Local - CIECAM - Gray balance
 HISTORY_MSG_LOCAL_CIE_SLOPESMOR;Local - CIECAM - Red balance
 HISTORY_MSG_LOCAL_CIE_SMOOTH;Local - CIECAM - Scale Yb scene
+HISTORY_MSG_LOCAL_CIE_SMOOTHINV;Local - CIECAM - Inverse color
 HISTORY_MSG_LOCAL_CIE_SMOOTHJCIE;Local - CIECAM - Smooth
 HISTORY_MSG_LOCAL_CIE_SMOOTHLNK;Local - CIECAM - Link R G B
-HISTORY_MSG_LOCAL_CIE_SMOOTHINV;Local - CIECAM - Inverse color
 HISTORY_MSG_LOCAL_CIE_SMOOTHMET;Local - CIECAM - Smooth lights method
 HISTORY_MSG_LOCAL_CIE_SMOOTHTH;Local CIECAM - Attenuation threshold
 HISTORY_MSG_LOCAL_CIE_SMOOTHTHTRC;Local CIECAM - Highlight attenuation threshold
@@ -2535,11 +2535,10 @@ TP_COLORAPP_BADPIXSL;Hot/bad pixel filter
 TP_COLORAPP_BADPIXSL_TOOLTIP;Suppression of hot/bad (brightly colored) pixels.\n0 = No effect\n1 = Median\n2 = Gaussian.\nAlternatively, adjust the image to avoid very dark shadows.\n\nThese artifacts are due to limitations of CIECAM02.
 TP_COLORAPP_BRIGHT;Brightness (Q)
 TP_COLORAPP_BRIGHTHRES;Brightness curves threshold
-TP_COLORAPP_BRIGHT_TOOLTIP;CIECAM brightness closely follows human perception of the amount of light. It is not exactly the same as L*a*b* and RGB brightness.
-TP_COLORAPP_BRIGHT_CUR_RED;Brightness - red
-TP_COLORAPP_BRIGHT_CUR_GREEN;Brightness - green
 TP_COLORAPP_BRIGHT_CUR_BLUE;Brightness - blue
-TP_COLORAPP_BRIGHT_TOOLTIP;Brightness in CIECAM is the amount of perceived light emanating from a stimulus. It differs from L*a*b* and RGB brightness.
+TP_COLORAPP_BRIGHT_CUR_GREEN;Brightness - green
+TP_COLORAPP_BRIGHT_CUR_RED;Brightness - red
+TP_COLORAPP_BRIGHT_TOOLTIP;CIECAM brightness closely follows human perception of the amount of light. It is not exactly the same as L*a*b* and RGB brightness.
 TP_COLORAPP_CAT02ADAPTATION_TOOLTIP;When setting manually, values above 65 are recommended.
 TP_COLORAPP_CATCLASSIC;Classic
 TP_COLORAPP_CATMET_TOOLTIP;Classic - traditional CIECAM operation. The chromatic adaptation transforms are applied separately on 'Scene conditions' and basic illuminant on the one hand, and on basic illuminant and 'Viewing conditions' on the other.\n\nSymmetric – The chromatic adaptation is based on the white balance. The 'Scene conditions', 'Image adjustments' and 'Viewing conditions' settings are neutralized.\n\nMixed – Same as the 'Classic' option but in this case, the chromatic adaptation is based on the white balance.
@@ -2606,7 +2605,6 @@ TP_COLORAPP_MODELCAT_TOOLTIP;Allows you to choose between CAM02 or CAM16.\nCAM02
 TP_COLORAPP_MODEL_TOOLTIP;White-Point Model.\n\n<b>WB [RT] + [output]</b>: RT's white balance is used for the scene, CIECAM is set to D50, and the output device's white balance is set in Viewing Conditions.\n\n<b>WB [RT+CAT02/16] + [output]</b>: RT's white balance settings are used by CAT02 and the output device's white balance is set in Viewing Conditions.\n\n<b>Free temp + tint + CAT02/16 + [output]:</b> temp and tint are selected by the user, the output device's white balance is set in Viewing Conditions.
 TP_COLORAPP_NEUTRAL;Reset
 TP_COLORAPP_NEUTRAL_TOOLTIP;Reset all sliders checkbox and curves to their default values.
-TP_COLORAPP_LABEL_RGB;Red Green Blue
 TP_COLORAPP_RGB_TOOLTIP;'Red Green Blue' allows you to either:\n* Correct any color deviations due to either: gamut overshoot following various adjustments in the process, or poor white balance.\n* Achieve a better balance of colors and luminances to satisfy your preferences.\n* Film Simulation.\n\nThe system operates after the first process (Scene) which converts the 'Working profile' data into that of 'CAM16'. At this stage, the J, Q, C, s, M, h data take into account the physiological aspects considered by CIECAM, and a chromatic adaptation is performed.\n\n For each main color of CIECAM ac-bc [chroma based] hue plane - Red, Green, Blue - you can perform a slight hue (h) rotation in degrees (sliders) , adjust the saturation (s) as a percentage (sliders) , and adjust brightness (Q) (curves). The ‘Threshold Brightness Curves’ aims to limit artifacts due to variations in color differences.\n\n As a general rule, small adjustments are sufficient: 1° to 3° for hue rotations (h), 5 to 10% more or less for saturation (s), very limited variations in brightness (Q). Of course, if you are looking for special effects, such as simulating a film, the settings can be more pronounced.\n\n These adjustments are made just before the other CIECAM adjustments: Lightness (J), Brightness (Q), Chroma (C), Saturation (s), Colorfulness (M), hue (h), contrast (J), contrast (Q) and curves and are added to them. \n\n Next, the third process converts the data from the 'CAM16' color space to the 'Working profile', taking into account the Viewing conditions. Color adaptation is then performed.\n\n These hue, saturation and brightness adjustments do not use primaries. They are based on the principle of CAM (Color Appearance Models) in 3 processes.
 TP_COLORAPP_RSTPRO;Red & skin-tones protection
 TP_COLORAPP_RSTPRO_TOOLTIP;Red &amp; skin-tones protection affects both sliders and curves.
@@ -3236,8 +3234,6 @@ TP_LOCALLAB_CHROMASK_TOOLTIP;Changes the chroma of the mask if one exists (i.e. 
 TP_LOCALLAB_CHROML;Chroma (C)
 TP_LOCALLAB_CHRRT;Chroma
 TP_LOCALLAB_CIE;Color Appearance (CAM16 & JzCzHz)
-TP_LOCALLAB_CIE_FINALRGB;Final max RGB: %1
-TP_LOCALLAB_CIE_FINALSAT;Final max saturation: %1
 TP_LOCALLAB_CIEC;Use CIECAM environment parameters
 TP_LOCALLAB_CIECAMLOG_TOOLTIP;This module is based on the CIECAM Color Appearance model which was designed to better simulate how human vision perceives colors under different lighting conditions.\nThe first CIECAM process 'Scene conditions' is carried out by Log encoding, it also uses 'Absolute luminance' at the time of shooting.\nThe second CIECAM process 'Image adjustments' is simplified and uses only 3 variables (local contrast, contrast J, saturation s).\nThe third CIECAM process 'Viewing conditions' adapts the output to the intended viewing conditions (monitor, TV, projector, printer, etc.) so that the chromatic and contrast appearance is preserved across the display environment.
 TP_LOCALLAB_CIECOLORFRA;Color
@@ -3252,6 +3248,8 @@ TP_LOCALLAB_CIEMODE_TOOLTIP;In Default mode, CIECAM is added at the end of the p
 TP_LOCALLAB_CIEMODE_WAV;Wavelet
 TP_LOCALLAB_CIEREDGREENBLUE_FRAME;Red Green Blue
 TP_LOCALLAB_CIETOOLEXP;Curves
+TP_LOCALLAB_CIE_FINALRGB;Final max RGB: %1
+TP_LOCALLAB_CIE_FINALSAT;Final max saturation: %1
 TP_LOCALLAB_CIE_SMOOTHFRAME;Highlight Attenuation & Levels
 TP_LOCALLAB_CIE_SMOOTHFRAME12;Tone Mapping Operators
 TP_LOCALLAB_CIE_SMOOTH_EV;Ev based
@@ -3429,9 +3427,9 @@ TP_LOCALLAB_GAMMASKCOL;Gamma
 TP_LOCALLAB_GAMMASK_TOOLTIP;Adjusting Gamma and Slope can provide a soft and artifact-free transformation of the mask by progressively modifying 'L' to avoid any discontinuities.
 TP_LOCALLAB_GAMSH;Gamma
 TP_LOCALLAB_GAMUTLABRELA;Lab
-TP_LOCALLAB_GAMUTW_TOOLTIP; Placed at the end of Selective Editing > Color Appearance (CAM16 & JzCzHz), compresses the colors into the chosen profile. It is applied after all previous spots and the other adjustments in this tool.\n\nOutput gamut compression is much simpler than input gamut compression. Colors near the output stage of processing are rarely outside the working profile. A reduced set of adjustments is sufficient.\n\nOften, there is little to no change to the image when using Gamut Compression. This is because it does not convert the color profile, but compresses colors to fit the target gamut. Adjustments applied before compression usually keep colors in the target gamut. The effect is visible on LEDs and vibrant flowers. On normal landscapes and portraits, there is often no change.
 TP_LOCALLAB_GAMUTMUNSELL;Munsell only
 TP_LOCALLAB_GAMUTNON;None
+TP_LOCALLAB_GAMUTW_TOOLTIP; Placed at the end of Selective Editing > Color Appearance (CAM16 & JzCzHz), compresses the colors into the chosen profile. It is applied after all previous spots and the other adjustments in this tool.\n\nOutput gamut compression is much simpler than input gamut compression. Colors near the output stage of processing are rarely outside the working profile. A reduced set of adjustments is sufficient.\n\nOften, there is little to no change to the image when using Gamut Compression. This is because it does not convert the color profile, but compresses colors to fit the target gamut. Adjustments applied before compression usually keep colors in the target gamut. The effect is visible on LEDs and vibrant flowers. On normal landscapes and portraits, there is often no change.
 TP_LOCALLAB_GAMUTXYZABSO;XYZ Absolute
 TP_LOCALLAB_GAMUTXYZRELA;XYZ Relative
 TP_LOCALLAB_GAMW;Gamma (wavelet pyramids)
