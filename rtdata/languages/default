@@ -1087,8 +1087,8 @@ HISTORY_MSG_849;Local - Log encoding Source auto
 HISTORY_MSG_850;Local - Log encoding B_Ev
 HISTORY_MSG_851;Local - Log encoding W_Ev
 HISTORY_MSG_852;Local - Log encoding Target
-HISTORY_MSG_853;Local - Log encodind loc contrast
-HISTORY_MSG_854;Local - Log encodind Scope
+HISTORY_MSG_853;Local - Log encoding loc contrast
+HISTORY_MSG_854;Local - Log encoding Scope
 HISTORY_MSG_855;Local - Log encoding Whole image
 HISTORY_MSG_856;Local - Log encoding Shadows range
 HISTORY_MSG_857;Local - Wavelet Blur residual
@@ -1207,7 +1207,7 @@ HISTORY_MSG_973;Local - Log encoding Mask chroma
 HISTORY_MSG_974;Local - Log encoding Mask contrast
 HISTORY_MSG_975;Local - Log encoding Lightness J
 HISTORY_MSG_977;Local - Log encoding Contrast Q
-HISTORY_MSG_978;Local - Log encoding Sursource
+HISTORY_MSG_978;Local - Log encoding Source surround
 HISTORY_MSG_979;Local - Log encoding Brightness Q
 HISTORY_MSG_980;Local - Log encoding Colorfulness M
 HISTORY_MSG_981;Local - Log encoding Strength
@@ -1323,8 +1323,8 @@ HISTORY_MSG_1090;Local - Jz Sigmoid skew
 HISTORY_MSG_1091;Local - Jz Sigmoid Display White point
 HISTORY_MSG_1092;Local - Jz adaptation
 HISTORY_MSG_1093;Local - CAM model
-HISTORY_MSG_1094;Local - Jz highligths
-HISTORY_MSG_1095;Local - Jz highligths thr
+HISTORY_MSG_1094;Local - Jz highlights
+HISTORY_MSG_1095;Local - Jz highlights thr
 HISTORY_MSG_1096;Local - Jz shadows
 HISTORY_MSG_1097;Local - Jz shadows thr
 HISTORY_MSG_1098;Local - Jz radius SH
@@ -1367,7 +1367,7 @@ HISTORY_MSG_1134;Local - Cie Wav local contrast Jz
 HISTORY_MSG_1135;Local - Cie Wav clarity Jz
 HISTORY_MSG_1136;Local - Cie Wav clarity Cz
 HISTORY_MSG_1137;Local - Cie Wav clarity Soft
-HISTORY_MSG_1138;Local - Local - Hz(Hz) Curve
+HISTORY_MSG_1138;Local - Hz(Hz) Curve
 HISTORY_MSG_1139;Local - Jz soft Curves H
 HISTORY_MSG_1140;Local - Jz Threshold chroma
 HISTORY_MSG_1141;Local - chroma curve Jz(Hz)
@@ -1503,7 +1503,7 @@ HISTORY_MSG_ICM_REFI;Refinement Colors
 HISTORY_MSG_ICM_RESIDTRC;Residual contrast
 HISTORY_MSG_ICM_SHIFTX;Refinement Colors - Shift x
 HISTORY_MSG_ICM_SHIFTY;Refinement Colors - Shift y
-HISTORY_MSG_ICM_SIGMATRC;Local contrast Attenation response
+HISTORY_MSG_ICM_SIGMATRC;Local contrast Attenuation response
 HISTORY_MSG_ICM_SMOOTHCIE;Smooth highlights
 HISTORY_MSG_ICM_SMOOTHCIESLI;Attenuation threshold
 HISTORY_MSG_ICM_TRCEXP;Abstract Profile
@@ -1834,7 +1834,7 @@ ICCPROFCREATOR_PRIM_DCIP3;DCI-P3
 ICCPROFCREATOR_PRIM_GREX;Green X
 ICCPROFCREATOR_PRIM_GREY;Green Y
 ICCPROFCREATOR_PRIM_PROPH;Prophoto
-ICCPROFCREATOR_PRIM_REC2020;Rec2020
+ICCPROFCREATOR_PRIM_REC2020;Rec. 2020
 ICCPROFCREATOR_PRIM_REDX;Red X
 ICCPROFCREATOR_PRIM_REDY;Red Y
 ICCPROFCREATOR_PRIM_SRGB;sRGB
@@ -2696,7 +2696,7 @@ TP_COLORTONING_TWOSTD;Standard chroma
 TP_COMPRESSGAMUT_ACESP1;ACES AP1
 TP_COMPRESSGAMUT_ADOBE;Adobe RGB *
 TP_COMPRESSGAMUT_BETA;Beta - near Pointer's Gamut *
-TP_COMPRESSGAMUT_COLORSPACE_TOOLTIP;Gamut Compression is a tool that allows you to compress highly chromatic camera-source colorimetric data into a smaller gamut.\n Negative out-of-gamut pixel values are problematic for working on images and should be avoided if possible.\n Blue LEDs are perceived as highly colorful and colors found in beetles, flowers and hummingbirds are often over saturated.\n\nThis is not a gamut conversion : converting from one gamut to another changes the values of the pixels. However it does not actually change the colorimetric meaning of the pixel data. You could say that by converting between gamuts, you are changing the frame of reference with respect to the same colors. After compression, the working profile is restored.\n\n Set the gamut limits using the appropriate workspace. For example:\n The display gamut (sRGB, DCI P3,...). \n The gamut of an output file for use by another software (Rec 2020, Beta near Pointers's Gamut...).\n\n Workspaces marked with an asterisk (*) have pre-calculated threshold values for Cyan, Magenta, and Yellow. Note that these values are approximate and correspond to a Working profile set to Rec2020. For challenging images (LED, sunset, etc.), manual adjustment is necessary; be mindful of potential artifacts.
+TP_COMPRESSGAMUT_COLORSPACE_TOOLTIP;Gamut Compression is a tool that allows you to compress highly chromatic camera-source colorimetric data into a smaller gamut.\n Negative out-of-gamut pixel values are problematic for working on images and should be avoided if possible.\n Blue LEDs are perceived as highly colorful and colors found in beetles, flowers and hummingbirds are often over saturated.\n\nThis is not a gamut conversion : converting from one gamut to another changes the values of the pixels. However it does not actually change the colorimetric meaning of the pixel data. You could say that by converting between gamuts, you are changing the frame of reference with respect to the same colors. After compression, the working profile is restored.\n\n Set the gamut limits using the appropriate workspace. For example:\n The display gamut (sRGB, DCI-P3,...). \n The gamut of an output file for use by another software (Rec. 2020, Beta near Pointers's Gamut...).\n\n Workspaces marked with an asterisk (*) have pre-calculated threshold values for Cyan, Magenta, and Yellow. Note that these values are approximate and correspond to a Working profile set to Rec. 2020. For challenging images (LED, sunset, etc.), manual adjustment is necessary; be mindful of potential artifacts.
 TP_COMPRESSGAMUT_CYANLIM;Cyan
 TP_COMPRESSGAMUT_CYANTH;Cyan
 TP_COMPRESSGAMUT_DCIP3;DCI-P3 Theater *
@@ -2718,7 +2718,7 @@ TP_COMPRESSGAMUT_REC2020;Rec. 2020
 TP_COMPRESSGAMUT_ROLLOFF;Rolloff
 TP_COMPRESSGAMUT_SRGB;sRGB *
 TP_COMPRESSGAMUT_THRESHOLD;Threshold
-TP_COMPRESSGAMUT_THRESHOLD_TOOLTIP;Threshold: controls the percentage of the outer gamut that will be affected. A value of 0.8 will compress out of gamut values into the outer 20% of the gamut. The inner 80% of the gamut core will not be affected. You can adjust the colors separately: for example, to protect magenta and yellow more than cyan, set the magenta and yellow thresholds slightly higher than the cyan threshold.\n\nThe thresholds are relative to the Target Compression Gamut.\n\nSome workspaces are marked with an asterisk (*). In this case, the threshold values are pre-calculated. Note that these values are approximate and correspond to a Working profile set to Rec2020. For challenging images (LED, sunset, etc.), manual adjustment is necessary; be mindful of potential artifacts.
+TP_COMPRESSGAMUT_THRESHOLD_TOOLTIP;Threshold: controls the percentage of the outer gamut that will be affected. A value of 0.8 will compress out of gamut values into the outer 20% of the gamut. The inner 80% of the gamut core will not be affected. You can adjust the colors separately: for example, to protect magenta and yellow more than cyan, set the magenta and yellow thresholds slightly higher than the cyan threshold.\n\nThe thresholds are relative to the Target Compression Gamut.\n\nSome workspaces are marked with an asterisk (*). In this case, the threshold values are pre-calculated. Note that these values are approximate and correspond to a Working profile set to Rec. 2020. For challenging images (LED, sunset, etc.), manual adjustment is necessary; be mindful of potential artifacts.
 TP_COMPRESSGAMUT_YELLOWLIM;Yellow
 TP_COMPRESSGAMUT_YELLOWTH;Yellow
 TP_CROP_FIXRATIO;Lock ratio
@@ -2828,7 +2828,7 @@ TP_DIRPYREQUALIZER_SKIN_TOOLTIP;At -100 skin-tones are targetted.\nAt 0 all tone
 TP_DIRPYREQUALIZER_THRESHOLD;Threshold
 TP_DIRPYREQUALIZER_TOOLTIP;Attempts to reduce artifacts in the transitions between skin colors (hue, chroma, luma) and the rest of the image.
 TP_DISTORTION_AMOUNT;Amount
-TP_DISTORTION_AUTO_TOOLTIP;Automatically corrects lens distortion in raw files by matching it against the embedded JPEG image if one exists and has had its lens disortion auto-corrected by the camera.
+TP_DISTORTION_AUTO_TOOLTIP;Automatically corrects lens distortion in raw files by matching it against the embedded JPEG image if one exists and has had its lens distortion auto-corrected by the camera.
 TP_DISTORTION_DEFISH;De-fish
 TP_DISTORTION_FOCAL_LENGTH;Focal length
 TP_DISTORTION_LABEL;Distortion Correction
@@ -2968,11 +2968,11 @@ TP_ICM_BPC;Black Point Compensation
 TP_ICM_BW;Black and White
 TP_ICM_COMPRESS;Target Gamut
 TP_ICM_COMPRESSGAMUT_ADOBE;Adobe
-TP_ICM_COMPRESSGAMUT_DCIP3;DCIP3
+TP_ICM_COMPRESSGAMUT_DCIP3;DCI-P3
 TP_ICM_COMPRESSGAMUT_NONE;None
-TP_ICM_COMPRESSGAMUT_REC2020;Rec2020
+TP_ICM_COMPRESSGAMUT_REC2020;Rec. 2020
 TP_ICM_COMPRESSGAMUT_SRGB;sRGB
-TP_ICM_COMPRESS_TOOLTIP; Placed at the end of the processing pipeline, this tool allows you to compress the data to fit into the output profile, for example. If Color Appearance & Lighting is enabled, it will take the compression into account.\n\n This output gamut compression is much simpler than at the beginning of the processing pipeline because unless the user has exaggerated the settings, the gamut will already be close to the Working Profile, hence the simplified graphical interface.\n\n More often than not, you will not see any changes to the image or the histogram when using Gamut Compression. This is because it does not convert the data from Working profile (often Rec2020) to Target Gamut (often sRGB), but compresses it to fit the Target gamut (often sRGB) while remaining in Working profile (often Rec2020), and the upstream treatments must have preserved the gamut. The effect is visible on Led’s, flowers with high saturation. On a normal landscape or portrait, there is most often no change.
+TP_ICM_COMPRESS_TOOLTIP; Placed at the end of the processing pipeline, this tool allows you to compress the data to fit into the output profile, for example. If Color Appearance & Lighting is enabled, it will take the compression into account.\n\n This output gamut compression is much simpler than at the beginning of the processing pipeline because unless the user has exaggerated the settings, the gamut will already be close to the Working Profile, hence the simplified graphical interface.\n\n More often than not, you will not see any changes to the image or the histogram when using Gamut Compression. This is because it does not convert the data from Working profile (often Rec. 2020) to Target Gamut (often sRGB), but compresses it to fit the Target gamut (often sRGB) while remaining in Working profile (often Rec. 2020), and the upstream treatments must have preserved the gamut. The effect is visible on Led’s, flowers with high saturation. On a normal landscape or portrait, there is most often no change.
 TP_ICM_COMPRGAMUT;Final Gain & Gamut Compression
 TP_ICM_COMP_GAIN;Gain (Ev)
 TP_ICM_COMP_POWER;Power
@@ -3000,14 +3000,14 @@ TP_ICM_NEUTRAL;Reset Primaries & Illuminant
 TP_ICM_NOICM;No ICM: sRGB Output
 TP_ICM_OPACITYWLI;Variable contrast
 TP_ICM_OUTPUTPROFILE;Output Profile
-TP_ICM_OUTPUTPROFILE_TOOLTIP;By default all RTv4 or RTv2 profiles are with TRC - sRGB: g=2.4 s=12.92\n\nWith 'ICC Profile Creator' you can generate v4 or v2 profiles with the following choices;\n-Primaries: Aces AP0, Aces AP1, AdobeRGB, Prophoto, Rec2020, sRGB, Widegamut, BestRGB, BetaRGB, BruceRGB, Custom\n-TRC: BT709, sRGB, linear, standard g=2.2, standard g=1.8, Custom\n-Illuminant: D41, D50, D55, D60, D65, D80, stdA 2856K
+TP_ICM_OUTPUTPROFILE_TOOLTIP;By default all RTv4 or RTv2 profiles are with TRC - sRGB: g=2.4 s=12.92\n\nWith 'ICC Profile Creator' you can generate v4 or v2 profiles with the following choices;\n-Primaries: ACES AP0, ACES AP1, AdobeRGB, Prophoto, Rec. 2020, sRGB, Widegamut, BestRGB, BetaRGB, BruceRGB, Custom\n-TRC: BT.709, sRGB, linear, standard g=2.2, standard g=1.8, Custom\n-Illuminant: D41, D50, D55, D60, D65, D80, stdA 2856K
 TP_ICM_POWER_TOOLTIP;Modifies global image appearance, similar to the Exposure slider, by applying a positive or negative Ev adjustment to the RGB data. This allows for better control of either the color gamut or the saturation; for the latter, small values of plus or minus 0.1 to 0.4 are sufficient. Higher gain values allow for future use with HDR displays.
-TP_ICM_PRIMBLU_TOOLTIP;Primaries Blue:\nsRGB x=0.15 y=0.06\nAdobe x=0.15 y=0.06\nWidegamut x=0.157 y=0.018\nRec2020 x=0.131 y=0.046\nACES P1 x=0.128 y= 0.044\nACES P0 x=0.0001 y=-0.077\nProphoto x=0.0366 y=0.0001\nBruceRGB x=0.15 y=0.06\nBeta RGB x=0.1265 y=0.0352\nBestRGB x=0.131 y=0.046
+TP_ICM_PRIMBLU_TOOLTIP;Primaries Blue:\nsRGB x=0.15 y=0.06\nAdobe x=0.15 y=0.06\nWidegamut x=0.157 y=0.018\nRec. 2020 x=0.131 y=0.046\nACES AP1 x=0.128 y= 0.044\nACES AP0 x=0.0001 y=-0.077\nProphoto x=0.0366 y=0.0001\nBruceRGB x=0.15 y=0.06\nBeta RGB x=0.1265 y=0.0352\nBestRGB x=0.131 y=0.046
 TP_ICM_PRIMFRAME;Primaries & Illuminant
-TP_ICM_PRIMGRE_TOOLTIP;Primaries Green:\nsRGB x=0.3 y=0.6\nAdobe x=0.21 y=0.71\nWidegamut x=0.115 y=0.826\nRec2020 x=0.17 y=0.797\nACES P1 x=0.165 y= 0.83\nACES P0 x=0.0 y=1.0\nProphoto x=0.1596 y=0.8404\nBruceRGB x=0.28 y=0.65\nBeta RGB x=0.1986 y=0.7551\nBest RGB x=0.2150 0.7750
+TP_ICM_PRIMGRE_TOOLTIP;Primaries Green:\nsRGB x=0.3 y=0.6\nAdobe x=0.21 y=0.71\nWidegamut x=0.115 y=0.826\nRec. 2020 x=0.17 y=0.797\nACES AP1 x=0.165 y= 0.83\nACES AP0 x=0.0 y=1.0\nProphoto x=0.1596 y=0.8404\nBruceRGB x=0.28 y=0.65\nBeta RGB x=0.1986 y=0.7551\nBest RGB x=0.2150 0.7750
 TP_ICM_PRIMILLUM_TOOLTIP;You can change an image from its original mode ('working profile') to a different mode ('destination primaries'). When you choose a different color mode for an image, you permanently change the color values in the image.\n\nChanging the 'primaries' is quite complex and difficult to use. It requires a lot of experimenting.\n It is capable of making exotic color adjustments as Channel Mixer primaries.\n Allows you to modify the camera calibration with Custom (sliders).
 TP_ICM_PRIMREDROT_TOOLTIP;Change the Red, Green, and Blue primaries. The first slider rotates the primary color, in degrees, around the white point. The second increases or decreases the saturation relative to the white point.\n\nBe very careful when using this type of tool - whether it's polar sliders, linear sliders, or CIExy graphs. If you go outside the CIExy diagram, you'll generate imaginary colors, how will they be handled? If you reduce the primary values too much, you risk out-of-gamut data. Use with caution, and with small values, while monitoring the primaries' deviation from the CIExy diagram.
-TP_ICM_PRIMRED_TOOLTIP;Primaries Red:\nsRGB x=0.64 y=0.33\nAdobe x=0.64 y=0.33\nWidegamut x=0.735 y=0.265\nRec2020 x=0.708 y=0.292\nACES P1 x=0.713 y= 0.293\nACES P0 x=0.7347 y=0.2653\nProphoto x=0.7347 y=0.2653\nBruceRGB x=0.64 y=0.33\nBeta RGB x=0.688 y=0.3112\nBestRGB x=0.7347 y=0.2653
+TP_ICM_PRIMRED_TOOLTIP;Primaries Red:\nsRGB x=0.64 y=0.33\nAdobe x=0.64 y=0.33\nWidegamut x=0.735 y=0.265\nRec. 2020 x=0.708 y=0.292\nACES AP1 x=0.713 y= 0.293\nACES AP0 x=0.7347 y=0.2653\nProphoto x=0.7347 y=0.2653\nBruceRGB x=0.64 y=0.33\nBeta RGB x=0.688 y=0.3112\nBestRGB x=0.7347 y=0.2653
 TP_ICM_PROFILEINTENT;Rendering Intent
 TP_ICM_REDFRAME;Custom Primaries
 TP_ICM_SAVEREFERENCE;Save Reference Image
@@ -3052,9 +3052,9 @@ TP_ICM_WORKING_ILLU_STDA;stdA 2875K
 TP_ICM_WORKING_NON;None
 TP_ICM_WORKING_PRESER;Preserves Pastel tones
 TP_ICM_WORKING_PRIM;Destination primaries
-TP_ICM_WORKING_PRIMFRAME_TOOLTIP;You have three options for modifying the primaries by selecting them from the 'Destination primaries' combo box:\n1) By selecting 'Custom (Linear sliders)' and changing the linear coordinates of Red, Green, and Blue (Rx,  Ry,  Gx,  Gy,  Bx,  By). In this case: a) the graphical representation of the CIExy diagram is updated; b) the polar coordinates 'Hue rotation: R.rot, G.rot, B.rot' and 'Saturation (with reference to the distance to the White point): R.sat, G.sat, B.sat' remain at zero. The system calculates the new X, Y, and Z values, taking into account the actual White Point.\n\n2) By directly changing the values using the CIExy diagram. When 'Custom CIExy diagram' is selected in 'Destination primaries', you can modify the values of the three primaries directly on the graph. The system calculates the new X, Y, and Z values. Note that in this case, the White Point position on the graph will not be updated. The polar coordinates (R.rot,  R.sat,  G.rot,  G.sat,  B.rot,  B.sat) remain at zero. Despite the small size of this CIExy diagram, it is probably the best way to master the system. Three small fixed dots represent the positions of the Rec2020 primaries, the default 'Working profile'. This allows you to see the adjustments you are making.\n\n3) With the 'Custom' (Polar sliders)  the polar coordinates 'Hue rotation: R.rot, G.rot, B.rot' and 'Saturation (with reference to the distance to the White point): R.sat, G.sat, B.sat': a) the graphical representation of the CIExy diagram is updated; b) the linear coordinates (Rx, Ry, Gx, Gy, Bx, By) are not updated. The system calculates the new X, Y, and Z values. After selecting polar coordinates: a) if you change the combo box to 'Custom (CIE xy Diagram)', the linear coordinate values will be updated. The polar coordinates (R.rot, R.sat, G.rot, G.sat, B.rot, B.sat) will remain at zero; b) if you change the combo box to 'Custom (Linear sliders)', the system will revert to the default values.\n\nBe very careful when using this type of tool - whether it's polar sliders, linear sliders, or CIExy graphs. If you go outside the CIExy diagram, you'll generate imaginary colors, how will they be handled? If you reduce the primary values too much, you risk out-of-gamut data. Use with caution, and with small values, while monitoring the primaries' deviation from the CIExy diagram.
-TP_ICM_WORKING_PRIM_AC0;ACESp0
-TP_ICM_WORKING_PRIM_ACE;ACESp1
+TP_ICM_WORKING_PRIMFRAME_TOOLTIP;You have three options for modifying the primaries by selecting them from the 'Destination primaries' combo box:\n1) By selecting 'Custom (Linear sliders)' and changing the linear coordinates of Red, Green, and Blue (Rx,  Ry,  Gx,  Gy,  Bx,  By). In this case: a) the graphical representation of the CIExy diagram is updated; b) the polar coordinates 'Hue rotation: R.rot, G.rot, B.rot' and 'Saturation (with reference to the distance to the White point): R.sat, G.sat, B.sat' remain at zero. The system calculates the new X, Y, and Z values, taking into account the actual White Point.\n\n2) By directly changing the values using the CIExy diagram. When 'Custom CIExy diagram' is selected in 'Destination primaries', you can modify the values of the three primaries directly on the graph. The system calculates the new X, Y, and Z values. Note that in this case, the White Point position on the graph will not be updated. The polar coordinates (R.rot,  R.sat,  G.rot,  G.sat,  B.rot,  B.sat) remain at zero. Despite the small size of this CIExy diagram, it is probably the best way to master the system. Three small fixed dots represent the positions of the Rec. 2020 primaries, the default 'Working profile'. This allows you to see the adjustments you are making.\n\n3) With the 'Custom' (Polar sliders)  the polar coordinates 'Hue rotation: R.rot, G.rot, B.rot' and 'Saturation (with reference to the distance to the White point): R.sat, G.sat, B.sat': a) the graphical representation of the CIExy diagram is updated; b) the linear coordinates (Rx, Ry, Gx, Gy, Bx, By) are not updated. The system calculates the new X, Y, and Z values. After selecting polar coordinates: a) if you change the combo box to 'Custom (CIE xy Diagram)', the linear coordinate values will be updated. The polar coordinates (R.rot, R.sat, G.rot, G.sat, B.rot, B.sat) will remain at zero; b) if you change the combo box to 'Custom (Linear sliders)', the system will revert to the default values.\n\nBe very careful when using this type of tool - whether it's polar sliders, linear sliders, or CIExy graphs. If you go outside the CIExy diagram, you'll generate imaginary colors, how will they be handled? If you reduce the primary values too much, you risk out-of-gamut data. Use with caution, and with small values, while monitoring the primaries' deviation from the CIExy diagram.
+TP_ICM_WORKING_PRIM_AC0;ACES AP0
+TP_ICM_WORKING_PRIM_ACE;ACES AP1
 TP_ICM_WORKING_PRIM_ADOB;Adobe RGB
 TP_ICM_WORKING_PRIM_BET;Beta RGB
 TP_ICM_WORKING_PRIM_BRU;BruceRGB
@@ -3067,7 +3067,7 @@ TP_ICM_WORKING_PRIM_JDCMAX;JDC Max
 TP_ICM_WORKING_PRIM_JDCMAXSTDA;JDC Max stdA
 TP_ICM_WORKING_PRIM_NONE;Default
 TP_ICM_WORKING_PRIM_PROP;ProPhoto
-TP_ICM_WORKING_PRIM_REC;Rec2020
+TP_ICM_WORKING_PRIM_REC;Rec. 2020
 TP_ICM_WORKING_PRIM_SRGB;sRGB
 TP_ICM_WORKING_PRIM_TOOLTIP;Performs a gamut control. Destination primaries (Advanced) allows you to change the destination primaries to restore or change image color (saturation). The color balance is significantly preserved when the 'Working Profile' and the 'Destination primaries' are similar. 'Working Profile' is not modified.\nWhen 'Custom LA (sliders)' is selected, you can modify the values of the 3 primaries (Red, Green, and Blue) for x and y.
 TP_ICM_WORKING_PRIM_WID;WideGamut
@@ -3075,7 +3075,7 @@ TP_ICM_WORKING_SMOOTH;Highlight attenuation
 TP_ICM_WORKING_TRC;Tone response curve:
 TP_ICM_WORKING_TRC_18;Prophoto g=1.8
 TP_ICM_WORKING_TRC_22;Adobe g=2.2
-TP_ICM_WORKING_TRC_BT709;BT709 g=2.22 s=4.5
+TP_ICM_WORKING_TRC_BT709;BT.709 g=2.22 s=4.5
 TP_ICM_WORKING_TRC_CUSTOM;Custom
 TP_ICM_WORKING_TRC_GAMMA;Gamma
 TP_ICM_WORKING_TRC_LIN;Linear g=1
@@ -3288,7 +3288,7 @@ TP_LOCALLAB_COMPFRA;Directional contrast
 TP_LOCALLAB_COMPRCIE;Brightness compression
 TP_LOCALLAB_COMPRCIETH;Compression threshold
 TP_LOCALLAB_COMPREFRA;Wavelet level tone mapping
-TP_LOCALLAB_COMPRLOG_TOOLTIP;This algorithm compress the data before log conversion, above the threshold slider value. To use in conjunction with Whites distribution.
+TP_LOCALLAB_COMPRLOG_TOOLTIP;This algorithm compresses the data before log conversion, above the threshold slider value. To use in conjunction with Whites distribution.
 TP_LOCALLAB_CONTCOL;Contrast threshold
 TP_LOCALLAB_CONTFRA;Contrast by level
 TP_LOCALLAB_CONTRAST;Contrast
@@ -3429,7 +3429,7 @@ TP_LOCALLAB_GAMSH;Gamma
 TP_LOCALLAB_GAMUTLABRELA;Lab
 TP_LOCALLAB_GAMUTMUNSELL;Munsell only
 TP_LOCALLAB_GAMUTNON;None
-TP_LOCALLAB_GAMUTW_TOOLTIP; Placed at the end of Selective Editing > Color Appearance (CAM16 & JzCzHz), compresses the colors into the chosen profile. It is applied after all previous spots and the other adjustments in this tool.\n\nOutput gamut compression is much simpler than input gamut compression. Colors near the output stage of processing are rarely outside the working profile. A reduced set of adjustments is sufficient.\n\nOften, there is little to no change to the image when using Gamut Compression. This is because it does not convert the color profile, but compresses colors to fit the target gamut. Adjustments applied before compression usually keep colors in the target gamut. The effect is visible on LEDs and vibrant flowers. On normal landscapes and portraits, there is often no change.
+TP_LOCALLAB_GAMUTW_TOOLTIP;Placed at the end of Selective Editing > Color Appearance (CAM16 & JzCzHz), compresses the colors into the chosen profile. It is applied after all previous spots and the other adjustments in this tool.\n\nOutput gamut compression is much simpler than input gamut compression. Colors near the output stage of processing are rarely outside the working profile. A reduced set of adjustments is sufficient.\n\nOften, there is little to no change to the image when using Gamut Compression. This is because it does not convert the color profile, but compresses colors to fit the target gamut. Adjustments applied before compression usually keep colors in the target gamut. The effect is visible on LEDs and vibrant flowers. On normal landscapes and portraits, there is often no change.
 TP_LOCALLAB_GAMUTXYZABSO;XYZ Absolute
 TP_LOCALLAB_GAMUTXYZRELA;XYZ Relative
 TP_LOCALLAB_GAMW;Gamma (wavelet pyramids)
@@ -3490,7 +3490,7 @@ TP_LOCALLAB_GHS_LC_FRAME;Stretch Regularization & Midtones
 TP_LOCALLAB_GHS_LC_TOOLTIP;Slightly increases local contrast that was weakened by stretching.\nCan be completed by other tools specific to local contrast such as wavelets.
 TP_LOCALLAB_GHS_LP;Protect shadows (LP)
 TP_LOCALLAB_GHS_LP_TOOLTIP;Sets a value below which the stretch is modified to preserve contrast in the shadows/lowlights. This is done by performing a linear stretch of the data below the 'LP' level by reserving contrast from the rest of the image. Moving the LP level towards the current setting of SP changes both the scope (range) and the amount of this contrast reservation. The net effect is to push the overall stretch to higher brightness levels while keeping the contrast and definition in the background. The amount of contrast reserved for the lowlights is such that the continuity of the stretch is preserved.\n * This parameter must be at least 0 and no greater than the Symmetry point.\n * The adjuster will automatically limit the maximum value based on the Symmetry Point (SP).\n\n * Using Black point - negative values - when possible, allows to change both the value of Symmetry point (SP) and the action of Protect shadows (LP).
-TP_LOCALLAB_GHS_METHOD_TOOLTIP;The Generalized Hyperbolic Stretch (GHS) process allows you to transform the values of pixels in your image to improve the representation of the underlying data for human visualisation.\nThe generalized hyperbolic equations used in the GHS process have five main parameters. This allows significant flexibility in designing the "shape" of the transformation.\n\nTypical uses of pixel intensity transformations include:\n * Initial stretch of pixel data from linear state.\n * Addition of contrast to key areas of the image.\n * Overall brightening or darkening of the image.\n * Adjustment of the image dynamic range.\n * Adjustment of pixel data in RGB Luminance, RGB standard, Luminance - chromaticity (Lab/Lch), Luminance (HSL), Saturation (HSL), or Hue (HSL) channels.\n\n * For a better results, you can proceed in several steps, creating 2 or more RT-spots each superimposed with the GHS tool. For each of the RT-Spots, the Symmetry point (SP) base value will be different. Use the histogram peak to position the SP value.\n * For example, you can start the system in RGB mode (1st Spot), then the 2nd Spot in RGB mode with a different SP, and the 3rd in Saturation or Hue mode.\n * You can mix RT-spots in 'Normal' mode and 'Inverse' mode to restore contrast balance.\n * Full Image allows you to limit the effect to specific colors based on the deltaE.
+TP_LOCALLAB_GHS_METHOD_TOOLTIP;The Generalized Hyperbolic Stretch (GHS) process allows you to transform the values of pixels in your image to improve the representation of the underlying data for human visualisation.\nThe generalized hyperbolic equations used in the GHS process have five main parameters. This allows significant flexibility in designing the "shape" of the transformation.\n\nTypical uses of pixel intensity transformations include:\n * Initial stretch of pixel data from linear state.\n * Addition of contrast to key areas of the image.\n * Overall brightening or darkening of the image.\n * Adjustment of the image dynamic range.\n * Adjustment of pixel data in RGB Luminance, RGB standard, Luminance - chromaticity (Lab/Lch), Luminance (HSL), Saturation (HSL), or Hue (HSL) channels.\n\n * For better results, you can proceed in several steps, creating 2 or more RT-spots each superimposed with the GHS tool. For each of the RT-Spots, the Symmetry point (SP) base value will be different. Use the histogram peak to position the SP value.\n * For example, you can start the system in RGB mode (1st Spot), then the 2nd Spot in RGB mode with a different SP, and the 3rd in Saturation or Hue mode.\n * You can mix RT-spots in 'Normal' mode and 'Inverse' mode to restore contrast balance.\n * Full Image allows you to limit the effect to specific colors based on the deltaE.
 TP_LOCALLAB_GHS_MID;Midtones
 TP_LOCALLAB_GHS_MID_TOOLTIP;Adjusts midtone balance after GHS transformation.\nCan be used to rebalance the midtones of the image after stretching.
 TP_LOCALLAB_GHS_MODECUR;GHS
@@ -3563,9 +3563,9 @@ TP_LOCALLAB_JZLOG;Log encoding Jz
 TP_LOCALLAB_JZLOGWBS_TOOLTIP;Black Ev and White Ev adjustments can be different depending on whether Log encoding or Sigmoid is used.\nFor Sigmoid, a change (increase in most cases) of White Ev may be necessary to obtain a better rendering of highlights, contrast and saturation.
 TP_LOCALLAB_JZLOGWB_TOOLTIP;If Auto is enabled, it will calculate and adjust the Ev levels and the 'Mean luminance Yb%' for the spot area. The resulting values will be used by all Jz operations including 'Log encoding Jz'.\nAlso calculates the absolute luminance at the time of shooting.
 TP_LOCALLAB_JZLOGYBOUT_TOOLTIP;Yb is the relative luminance of the background, expressed as a percentage of gray. 18% gray corresponds to a background luminance of 50% when expressed in CIE L.\nThe data is based on the mean luminance of the image.\nWhen used with Log encoding, the mean luminance is used to determine the amount of gain that needs to be applied to the signal prior to the Log encoding. Lower values of mean luminance will result in increased gain.
-TP_LOCALLAB_JZMODECAM_TOOLTIP;Jz (only in 'Advanced' mode). Only operational if the output device (monitor) is HDR (peak luminance higher than 100 cd/m2 - ideally between 4000 and 10000 cd/m2. Black point luminance inferior to 0.005 cd/m2). This supposes a) the ICC-PCS for the screen uses Jzazbz (or XYZ), b) works in real precision, c) that the monitor is calibrated (if possible with a DCI-P3 or Rec-2020 gamut), d) that the usual gamma (sRGB or BT709) is replaced by a Perceptual Quantiser (PQ) function.
+TP_LOCALLAB_JZMODECAM_TOOLTIP;Jz (only in 'Advanced' mode). Only operational if the output device (monitor) is HDR (peak luminance higher than 100 cd/m2 - ideally between 4000 and 10000 cd/m2. Black point luminance inferior to 0.005 cd/m2). This supposes a) the ICC-PCS for the screen uses Jzazbz (or XYZ), b) works in real precision, c) that the monitor is calibrated (if possible with a DCI-P3 or Rec. 2020 gamut), d) that the usual gamma (sRGB or BT.709) is replaced by a Perceptual Quantiser (PQ) function.
 TP_LOCALLAB_JZPQFRA;Jz remapping
-TP_LOCALLAB_JZPQFRA_TOOLTIP;Allows you to adapt the Jz algorithm to an SDR environment or to the characteristics (performance) of an HDR environment as follows:\n a) for luminance values between 0 and 100 cd/m2, the system behaves as if it were in an SDR environment.\n b) for luminance values between 100 and 10000 cd/m2, you can adapt the algorithm to the HDR characteristics of the image and the monitor.\n\nIf 'PQ - Peak luminance' is set to 10000, 'Jz remappping' behaves in the same way as the original Jzazbz algorithm.
+TP_LOCALLAB_JZPQFRA_TOOLTIP;Allows you to adapt the Jz algorithm to an SDR environment or to the characteristics (performance) of an HDR environment as follows:\n a) for luminance values between 0 and 100 cd/m2, the system behaves as if it were in an SDR environment.\n b) for luminance values between 100 and 10000 cd/m2, you can adapt the algorithm to the HDR characteristics of the image and the monitor.\n\nIf 'PQ - Peak luminance' is set to 10000, 'Jz remapping' behaves in the same way as the original Jzazbz algorithm.
 TP_LOCALLAB_JZPQREMAP;PQ - Peak luminance (cd/m2)
 TP_LOCALLAB_JZPQREMAP_TOOLTIP;PQ (Perceptual Quantizer) - allows you to change the internal PQ function (usually 10000 cd/m2 - default 120 cd/m2).\nCan be used to adapt to different images, processes and devices.
 TP_LOCALLAB_JZQTOJ;Relative luminance
@@ -3592,7 +3592,7 @@ TP_LOCALLAB_LAPRAD2_TOOLTIP;Smooth radius uses a guided filter to decrease artif
 TP_LOCALLAB_LAPRAD_TOOLTIP;Smooth radius uses a guided filter to decrease artifacts and smooth out the transition.
 TP_LOCALLAB_LAP_MASK_TOOLTIP;Solves PDEs for all Laplacian masks.\nIf enabled the Laplacian threshold mask reduces artifacts and smooths the result.\nIf disabled the response is linear.
 TP_LOCALLAB_LCLABELS;Residual Noise Levels
-TP_LOCALLAB_LCLABELS_TOOLTIP;Displays the mean and high-end noise values for the area shown in the Preview Panel (at 100% zoom). The noise values are grouped by wavelet levels 0,1,2,3 and 4,5,6.\nThe displayed values are indicative only and are designed to assist with denoise adjustments. They should not be interpreted as absolute noise levels.\n\n 300: Very noisy\n 100-300: Noisy\n 50-100: Moderatly noisy\n < 50: Low noise\n\nThey allow you to see:\n*The impact of Noise Reduction in the main-menu Detail tab.\n*The influence of Non-local Means, Wavelets and DCT on the luminance noise.\n*The influence of Wavelets and DCT on the chroma noise.\n*The influence of Capture Sharpening and Demosaicing.
+TP_LOCALLAB_LCLABELS_TOOLTIP;Displays the mean and high-end noise values for the area shown in the Preview Panel (at 100% zoom). The noise values are grouped by wavelet levels 0,1,2,3 and 4,5,6.\nThe displayed values are indicative only and are designed to assist with denoise adjustments. They should not be interpreted as absolute noise levels.\n\n 300: Very noisy\n 100-300: Noisy\n 50-100: Moderately noisy\n < 50: Low noise\n\nThey allow you to see:\n*The impact of Noise Reduction in the main-menu Detail tab.\n*The influence of Non-local Means, Wavelets and DCT on the luminance noise.\n*The influence of Wavelets and DCT on the chroma noise.\n*The influence of Capture Sharpening and Demosaicing.
 TP_LOCALLAB_LC_FFTW_TOOLTIP;FFT improves quality and allows the use of large radii, but increases processing time (depends on the area to be processed). Preferable to use only for large radii. The size of the area can be reduced by a few pixels to optimize the FFTW. This can reduce the processing time by a factor of 1.5 to 10.
 TP_LOCALLAB_LC_TOOLNAME;Local Contrast & Wavelets
 TP_LOCALLAB_LEVELBLUR;Maximum blur levels
@@ -3685,7 +3685,7 @@ TP_LOCALLAB_MASKCURVE_TOOLTIP;The 3 curves are set to 1 (maximum) by default:\nC
 TP_LOCALLAB_MASKDDECAY;Decay strength
 TP_LOCALLAB_MASKDECAY_TOOLTIP;Manages the rate of decay for the gray levels in the mask.\n Decay = 1 linear, Decay > 1 sharper parabolic transitions, Decay < 1 more gradual transitions.
 TP_LOCALLAB_MASKDEINV_TOOLTIP;Reverses the way the algorithm interprets the mask.\nIf checked black and very light areas will be decreased.
-TP_LOCALLAB_MASKDE_TOOLTIP;Used to target the denoise as a function of the image luminance information contained in the L(L) or LC(H) masks (Mask and Modifications).\n The L(L) mask or the LC(H) mask must be enabled to use this function.\n If the mask is below the 'dark' threshold, then the Denoise will be applied progressively.\n iIf the mask is above the 'light' threshold, then the Denoise will be applied progressively.\n Between the two, the image settings without the Denoise will be maintained, unless you adjust the sliders 'Gray area luminance denoise' or 'Gray area chrominance denoise'.
+TP_LOCALLAB_MASKDE_TOOLTIP;Used to target the denoise as a function of the image luminance information contained in the L(L) or LC(H) masks (Mask and Modifications).\nThe L(L) mask or the LC(H) mask must be enabled to use this function.\nIf the mask is below the 'dark' threshold, then the Denoise will be applied progressively.\nIf the mask is above the 'light' threshold, then the Denoise will be applied progressively.\nBetween the two, the image settings without the Denoise will be maintained, unless you adjust the sliders 'Gray area luminance denoise' or 'Gray area chrominance denoise'.
 TP_LOCALLAB_MASKGF_TOOLTIP;Used to target the Guided Filter as a function of the image luminance information contained in the L(L) or LC(H) masks (Mask and Modifications).\n The L(L) mask or the LC(H) mask must be enabled to use this function.\n If the mask is below the 'dark' threshold, then the GF will be applied progressively.\n If the mask is above the 'light' threshold, then the GF will be applied progressively.\n Between the two, the image settings without the GF will be maintained.
 TP_LOCALLAB_MASKH;Hue curve
 TP_LOCALLAB_MASKHIGTHRESCB_TOOLTIP;Lighter-tone limit above which CBDL (Luminance only) parameters will be restored progressively to their original values prior to being modified by the CBDL settings .\n You can use certain tools in 'Mask and Modifications' to change the gray levels:'Smooth radius', Gamma and Slope, 'Contrast curve'.\nUse a 'lockable color picker' on the mask to see which areas will be affected. Make sure you set 'Background color mask' = 0 in Settings.
@@ -3764,11 +3764,11 @@ TP_LOCALLAB_MERTHR;Difference
 TP_LOCALLAB_MERTWE;Exclusion
 TP_LOCALLAB_MERTWO;Subtract
 TP_LOCALLAB_METHODCAP_TOOLTIP;You can use two methods:\n 1. RL Deconvolution, which is similar to the version used in the Detail tab.\n\n 2. Capture Deconvolution, which is an adaptation of Capture Sharpening in the Raw tab for use in Selective Editing, and allows you to use this algorithm either in standalone mode or after denoising. Capture Sharpening's capabilities allow for finer sharpening control by allowing you to soften the corner sharpness to enhance focus on the main subject. The results in the TIF/JPG outputs correspond to those in the 'fit to screen'view.
-TP_LOCALLAB_METHOD_TOOLTIP;'Enhanced + chroma denoise' significantly increases processing times.\nBut reduce artifacts.
+TP_LOCALLAB_METHOD_TOOLTIP;'Enhanced + chroma denoise' significantly increases processing time but reduces artifacts.
 TP_LOCALLAB_MICHBLACK;Subtract linear black
 TP_LOCALLAB_MICHBLWH;Subtract black=%1 White point=%2
 TP_LOCALLAB_MICHBLWHNO;---
-TP_LOCALLAB_MICHBLWH_TOOLTIP;Allows you to see the effect of the two checkboxes:\n * Subtract black: reduces the value of the linear black point to almost zero by subtracting the indicated value.\n * White point: after subtracting the black point, the RGB values are divided by the ‘Linear dynamic range’ (i.e. the displayed white point value minus the old black point).\n\n Reducing the black point to almost zero and taking into account the linear dynamic range as described allows the algorithm to produce better contrast and better consideration of the real gamut).\n Activating JDx Matrix’will reduce the ‘Linear dynamic range’ and change the color balance.
+TP_LOCALLAB_MICHBLWH_TOOLTIP;Allows you to see the effect of the two checkboxes:\n * Subtract black: reduces the value of the linear black point to almost zero by subtracting the indicated value.\n * White point: after subtracting the black point, the RGB values are divided by the ‘Linear dynamic range’ (i.e. the displayed white point value minus the old black point).\n\nReducing the black point to almost zero and taking into account the linear dynamic range as described allows the algorithm to produce better contrast and better consideration of the real gamut.\nActivating JDx Matrix will reduce the ‘Linear dynamic range’ and change the color balance.
 TP_LOCALLAB_MICHDR_TOOLTIP; Subtract linear black: reduces the linear black point values to almost zero. This makes optimal use of the available data by increasing overall contrast and reducing haze effects.\n\nLinear dynamic range: allows you to include any data outside the color gamut (in the case of sunsets for example). Enabling ‘Highlight reconstruction’ > Color Propagation can provide a significant improvement.\n\nAttenuation threshold: uses an exponential function to reduce highlights likely to cause gamut overshoot.
 TP_LOCALLAB_MICHEXP;Exposure (Ev)
 TP_LOCALLAB_MICHFRA;Michaelis-Menten Settings
@@ -3951,7 +3951,7 @@ TP_LOCALLAB_SHOWLAPLACE;∆ Laplacian (first)
 TP_LOCALLAB_SHOWLC;Mask And Modifications
 TP_LOCALLAB_SHOWMASK;Show mask
 TP_LOCALLAB_SHOWMASKCOL_TOOLTIP;Displays Masks and Modifications.\nBeware, you can only view one tool mask at a time.\nShow modified image: shows the modified image including the effect of any adjustments and masks.\nShow modified areas without mask: shows the modifications before any masks are applied.\nShow modified areas with mask: shows the modifications after a mask has been applied.\nShow mask: shows the aspect of the mask including the effect of any curves and filters.\nShow spot structure: allows you to see the structure-detection mask when the 'Spot structure' cursor is activated (when available).\nNote: The mask is applied before the shape detection algorithm.
-TP_LOCALLAB_SHOWMASKSOFT_TOOLTIP;Allows you to visualize the different stages of the Fourier process.\n Laplace - calculates the second derivative of the Laplace transform as a function of the threshold.\nFourier - shows the Laplacian transform with DCT.\nPoisson - shows the solution of the Poisson DCE.\nNo luminance normalization - shows result without any luminance normalization.
+TP_LOCALLAB_SHOWMASKSOFT_TOOLTIP;Allows you to visualize the different stages of the Fourier process.\nLaplace - calculates the second derivative of the Laplace transform as a function of the threshold.\nFourier - shows the Laplacian transform with DCT.\nPoisson - shows the solution of the Poisson DCE.\nNo luminance normalization - shows result without any luminance normalization.
 TP_LOCALLAB_SHOWMASKTYP1;Blur & Noise
 TP_LOCALLAB_SHOWMASKTYP2;Denoise
 TP_LOCALLAB_SHOWMASKTYP3;Blur & Noise + Denoise
@@ -3994,7 +3994,7 @@ TP_LOCALLAB_SIGMOIDNORMCIEDISP_TOOLTIP;Allows you to adapt the white point to th
 TP_LOCALLAB_SIGMOIDNORMCIE_TOOLTIP;Reconstruct luminance so that the mean and variance of the output image take into account those of the original.\nAll the adjustments acting on J or Q are taken into account, including those which are not relative to Sigmoid Q.
 TP_LOCALLAB_SIGMOIDQJ;Tone mapping Q
 TP_LOCALLAB_SIGMOIDQJ11;Black Ev & White Ev
-TP_LOCALLAB_SIGMOIDQJCOMPRCIE_TOOLTIP;When the combo box selection 'Uses Black Ev and White Ev' is 'Sigmoid and Log encoding Q' or 'Log encoding instead of Sigmoid' checked. This algorithm compress the data above the threshold slider value. The last value stands for brightness (Q) and should be close as possible to the value 'Compression threshold' (calculate when 'Auto threshold" checked, often > 1).
+TP_LOCALLAB_SIGMOIDQJCOMPRCIE_TOOLTIP;When the combo box selection 'Uses Black Ev and White Ev' is 'Sigmoid and Log encoding Q' or 'Log encoding instead of Sigmoid', this algorithm compress the data above the threshold slider value. The last value stands for brightness (Q) and should be close as possible to the value 'Compression threshold' (calculate when 'Auto threshold' checked, often > 1).
 TP_LOCALLAB_SIGMOIDSENSI;Adaptability
 TP_LOCALLAB_SIGMOIDTH;Skew
 TP_LOCALLAB_SIGMOIDTH11;Threshold (Gray point)
@@ -4150,7 +4150,6 @@ TP_LOCALLAB_WAVMASK_TOOLTIP;Uses wavelets to modify the local contrast of the ma
 TP_LOCALLAB_WEDIANHI;Median Hi
 TP_LOCALLAB_WHITE_EV;White Ev
 TP_LOCALLAB_ZCAMFRA;ZCAM Image Adjustments
-TP_LOCALLAB_ZCAMTHRES;Retrieve high datas
 TP_LOCAL_HEIGHT;Bottom
 TP_LOCAL_HEIGHT_T;Top
 TP_LOCAL_WIDTH;Right
@@ -4392,7 +4391,7 @@ TP_RETINEX_MEDIAN;Transmission median filter
 TP_RETINEX_METHOD;Method
 TP_RETINEX_METHOD_TOOLTIP;Low = Reinforce low light.\nUniform = Equalize action.\nHigh = Reinforce high light.\nHighlights = Remove magenta in highlights.
 TP_RETINEX_MLABEL;Restored data Min=%1 Max=%2
-TP_RETINEX_MLABEL_TOOLTIP;The values should be close to Min=0 Max=32768 (log mode) but other values are possible.You can adjust 'Clip restored data (gain)' and 'Offset' to normalize.\nRecovers image data without blending.
+TP_RETINEX_MLABEL_TOOLTIP;The values should be close to Min=0 Max=32768 (log mode) but other values are possible. You can adjust 'Clip restored data (gain)' and 'Offset' to normalize.\nRecovers image data without blending.
 TP_RETINEX_NEIGHBOR;Radius
 TP_RETINEX_NEUTRAL;Reset
 TP_RETINEX_NEUTRAL_TOOLTIP;Reset all sliders and curves to their default values.
@@ -4407,13 +4406,13 @@ TP_RETINEX_THRESHOLD;Threshold
 TP_RETINEX_THRESHOLD_TOOLTIP;Limits in/out.\nIn = image source,\nOut = image gauss.
 TP_RETINEX_TLABEL;TM Datas Min=%1 Max=%2 Mean=%3 Sigma=%4
 TP_RETINEX_TLABEL2;TM Effective Tm=%1 TM=%2
-TP_RETINEX_TLABEL_TOOLTIP;ransmission map result.\nMin and Max are used by Variance.\nTm=Min TM=Max of Transmission Map.\nYou can normalize the results with the threshold slider.
+TP_RETINEX_TLABEL_TOOLTIP;Transmission map result.\nMin and Max are used by Variance.\nTm=Min TM=Max of Transmission Map.\nYou can normalize the results with the threshold slider.
 TP_RETINEX_TRANF;Transmission
 TP_RETINEX_TRANSMISSION;Transmission map
 TP_RETINEX_TRANSMISSION_TOOLTIP;Transmission according to transmission.\nAbscissa: transmission from negative values (min), mean, and positives values (max).\nOrdinate: amplification or reduction.
 TP_RETINEX_UNIFORM;Uniform
 TP_RETINEX_VARIANCE;Contrast
-TP_RETINEX_VARIANCE_TOOLTIP;Low variance increase local contrast and saturation, but can lead to artifacts.
+TP_RETINEX_VARIANCE_TOOLTIP;Low variance increases local contrast and saturation, but can lead to artifacts.
 TP_RETINEX_VIEW;Process
 TP_RETINEX_VIEW_MASK;Mask
 TP_RETINEX_VIEW_METHOD_TOOLTIP;Standard - Normal display.\nMask - Displays the mask.\nUnsharp mask - Displays the image with a high radius unsharp mask.\nTransmission - Auto/Fixed - Displays the file transmission-map, before any action on contrast and brightness.\n\nAttention: the mask does not correspond to reality, but is amplified to make it more visible.
@@ -4682,13 +4681,13 @@ TP_WAVELET_LEVTWO;Level 3
 TP_WAVELET_LEVZERO;Level 1
 TP_WAVELET_LIMDEN;Interaction levels 5-6 on levels 1-4
 TP_WAVELET_LINKEDG;Link to Edge Sharpness Strength
-TP_WAVELET_LIPST;Enhanced algoritm
+TP_WAVELET_LIPST;Enhanced algorithm
 TP_WAVELET_LOWLIGHT;Coarser levels luminance range
 TP_WAVELET_LOWTHR_TOOLTIP;Prevents amplification of fine textures and noise.
 TP_WAVELET_MEDGREINF;First level
 TP_WAVELET_MEDI;Reduce artifacts in blue sky
 TP_WAVELET_MEDILEV;Edge detection
-TP_WAVELET_MEDILEV_TOOLTIP;When you enable Edge Detection, it is recommended:\n- to disabled low contrast levels to avoid artifacts,\n- to use high values of gradient sensitivity.\n\nYou can modulate the strength with 'refine' from Denoise and Refine.
+TP_WAVELET_MEDILEV_TOOLTIP;When you enable Edge Detection, it is recommended:\n- to disable low contrast levels to avoid artifacts,\n- to use high values of gradient sensitivity.\n\nYou can modulate the strength with 'refine' from Denoise and Refine.
 TP_WAVELET_MERGEC;Merge chroma
 TP_WAVELET_MERGEL;Merge luma
 TP_WAVELET_MIXCONTRAST;Reference
@@ -4742,10 +4741,10 @@ TP_WAVELET_SHOWMASK;Show wavelet 'mask'
 TP_WAVELET_SIGM;Radius
 TP_WAVELET_SIGMA;Attenuation response
 TP_WAVELET_SIGMAFIN;Attenuation response
-TP_WAVELET_SIGMA_TOOLTIP;The effect of the contrast sliders is stronger in medium contrast details, and weaker in high and low contrast details.\n With this slider you can control how quickly the effect dampens towards the extreme contrasts.\n The higher the slider is set, the wider the range of contrasts which will get a strong change, and the higher the risk to generate artifacts.\n .The lower it is, the more the effect will be pinpointed towards a narrow range of contrast values.
-TP_WAVELET_SKIN;Skin targetting/protection
+TP_WAVELET_SIGMA_TOOLTIP;The effect of the contrast sliders is stronger in medium contrast details, and weaker in high and low contrast details.\nWith this slider, you can control how quickly the effect dampens towards the extreme contrasts.\nThe higher the slider is set, the wider the range of contrasts which will get a strong change, and the higher the risk to generate artifacts.\nThe lower it is, the more the effect will be pinpointed towards a narrow range of contrast values.
+TP_WAVELET_SKIN;Skin targeting/protection
 TP_WAVELET_SKIN_TOOLTIP;At -100 skin-tones are targetted.\nAt 0 all tones are treated equally.\nAt +100 skin-tones are protected while all other tones are affected.
-TP_WAVELET_SKY;Hue targetting/protection
+TP_WAVELET_SKY;Hue targeting/protection
 TP_WAVELET_SKY_TOOLTIP;Allows you to target or protect a range of hues.\nAt -100 selected hues are targetted.\nAt 0 all hues are treated equally.\nAt +100 selected hues are protected while all other hues are targetted.
 TP_WAVELET_SOFTRAD;Soft radius
 TP_WAVELET_STREN;Refine
@@ -4809,12 +4808,12 @@ TP_WBALANCE_HMI;HMI
 TP_WBALANCE_ITCWALG_TOOLTIP;Allows you to switch to the other Alternative temperature (Alt_temp), when possible.\nInactive in the "single choice" case.
 TP_WBALANCE_ITCWBDELTA_TOOLTIP;Fixed for each "green" iteration tried, the temperature difference to be taken into account.
 TP_WBALANCE_ITCWBFGREEN_TOOLTIP;Find the best compromise between Student and green.
-TP_WBALANCE_ITCWBMINSIZEPATCH_TOOLTIP;Allows you to set the minimum patch value. values that are too low can lead to a lack of correlation.
+TP_WBALANCE_ITCWBMINSIZEPATCH_TOOLTIP;Allows you to set the minimum patch value. Values that are too low can lead to a lack of correlation.
 TP_WBALANCE_ITCWBNOPURPLE_TOOLTIP;Allows you to filter magenta/purple data from the image. If the box is checked a filter limiting the value of Y is applied. By default this value is 0.4. You can change it in 'options' Itcwb_Ypurple (Maximum 1)
 TP_WBALANCE_ITCWBPRECIS_TOOLTIP;The lower the value, the more relevant the data, but increases the processing time. Since the processing time is low, this parameter should generally be able to remain at the default value
 TP_WBALANCE_ITCWBRGREEN_TOOLTIP;Sets the green value review amplitude in iterations, from low amplitude 0.82 to 1.25 to maximum amplitude 0.4 to 4.
-TP_WBALANCE_ITCWBSIZEPATCH_TOOLTIP;This setting sets the size of color datas used by algorithm.
-TP_WBALANCE_ITCWBSIZE_TOOLTIP;This setting sets the number of iterations to find the best correspondence between the reference spectral colors and those in xyY value of the image. A value of 3 seams a good compromise.
+TP_WBALANCE_ITCWBSIZEPATCH_TOOLTIP;This setting sets the size of color data used by the algorithm.
+TP_WBALANCE_ITCWBSIZE_TOOLTIP;This setting sets the number of iterations to find the best correspondence between the reference spectral colors and the xyY values of the image. A value of 3 seems like a good compromise.
 TP_WBALANCE_ITCWBTHRES_TOOLTIP;Limits comparison sampling between spectral data and image data.
 TP_WBALANCE_ITCWB_ALG;Remove 2 pass algorithm
 TP_WBALANCE_ITCWB_CUSTOM;Use Custom temperature & tint
@@ -4840,10 +4839,10 @@ TP_WBALANCE_ITCWB_SIZE;Size of ref. color compare to histogram
 TP_WBALANCE_ITCWB_SIZEPATCH;Size of color patch
 TP_WBALANCE_ITCWB_THRES;Colors used in picture (preset)
 TP_WBALANCE_ITCWCUSTOM_TOOLTIP;Allows you to use Custom settings Temperature and Green (tint).\n\nUsage tips:\n1) start Itcwb , enable 'Use Custom temperature and tint'.\n2) Set 'Temperature and tint' to your liking :free, Pick,...(Custom)\n3) go back to 'Temperature correlation'.\n\nYou cannot use : 2 passes, AWB temperature bias, Green refinement.
-TP_WBALANCE_ITCWFORCED_TOOLTIP;By default (box not checked) the data scanned during sampling is brought back to the sRGB profile, which is the most widespread, both for calibrating DCP or ICC profiles with the Colorchecker24, or used on the web.\n If you have very high gamut images (some flowers, artificial colors), then it may be necessary to use the entire CIExy diagram, the profile used will be ACESP0. In this second case, the number of colors that can be used in internal to the algorithm will be more important.
+TP_WBALANCE_ITCWFORCED_TOOLTIP;By default (box not checked), the data scanned during sampling is brought back into the sRGB gamut, which is the most widely used gamut, both for calibrating DCP or ICC profiles with the ColorChecker 24, on the web.\nIf you have very large gamut images (some flowers, artificial colors), then it may be necessary to use the entire CIExy diagram. The profile used will be ACES AP0. In this second case, the number of colors that can be used in the algorithm will be more important.
 TP_WBALANCE_ITCWGREEN;Green refinement
 TP_WBALANCE_ITCWGREEN_TOOLTIP;Allows you to change the "tint" (green) which will serve as a reference when starting the algorithm. It has substantially the same role for greens as "AWB temperature bias" for temperature.\nThe whole algorithm is recalculated.
-TP_WBALANCE_ITCWPRIM_TOOLTIP;Allows you to select the image sampling.\n'Close to full CIE diagram' almost uses the data present on the sensor, possibly including the imaginary colors.\n'Camera XYZ matrix' - uses the matrix directly derived from Color Matrix.\n'Medium sampling' (default) - near Pointer's gamut: corresponds substantially to the most common cases of human vision.\nThe other choice 'Low sampling and Ignore camera settings' allow you to isolate high gamut parts of the image and forces the algorithm in some cases (tint > 0.8,...) to ignore camera settings. This will obviously have an impact on the result.\n\nThis sampling only has an influence on the channel multipliers, it has nothing to do with the "working profile" and does not modify the gamut of the image.
+TP_WBALANCE_ITCWPRIM_TOOLTIP;Allows you to select the image sampling.\n'Close to full CIE diagram' - uses almost all the data present from the sensor, possibly including imaginary colors.\n'Camera XYZ matrix' - uses the matrix directly derived from Color Matrix.\n'Medium sampling' (default) - near Pointer's gamut: corresponds substantially to the most common cases of human vision.\nThe other choice 'Low sampling and Ignore camera settings' allow you to isolate high gamut parts of the image and forces the algorithm in some cases (tint > 0.8, ...) to ignore camera settings. This will obviously have an impact on the result.\n\nThis sampling only has an influence on the channel multipliers. It has nothing to do with the "working profile" and does not modify the gamut of the image.
 TP_WBALANCE_ITCWSAMPLING_TOOLTIP;Allows you to use the old sampling algorithm to ensure better compatibility with 5.9. You must enable Observer 10° (default).
 TP_WBALANCE_JUDGEIII;JudgeIII
 TP_WBALANCE_LABEL;White Balance
@@ -4855,7 +4854,7 @@ TP_WBALANCE_METHOD;Method
 TP_WBALANCE_MULLABEL;Multipliers: r=%1 g=%2 b=%3
 TP_WBALANCE_MULLABEL_TOOLTIP;Values given for information purposes. You cannot change them.
 TP_WBALANCE_OBSERVER10;Observer 10° instead of Observer 2°
-TP_WBALANCE_OBSERVER10_TOOLTIP;The color management in RawTherapee (White balance, channel multipliers, highlight recovery,...) uses the spectral data of the illuminants and colors. Observer is an important parameter of this management which takes into account the angle of perception of the eye. In 1931 it was fixed at 2° (privileges the use of the cones). In 1964 it was fixed at 10° (privileges the use of the cones, but partially takes into account the rods).\nIn the rare case of a color drift with "Observer 2°" (probably due to the conversion matrix) "Observer 10°" must be selected.
+TP_WBALANCE_OBSERVER10_TOOLTIP;The color management in RawTherapee (White balance, channel multipliers, highlight recovery, ...) uses the spectral data of the illuminants and colors. Observer is an important parameter of this management which takes into account the angle of perception of the eye. In 1931 it was fixed at 2° (privileges the use of the cones). In 1964 it was fixed at 10° (privileges the use of the cones, but partially takes into account the rods).\nIn the rare case of a color drift with "Observer 2°" (probably due to the conversion matrix) "Observer 10°" must be selected.
 TP_WBALANCE_PATCHLABEL;Read colors:%1 Patch: Chroma:%2 Size=%3
 TP_WBALANCE_PATCHLABEL_TOOLTIP;Display number of read colors (max=237).\nDisplay calculated Patch Chroma.\nAWB temperature bias, lets try to reduce this value, a minimum may seem to optimize the algorithm.\n\nPatch size matching chroma optimization.
 TP_WBALANCE_PATCHLEVELLABEL;Patch: ΔE=%1 - datas x 9 Min:%2 Max=%3
@@ -4871,7 +4870,7 @@ TP_WBALANCE_SPOTWB;Use the pipette to pick the white balance from a neutral patc
 TP_WBALANCE_STUDLABEL;Correlation factor: %1 Passes:%2 Worst_alt=%3
 TP_WBALANCE_STUDLABEL0;Correlation factor: %1 Passes:%2 Alt=%3
 TP_WBALANCE_STUDLABEL1;Correlation factor: %1 Passes:%2 Best_alt=%3
-TP_WBALANCE_STUDLABEL_TOOLTIP;Display calculated Student correlation.\nLower values are better, where <0.005 is excellent,\n<0.01 is good, and >0.5 is poor.\nLow values do not mean that the white balance is good:\nif the illuminant is non-standard the results can be erratic.\nA value of 1000 means previous calculations are used and\nthe resultsare probably good.\n\nPasses : number of passes made.\nAlt_temp : Alternative temperature.
+TP_WBALANCE_STUDLABEL_TOOLTIP;Display calculated Student correlation.\nLower values are better, where <0.005 is excellent, <0.01 is good, and >0.5 is poor.\nLow values do not mean that the white balance is good:\nif the illuminant is non-standard, the results can be erratic.\nA value of 1000 means previous calculations are used and the results are probably good.\n\nPasses : number of passes made.\nAlt_temp : Alternative temperature.
 TP_WBALANCE_TEMPBIAS;AWB temperature bias
 TP_WBALANCE_TEMPBIAS_TOOLTIP;Allows to alter the computation of the 'auto white balance'\nby biasing it towards warmer or cooler temperatures. The bias\nis expressed as a percentage of the computed temperature,\nso that the result is given by 'computedTemp + computedTemp * bias'.\n\nYou can use "Awb temperature bias" to adjust the "Temperature correlation" results. Each movement of this command brings a new calculation of temperature, tint and correlation.
 TP_WBALANCE_TEMPERATURE;Temperature
@@ -4886,5 +4885,3 @@ ZOOMPANEL_ZOOMFITCROPSCREEN;Fit crop to screen\nShortcut: <b>f</b>
 ZOOMPANEL_ZOOMFITSCREEN;Fit whole image to screen\nShortcut: <b>Alt</b>-<b>f</b>
 ZOOMPANEL_ZOOMIN;Zoom In\nShortcut: <b>+</b>
 ZOOMPANEL_ZOOMOUT;Zoom Out\nShortcut: <b>-</b>
-//TP_WBALANCE_ITCWBNOPURPLE_TOOLTIP;By default when "Inpaint opposed" is activated, purple colors are not taken into account. However, if the image does not need highlight reconstruction, or if this image naturally contains purple tints (flowers, etc.), it may be necessary to deactivate, to take into account all the colors.
-//TP_WBALANCE_ITCWB_FORCED;Forces use of the entire CIE diagram
