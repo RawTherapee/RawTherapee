@@ -1169,6 +1169,13 @@ static void edge_enhance_1d(const double *in, double *out, const int width, cons
   const int kwidth = 3;
   const int khwidth = kwidth / 2;
 
+  // an image smaller than the kernel has no pixel that can be convolved
+  if(width < kwidth || height < kwidth)
+  {
+    for(size_t k = 0; k < (size_t)width * height; k++) out[k] = 0.0;
+    return;
+  }
+
   // select kernel
   const double *kernel = (dir == ASHIFT_ENHANCE_HORIZONTAL) ? (const double *)hkernel : (const double *)vkernel;
 
@@ -1196,29 +1203,38 @@ static void edge_enhance_1d(const double *in, double *out, const int width, cons
     }
   }
 
+  // border fill in output buffer, so we don't get pseudo lines at image frame.
+  // the convolution leaves a frame of khwidth pixels unwritten. fill the left
+  // and right columns of the convolved rows first and the top and bottom rows
+  // afterwards, so that every border pixel is copied from a pixel that has
+  // already been written. the output buffer is not initialized by the caller.
 #ifdef _OPENMP
 #pragma omp parallel for schedule(static)  shared(out)
 #endif
-  // border fill in output buffer, so we don't get pseudo lines at image frame
-  for(int j = 0; j < height; j++)
-    for(int i = 0; i < width; i++)
-    {
-      double val = out[j * width + i];
+  for(int j = khwidth; j < height - khwidth; j++)
+  {
+    double *row = out + (size_t)j * width;
 
-      if(j < khwidth)
-        val = out[(khwidth - j) * width + i];
-      else if(j >= height - khwidth)
-        val = out[(j - khwidth) * width + i];
-      else if(i < khwidth)
-        val = out[j * width + (khwidth - i)];
-      else if(i >= width - khwidth)
-        val = out[j * width + (i - khwidth)];
+    for(int i = 0; i < khwidth; i++)
+      row[i] = row[khwidth - i];
 
-      out[j * width + i] = val;
+    for(int i = width - khwidth; i < width; i++)
+      row[i] = row[i - khwidth];
+  }
 
-      // jump over center of image
-      if(i == khwidth && j >= khwidth && j < height - khwidth) i = width - khwidth;
-    }
+  for(int j = 0; j < khwidth; j++)
+  {
+    const double *src = out + (size_t)(khwidth - j) * width;
+    double *dst = out + (size_t)j * width;
+    for(int i = 0; i < width; i++) dst[i] = src[i];
+  }
+
+  for(int j = height - khwidth; j < height; j++)
+  {
+    const double *src = out + (size_t)(j - khwidth) * width;
+    double *dst = out + (size_t)j * width;
+    for(int i = 0; i < width; i++) dst[i] = src[i];
+  }
 }
 
 // edge enhancement in both directions

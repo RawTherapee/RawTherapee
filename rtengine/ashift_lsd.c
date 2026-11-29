@@ -1239,6 +1239,23 @@ struct rect
 };
 
 /*----------------------------------------------------------------------------*/
+/** Check that a rectangle has finite geometry.
+
+    A region whose gradient norms are not finite, or overflow when they
+    are summed, gets a center and an angle that are NaN. The rectangle
+    iterator (see \ref rect_iter) never terminates on such a rectangle,
+    because every comparison against its limits is false.
+ */
+static int rect_is_finite(const struct rect * r)
+{
+  return r != NULL &&
+         isfinite(r->x1) && isfinite(r->y1) &&
+         isfinite(r->x2) && isfinite(r->y2) &&
+         isfinite(r->width) && isfinite(r->theta) &&
+         isfinite(r->dx) && isfinite(r->dy);
+}
+
+/*----------------------------------------------------------------------------*/
 /** Copy one rectangle structure to another.
  */
 static void rect_copy(struct rect * in, struct rect * out)
@@ -2188,6 +2205,9 @@ double * LineSegmentDetection( int * n_out,
         /* construct rectangular approximation for the region */
         region2rect(reg,reg_size,modgrad,reg_angle,prec,p,&rec);
 
+        /* reject regions that do not give a finite rectangle */
+        if( !rect_is_finite(&rec) ) continue;
+
         /* Check if the rectangle exceeds the minimal density of
            region points. If not, try to improve the region.
            The rectangle will be rejected if the final one does
@@ -2199,6 +2219,9 @@ double * LineSegmentDetection( int * n_out,
          */
         if( !refine( reg, &reg_size, modgrad, reg_angle,
                      prec, p, &rec, used, angles, density_th ) ) continue;
+
+        /* 'refine' may have computed a new rectangle */
+        if( !rect_is_finite(&rec) ) continue;
 
         /* compute NFA value */
         log_nfa = rect_improve(&rec,angles,logNT,log_eps);
