@@ -13,6 +13,7 @@
 #012 2025-03-28 syyrmb
 #013 2025-07-08 syyrmb
 #014 2026-05-03 syyrmb
+#015 2026-11-30 HarleyInfinite
 #100
 #101 @LANGUAGE_DISPLAY_NAME=简体中文
 
@@ -66,6 +67,7 @@ DYNPROFILEEDITOR_PROFILE;处理配置规则
 EDITWINDOW_TITLE;图片编辑
 EDIT_OBJECT_TOOLTIP;在预览区显示一个允许你调整本工具的可视窗口
 EDIT_PIPETTE_TOOLTIP;若希望添加一个调整点，请单击此按钮，然后按住Ctrl键并用鼠标左键点击预览区中你想调整的地方。\n若要对该点做调整，请按住Ctrl键单击预览区中的对应位置，然后松开Ctrl（除非你希望精调）并按住鼠标左键，上/下移动鼠标即可调整曲线中的点
+ERROR_MSG_METADATA_VALUE;元数据：无法将 %1 设置为 %2
 EXIFFILTER_APERTURE;光圈
 EXIFFILTER_CAMERA;相机
 EXIFFILTER_EXPOSURECOMPENSATION;曝光补偿值 (EV)
@@ -77,6 +79,8 @@ EXIFFILTER_LENS;镜头
 EXIFFILTER_METADATAFILTER;启用元数据过滤器
 EXIFFILTER_PATH;文件路径
 EXIFFILTER_SHUTTER;快门
+EXIFPANEL_ACTIVATE_ALL_HINT;选择全部标签
+EXIFPANEL_ACTIVATE_NONE_HINT;取消选择全部标签
 EXIFPANEL_ADDEDIT;添加/编辑
 EXIFPANEL_ADDEDITHINT;添加/编辑标签
 EXIFPANEL_ADDTAGDLG_ENTERVALUE;输入内容
@@ -993,27 +997,47 @@ ICCPROFCREATOR_SAVEDIALOG_TITLE;将ICC档案保存为...
 ICCPROFCREATOR_TRC_PRESET;色调响应曲线
 INSPECTOR_WINDOW_TITLE;检视器
 IPTCPANEL_CATEGORY;类别
+IPTCPANEL_CATEGORYHINT;填写图片提供者认定的主题类别
 IPTCPANEL_CITY;城市
+IPTCPANEL_CITYHINT;输入图片拍摄地所在的城市名
 IPTCPANEL_COPYHINT;将IPTC设置复制到剪贴板
+IPTCPANEL_COPYRIGHT;版权声明
+IPTCPANEL_COPYRIGHTHINT;输入图片当前权利人的版权声明，例如©2008 Jane Doe
 IPTCPANEL_COUNTRY;国家
-IPTCPANEL_COUNTRYHINT;输入图片拍摄地所处在的国家名
-IPTCPANEL_CREDIT;提供者
-IPTCPANEL_CREDITHINT;图片提供者, 未必是作者
+IPTCPANEL_COUNTRYHINT;输入图片拍摄地所在的国家名
+IPTCPANEL_CREATOR;创作者
+IPTCPANEL_CREATORHINT;输入图片创作者的姓名
+IPTCPANEL_CREATORJOBTITLE;创作者职务
+IPTCPANEL_CREATORJOBTITLEHINT;输入“创作者”字段中所列人员的职务
+IPTCPANEL_CREDIT;署名
+IPTCPANEL_CREDITHINT;输入图片发布时应使用的署名
 IPTCPANEL_DATECREATED;创作日期
+IPTCPANEL_DATECREATEDHINT;输入图片的拍摄日期
 IPTCPANEL_DESCRIPTION;描述
+IPTCPANEL_DESCRIPTIONHINT;输入图片说明，描述画面中有谁、发生了什么以及事情发生的原因，可写明人物姓名或他们与画面中事件的关系
+IPTCPANEL_DESCRIPTIONWRITER;描述撰写者
+IPTCPANEL_DESCRIPTIONWRITERHINT;输入撰写、编辑或校订图片描述的人员姓名
 IPTCPANEL_EMBEDDED;内嵌
 IPTCPANEL_EMBEDDEDHINT;将IPTC数据重置为图片内嵌数据
 IPTCPANEL_HEADLINE;摘要
-IPTCPANEL_INSTRUCTIONS;指令
+IPTCPANEL_HEADLINEHINT;输入可随图片发布的简短摘要
+IPTCPANEL_INSTRUCTIONS;使用要求
+IPTCPANEL_INSTRUCTIONSHINT;输入有关暂缓发布的信息，或版权字段未涵盖的其他限制
 IPTCPANEL_KEYWORDS;关键词
 IPTCPANEL_KEYWORDSHINT;输入一些能够描述图片内容的关键词，词语或短语
 IPTCPANEL_PASTEHINT;粘贴剪贴板内的IPTC设置
 IPTCPANEL_PROVINCE;省/州
-IPTCPANEL_PROVINCEHINT;输入图片拍摄地所处在的省或州
+IPTCPANEL_PROVINCEHINT;输入图片拍摄地所在的省（或州）名
 IPTCPANEL_RESET;重置
 IPTCPANEL_RESETHINT;重置为默认配置
 IPTCPANEL_SOURCE;来源
+IPTCPANEL_SOURCEHINT;输入或修改图片来源，例如向你提供图片的个人或机构
+IPTCPANEL_SUPPCATEGORIES;补充类别
+IPTCPANEL_SUPPCATEGORIESHINT;进一步说明图片的主题
 IPTCPANEL_TITLE;标题
+IPTCPANEL_TITLEHINT;输入图片的简短名称，也可使用文件名
+IPTCPANEL_TRANSREFERENCE;任务ID
+IPTCPANEL_TRANSREFERENCEHINT;输入用于工作流程管理或追踪的任务标识
 MAIN_BUTTON_FULLSCREEN;全屏
 MAIN_BUTTON_NAVNEXT_TOOLTIP;跳转到当前编辑图片的下一张图像。\n快捷键：<b>Shift-F4</b>\n\n若要跳转到当前选中图片的下一张图像：\n快捷键： <b>F4</b>
 MAIN_BUTTON_NAVPREV_TOOLTIP;跳转到当前编辑图片的上一张图像。\n快捷键：<b>Shift-F3</b>\n\n若要跳转到当前选中图片的上一张图像：\nShortcut: <b>F3</b>
@@ -2892,9 +2916,6 @@ ZOOMPANEL_ZOOMOUT;缩放拉远\n快捷键：<b>-</b>
 ! Untranslated keys follow; remove the ! prefix after an entry is translated.
 !!!!!!!!!!!!!!!!!!!!!!!!!
 
-!ERROR_MSG_METADATA_VALUE;Metadata: error setting %1 to %2
-!EXIFPANEL_ACTIVATE_ALL_HINT;Select all tags
-!EXIFPANEL_ACTIVATE_NONE_HINT;Unselect all tags
 !HISTORY_MSG_112;--unused--
 !HISTORY_MSG_236;--unused--
 !HISTORY_MSG_277;--unused--
@@ -3742,26 +3763,6 @@ ZOOMPANEL_ZOOMOUT;缩放拉远\n快捷键：<b>-</b>
 !ICCPROFCREATOR_PROF_V2;ICC v2
 !ICCPROFCREATOR_PROF_V4;ICC v4
 !ICCPROFCREATOR_SLOPE;Slope
-!IPTCPANEL_CATEGORYHINT;Identifies the subject of the image in the opinion of the provider.
-!IPTCPANEL_CITYHINT;Enter the name of the city pictured in this image.
-!IPTCPANEL_COPYRIGHT;Copyright notice
-!IPTCPANEL_COPYRIGHTHINT;Enter a Notice on the current owner of the Copyright for this image, such as ©2008 Jane Doe.
-!IPTCPANEL_CREATOR;Creator
-!IPTCPANEL_CREATORHINT;Enter the name of the person that created this image.
-!IPTCPANEL_CREATORJOBTITLE;Creator's job title
-!IPTCPANEL_CREATORJOBTITLEHINT;Enter the Job Title of the person listed in the Creator field.
-!IPTCPANEL_DATECREATEDHINT;Enter the Date the image was taken.
-!IPTCPANEL_DESCRIPTIONHINT;Enter a 'caption' describing the who, what, and why of what is happening in this image, this might include names of people, and/or their role in the action that is taking place within the image.
-!IPTCPANEL_DESCRIPTIONWRITER;Description writer
-!IPTCPANEL_DESCRIPTIONWRITERHINT;Enter the name of the person involved in writing, editing or correcting the description of the image.
-!IPTCPANEL_HEADLINEHINT;Enter a brief publishable synopsis or summary of the contents of the image.
-!IPTCPANEL_INSTRUCTIONSHINT;Enter information about embargoes, or other restrictions not covered by the Copyright field.
-!IPTCPANEL_SOURCEHINT;Enter or edit the name of a person or party who has a role in the content supply chain, such as a person or entity from whom you received this image from.
-!IPTCPANEL_SUPPCATEGORIES;Supplemental categories
-!IPTCPANEL_SUPPCATEGORIESHINT;Further refines the subject of the image.
-!IPTCPANEL_TITLEHINT;Enter a short verbal and human readable name for the image, this may be the file name.
-!IPTCPANEL_TRANSREFERENCE;Job ID
-!IPTCPANEL_TRANSREFERENCEHINT;Enter a number or identifier needed for workflow control or tracking.
 !MAIN_BUTTON_ICCPROFCREATOR;ICC Profile Creator
 !MAIN_BUTTON_NAVSYNC_TOOLTIP;Synchronize the File Browser or Filmstrip with the Editor to reveal the thumbnail of the currently opened image, and clear any active filters.\nShortcut: <b>x</b>\n\nAs above, but without clearing active filters:\nShortcut: <b>y</b>\n(Note that the thumbnail of the opened image will not be shown if filtered out).
 !MAIN_MSG_IMAGEUNPROCESSED;This command requires all selected images to be queue-processed first.
