@@ -21,6 +21,7 @@
 
  */
 #include <cmath>
+#include <optional>
 #include <fftw3.h>
 
 #include "improcfun.h"
@@ -12298,8 +12299,12 @@ void ImProcFunctions::DeNoise(int sp, int call, int aut,  bool noiscfactiv, cons
 
         //StopWatch Stop1("locallab Denoise called");
 
+        // FFTW planning is not thread-safe. Keep fftwMutex locked for the rest
+        // of this block so that the fftw_denoise() calls below are protected.
+        std::optional<MyMutex::MyLock> fftwLock;
+
         if (aut == 0) {
-            MyMutex::MyLock lock(*fftwMutex);
+            fftwLock.emplace(*fftwMutex);
         }
 
         if (lp.noisecf >= 0.01f || lp.noisecc >= 0.01f || aut == 1 || aut == 2) {
