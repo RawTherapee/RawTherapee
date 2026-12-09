@@ -198,7 +198,10 @@ option(WITH_SYSTEM_FMT "Build using system FMT library." OFF)
 option(WITH_SYSTEM_KLT "Build using system KLT library." OFF)
 option(WITH_SYSTEM_LIBRAW "Build using system LibRaw library." OFF)
 option(OPTION_OMP "Build with OpenMP support" ON)
-option(WITH_SIMDE "Build with SIMD Everywhere support" OFF)
+# AUTO enables SIMDe only when the target CPU has no SSE2 (e.g. ARM), so that
+# the SSE2 code paths are translated to native SIMD (e.g. NEON) there.
+set(WITH_SIMDE "AUTO" CACHE STRING "Build with SIMD Everywhere support")
+set_property(CACHE WITH_SIMDE PROPERTY STRINGS AUTO ON OFF)
 
 # Profiling options
 option(WITH_BENCHMARK "Build with StopWatch benchmarking" OFF)

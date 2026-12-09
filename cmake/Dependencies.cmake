@@ -106,11 +106,55 @@ macro(rt_setup_dependencies)
         target_compile_definitions(PkgConfig::CANBERRA INTERFACE "USE_CANBERRA")
     endif()
 
-    if(WITH_SIMDE)
+    rt_setup_simde()
+endmacro()
+
+# Decide whether to build with SIMDe.
+# ON requires SIMDe, OFF disables it. AUTO enables it only when the target CPU
+# has no SSE2 (e.g. ARM) and SIMDe is installed. Without SSE2 or SIMDe, all
+# SSE2 code paths are disabled and the much slower scalar code is used.
+macro(rt_setup_simde)
+    if(WITH_SIMDE STREQUAL "AUTO")
+        include(CheckCXXSourceCompiles)
+        check_cxx_source_compiles(
+            "
+            #ifndef __SSE2__
+            #error target has no SSE2
+            #endif
+            int main() { return 0; }
+            "
+            RT_TARGET_HAS_SSE2
+        )
+        if(RT_TARGET_HAS_SSE2)
+            set(RT_USE_SIMDE OFF)
+        else()
+            pkg_check_modules(SIMDE simde)
+            if(SIMDE_FOUND)
+                set(RT_USE_SIMDE ON)
+            else()
+                set(RT_USE_SIMDE OFF)
+                message(
+                    WARNING
+                        "The target CPU has no SSE2 and SIMDe was not found. "
+                        "RawTherapee will be built without SIMD optimizations, "
+                        "which makes image processing much slower. Install "
+                        "SIMDe (https://github.com/simd-everywhere/simde) to "
+                        "enable them."
+                )
+            endif()
+        endif()
+    elseif(WITH_SIMDE)
         pkg_check_modules(SIMDE REQUIRED simde)
+        set(RT_USE_SIMDE ON)
+    else()
+        set(RT_USE_SIMDE OFF)
+    endif()
+
+    if(RT_USE_SIMDE)
         add_compile_definitions(RT_SIMDE)
         add_compile_definitions(SIMDE_ENABLE_NATIVE_ALIASES)
     endif()
+    message(STATUS "SIMDe: ${RT_USE_SIMDE} (WITH_SIMDE=${WITH_SIMDE})")
 endmacro()
 
 macro(rt_fetch_content)
