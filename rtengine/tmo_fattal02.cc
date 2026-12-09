@@ -884,10 +884,23 @@ void solve_pde_fft(Array2Df *F, Array2Df *U, Array2Df *buf, bool multithread, in
 
     // activate parallel execution of fft routines
 #ifdef RT_FFTW3F_OMP
+    // fftwf_plan_with_nthreads() changes a process-wide setting that is used
+    // by every plan created afterwards, including the plans that RGB_denoise
+    // creates on each preview update. Restore FFTW's default (1 thread) when
+    // leaving this function so the setting does not leak to other FFTW users.
+    struct FftwThreadsGuard {
+        const bool active;
+        ~FftwThreadsGuard()
+        {
+            if (active) {
+                fftwf_plan_with_nthreads(1);
+            }
+        }
+    } fftwThreadsGuard{multithread};
 
     if (multithread) {
         fftwf_init_threads();
-        fftwf_plan_with_nthreads(omp_get_num_procs());
+        fftwf_plan_with_nthreads(omp_get_max_threads());
     }
 
 // #else
