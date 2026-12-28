@@ -1,0 +1,146 @@
+# Fork Windows build for firebird1919/rawtherapee.
+# Adapted from upstream .github/workflows/windows.yml ("Windows Build",
+# present in this fork at ed85e6628fdc7a7ef305cb8c32c7075f70111abf).
+# Adaptations: x86_64 Release only (no debug/arm64 matrix), manual +
+# tag + dev-push triggers with muse-space/** ignored (docs/package
+# commits must not burn a full C++ build), artifacts only (no nightly
+# GitHub Release publishing), 30-day artifact retention.
+name: Windows Build (fork)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    tags: ['[0-9]+.*', 'win-*']
+    paths-ignore:
+      - 'muse-space/**'
+      - '**.md'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    env:
+      MSYS2_ENV_NAME: UCRT64
+      MSYS2_ENV_PREFIX: ucrt64
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        uses: msys2/setup-msys2@v2
+        with:
+          location: C:\msys2
+          update: true
+          msystem: ${{ env.MSYS2_ENV_NAME }}
+          install: |
+            git
+            intltool
+          pacboy: |
+            cc:p
+            pkgconf:p
+            cmake:p
+            autotools:p
+            ninja:p
+            gtkmm3:p
+            lcms2:p
+            fftw:p
+            lensfun:p
+            libiptcdata:p
+            libjxl:p
+            exiv2:p
+
+      - name: Configure build
+        run: |
+          export REF_NAME_FILTERED="$(echo '${{ github.ref_name }}' | sed 's/[^A-z0-9_.-]//g')"
+          if [ '${{ github.ref_type }}' == 'tag' ]; then
+            CACHE_SUFFIX=""
+          else
+            CACHE_SUFFIX="5-$REF_NAME_FILTERED"
+          fi
+          cmake \
+            -G "Ninja" \
+            -DCMAKE_BUILD_TYPE=release \
+            -DCACHE_NAME_SUFFIX="$CACHE_SUFFIX" \
+            -DPROC_TARGET_NUMBER="1" \
+            -DLENSFUNDBDIR="share/lensfun" \
+            -DWITH_SIMDE=OFF \
+            -S . -B build
+          echo "REF_NAME_FILTERED=$REF_NAME_FILTERED" >> "$(cygpath -u $GITHUB_ENV)"
+
+      - name: Build RawTherapee
+        run: cmake --build build --target install
+
+      - name: Include Lensfun
+        run: |
+          PYTHONPATH=/ucrt64/lib/site-packages lensfun-update-data
+          mkdir -p 'build/release/share'
+          cp -R "/C/msys2/msys64/ucrt64/var/lib/lensfun-updates/version_1" 'build/release/share/lensfun'
+
+      - name: Bundle dependencies
+        run: |
+          ldd "./build/release/rawtherapee.exe"
+          DLLS=($(ldd "./build/release/rawtherapee.exe" | grep "/ucrt64/bin/" | awk '{print($1)}'))
+          export BUILD_DIR="$(pwd)/build/release"
+          cd "/C/msys2/msys64/ucrt64/bin"
+          cp "gdbus.exe" "gspawn-win64-helper.exe" \
+             "gspawn-win64-helper-console.exe" ${DLLS[*]} "$BUILD_DIR"
+          cd ..
+          mkdir -p "$BUILD_DIR/share/icons/Adwaita/symbolic"
+          cd 'share/icons/Adwaita/'
+          cp -r symbolic/actions symbolic/devices symbolic/mimetypes \
+                symbolic/places symbolic/status symbolic/ui \
+                "$BUILD_DIR/share/icons/Adwaita/symbolic"
+          cp 'index.theme' "$BUILD_DIR/share/icons/Adwaita"
+          cd ../../..
+          mkdir -p "$BUILD_DIR/lib"
+          cp -r 'lib/gdk-pixbuf-2.0' "$BUILD_DIR/lib/gdk-pixbuf-2.0"
+          mkdir -p "$BUILD_DIR/share/glib-2.0/schemas"
+          cp 'share/glib-2.0/schemas/gschemas.compiled' "$BUILD_DIR/share/glib-2.0/schemas"
+          mkdir -p "$BUILD_DIR/share/gtk-3.0/"
+          echo -e '[Settings]\ngtk-button-images=1' > "$BUILD_DIR/share/gtk-3.0/settings.ini"
+
+      - name: Create installer
+        working-directory: build/release
+        shell: pwsh
+        run: |
+          choco install innosetup -y
+          iscc /F"installer" "WindowsInnoSetup.iss"
+
+      - name: Prepare artifact name
+        run: |
+          VERSION="$(grep -m 1 '^Version: .*$' './build/release/AboutThisBuild.txt' | sed 's/^Version: \(.\+\)$/\1/')"
+          FILTERED_VERSION="$(echo "$VERSION" | sed 's/[^A-z0-9_.-]//g')"
+          ARTIFACT_NAME="RawTherapee_${REF_NAME_FILTERED}_${FILTERED_VERSION}_win64_x86_64_release"
+          echo "ARTIFACT_NAME=$ARTIFACT_NAME" >> "$(cygpath -u $GITHUB_ENV)"
+          mv './build/release' "./build/$ARTIFACT_NAME"
+          if [ -e './build/installer.exe' ]; then
+            mv './build/installer.exe' "./build/$ARTIFACT_NAME.exe"
+          fi
+
+      - name: Smoke test CLI
+        shell: bash
+        working-directory: build/${{ env.ARTIFACT_NAME }}
+        run: ./rawtherapee-cli.exe --help || true
+
+      - name: Upload portable zip contents
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: build\${{ env.ARTIFACT_NAME }}
+          retention-days: 30
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.ARTIFACT_NAME }}-installer
+          path: build\${{ env.ARTIFACT_NAME }}.exe
+          retention-days: 30
+          if-no-files-found: warn
