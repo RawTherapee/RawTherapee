@@ -26,6 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = {
     "flux-kontext": "flux-kontext-gguf.json",
+    "flux-kontext-q6": "flux-kontext-gguf_K6.json",
+    "flux-kontext-q4": "flux-kontext-gguf_K4.json",
     "sdxl-inpaint": "sdxl-inpaint.json",
     "lama-removal": "lama-removal.json",
 }
