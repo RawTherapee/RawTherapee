@@ -1,0 +1,8 @@
+{
+  "description": "A private batch photo editor that develops RAW and JPEG photos with the RawTherapee engine, PP3 profiles, before/after previews, and Muse Cloud Drive storage.",
+  "entry": "client/dist/index.html",
+  "name": "RawTherapee Batch Editor",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "rawtherapee-batch-editor"
+}

@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798420055275,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798420055275,
+      "tag": "0002_rawtherapee_editor_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798421073339,
+      "tag": "0003_photo_rank_and_color_label",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798421343687,
+      "tag": "0004_reference_files",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798440256478,
+      "tag": "0005_bridge_job_drive_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798441522277,
+      "tag": "0006_bridge_browse_listing",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 22px;
+  --text-xl: 19px;
+  --text-xl--line-height: 24px;
+  --text-2xl: 22px;
+  --text-2xl--line-height: 28px;
+}
+
+/* RawTherapee 5.12 dark-grey theme (owner's desktop UI), both color schemes. */
+:root {
+  color-scheme: dark;
+  --bg: #333333;
+  --surface: #454545;
+  --surface2: #3a3a3a;
+  --panel: #4d4d4d;
+  --canvas: #262626;
+  --text: #e6e6e6;
+  --dim: #b5b5b5;
+  --border: #2b2b2b;
+  --border2: #5c5c5c;
+  --accent: #4a90d9;
+  --on-accent: #ffffff;
+  --good: #8bc34a;
+  --bad: #e57373;
+  --radius: 4px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@layer base {
+  button, [role="button"], select, summary { min-height: 1.75rem; }
+  input:not([type="checkbox"], [type="radio"], [type="range"]) { min-height: 1.75rem; }
+  body {
+    font-family: "Segoe UI", "Avenir Next", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+  }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  /* Reserve the scrollbar track so panels never shift sideways when
+     content height changes (e.g. while a slider render is in flight). */
+  .stable-scroll { scrollbar-gutter: stable; }
+  input[type="range"].rt-slider {
+    -webkit-appearance: none; appearance: none;
+    height: 18px; background: transparent; cursor: pointer; width: 100%;
+  }
+  input[type="range"].rt-slider::-webkit-slider-runnable-track {
+    height: 4px; border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--fill, 50%), #222 var(--fill, 50%), #222 100%);
+  }
+  input[type="range"].rt-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 13px; height: 13px; margin-top: -4.5px;
+    border-radius: 50%; background: #d9d9d9; border: 1px solid #222;
+  }
+  input[type="range"].rt-slider::-moz-range-track { height: 4px; border-radius: 2px; background: #222; }
+  input[type="range"].rt-slider::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
+  input[type="range"].rt-slider::-moz-range-thumb {
+    width: 12px; height: 12px; border-radius: 50%; background: #d9d9d9; border: 1px solid #222;
+  }
+  input[type="range"].rt-slider:disabled { opacity: 0.4; cursor: not-allowed; }
+}
