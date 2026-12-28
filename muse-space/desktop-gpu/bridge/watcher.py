@@ -60,14 +60,14 @@ def http_json(url, payload=None, timeout=30):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
 
-def upload_image(base, path: Path) -> str:
+def upload_image(base, path: Path, unique_prefix="") -> str:
     """POST /upload/image (multipart, stdlib). Returns ComfyUI filename."""
     boundary = uuid.uuid4().hex
     mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     body = b""
     body += f"--{boundary}\r\n".encode()
     body += (f'Content-Disposition: form-data; name="image"; '
-             f'filename="{path.name}"\r\n').encode()
+             f'filename="{unique_prefix}{path.name}"\r\n').encode()
     body += f"Content-Type: {mime}\r\n\r\n".encode()
     body += path.read_bytes() + b"\r\n"
     body += f"--{boundary}\r\n".encode()
@@ -116,8 +116,8 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     wf_file = WORKFLOWS[job["scenario"]]
     template = json.loads((ROOT / "workflows" / wf_file).read_text())
     template.pop("_comment", None)
-    input_name = upload_image(base, inbox / job["input"])
-    mask_name = upload_image(base, inbox / job["mask"]) if job.get("mask") else input_name
+    input_name = upload_image(base, inbox / job["input"], unique_prefix=job["id"] + "-" + uuid.uuid4().hex[:8] + "-")
+    mask_name = upload_image(base, inbox / job["mask"], unique_prefix=job["id"] + "-mask-") if job.get("mask") else input_name
     values = {
         "INPUT_IMAGE": input_name,
         "MASK_IMAGE": mask_name,
