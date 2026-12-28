@@ -165,6 +165,7 @@ public:
     void tbRightPanel_1_toggled ();
     void tbTopPanel_1_toggled ();
     void beforeAfterToggled ();
+    void compareSliderToggled ();
     void tbBeforeLock_toggled();
     void saveAsPressed ();
     void queueImgPressed ();
@@ -209,6 +210,7 @@ public:
 
 private:
     void close ();
+    void rebuildBeforeView ();
 
     BatchQueueEntry*    createBatchQueueEntry ();
     bool                idle_imageSaved (ProgressConnector<int> *pc, rtengine::IImagefloat* img, Glib::ustring fname, SaveFormat sf, rtengine::procparams::ProcParams &pparams);
@@ -233,6 +235,8 @@ private:
     Gtk::ToggleButton* tbBeforeLock;
     //bool bAllSidePanelsVisible;
     Gtk::ToggleButton* beforeAfter;
+    Gtk::ToggleButton* compareSlider;
+    bool beforeAfterModeChanging;
     Gtk::Paned* hpanedl;
     Gtk::Paned* hpanedr;
     Gtk::Image *iHistoryShow, *iHistoryHide;

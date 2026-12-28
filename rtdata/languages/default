@@ -1967,6 +1967,7 @@ MAIN_TOOLTIP_SHOWHIDELP1;Show/Hide the left panel.\nShortcut: <b>l</b>
 MAIN_TOOLTIP_SHOWHIDERP1;Show/Hide the right panel.\nShortcut: <b>Alt-l</b>
 MAIN_TOOLTIP_SHOWHIDETP1;Show/Hide the top panel.\nShortcut: <b>Shift-l</b>
 MAIN_TOOLTIP_THRESHOLD;Threshold
+MAIN_TOOLTIP_COMPARESLIDER;Toggle the <b>Before</b>/<b>After</b> compare slider.\nDrag the divider, double-click it to recenter, <b>,</b> / <b>.</b> to nudge.\nShortcut: <b>Shift-c</b>
 MAIN_TOOLTIP_TOGGLE;Toggle the <b>Before</b>/<b>After</b> view.\nShortcut: <b>Shift-b</b>
 MONITOR_PROFILE_SYSTEM;System default
 NAVIGATOR_B;B:

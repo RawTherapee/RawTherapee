@@ -55,6 +55,10 @@ ImageArea::ImageArea (ImageAreaPanel* p) : parent(p), fullImageWidth(0), fullIma
     signal_size_allocate().connect( sigc::mem_fun(*this, &ImageArea::on_resized) );
 
     dirty = false;
+    compareSliderActive = false;
+    compareDragging = false;
+    compareFraction = 0.5;
+    compareHost = nullptr;
     ipc = nullptr;
     iLinkedImageArea = nullptr;
 }
@@ -90,27 +94,54 @@ void ImageArea::on_realize()
     get_pango_context ()->set_cairo_font_options (cfo);
 }
 
+void ImageArea::ensureMainCropWindow (int width, int height, int deviceScale)
+{
+    if (!ipc || width <= 1 || height <= 1) {
+        return;
+    }
+
+    if (!mainCropWindow) {
+        mainCropWindow = new CropWindow (this, false, false);
+        mainCropWindow->setDecorated (false);
+        mainCropWindow->setFitZoomEnabled (true);
+        mainCropWindow->addCropWindowListener (this);
+        mainCropWindow->setCropGUIListener (cropgl);
+        mainCropWindow->setPointerMotionListener (pmlistener);
+        mainCropWindow->setPointerMotionHListener (pmhlistener);
+
+        // Needs to be before setSize()
+        mainCropWindow->cropHandler.setDeviceScale(deviceScale);
+
+        mainCropWindow->setPosition (0, 0);
+        mainCropWindow->setSize (width, height);  // this execute the refresh itself
+        mainCropWindow->enable();  // start processing !
+    } else {
+        int currentWidth = 0;
+        int currentHeight = 0;
+        mainCropWindow->getSize (currentWidth, currentHeight);
+
+        if (currentWidth != width || currentHeight != height
+                || mainCropWindow->cropHandler.getDeviceScale() != deviceScale) {
+            mainCropWindow->cropHandler.setDeviceScale(deviceScale);
+            mainCropWindow->setSize (width, height);  // this execute the refresh itself
+        }
+    }
+}
+
 void ImageArea::on_resized (Gtk::Allocation& req)
 {
     if (ipc && get_width() > 1) { // sometimes on_resize is called in some init state, causing wrong sizes
-        if (!mainCropWindow) {
-            mainCropWindow = new CropWindow (this, false, false);
-            mainCropWindow->setDecorated (false);
-            mainCropWindow->setFitZoomEnabled (true);
-            mainCropWindow->addCropWindowListener (this);
-            mainCropWindow->setCropGUIListener (cropgl);
-            mainCropWindow->setPointerMotionListener (pmlistener);
-            mainCropWindow->setPointerMotionHListener (pmhlistener);
+        int deviceScale = RTScalable::getScaleForWidget(this);
+        ensureMainCropWindow (get_width(), get_height(), deviceScale);
 
-            int deviceScale = RTScalable::getScaleForWidget(this);
-            // Needs to be before setSize()
-            mainCropWindow->cropHandler.setDeviceScale(deviceScale);
+        if (compareSliderActive && iLinkedImageArea) {
+            // The Before area is not packed in slider mode, so it never
+            // gets an allocation of its own: size it like the main area.
+            iLinkedImageArea->ensureMainCropWindow (get_width(), get_height(), deviceScale);
 
-            mainCropWindow->setPosition (0, 0);
-            mainCropWindow->setSize (get_width(), get_height());  // this execute the refresh itself
-            mainCropWindow->enable();  // start processing !
-        } else {
-            mainCropWindow->setSize (get_width(), get_height());  // this execute the refresh itself
+            if (iLinkedImageArea->mainCropWindow) {
+                iLinkedImageArea->mainCropWindow->setZoom (getZoom());
+            }
         }
 
         parent->syncBeforeAfterViews();
@@ -242,6 +273,115 @@ void ImageArea::redraw ()
         dirty = true;
         queue_draw ();
     }
+
+    if (compareHost) {
+        // Before image changed while painted inside the host preview.
+        compareHost->queue_draw ();
+    }
+}
+
+void ImageArea::setCompareSliderActive (bool active)
+{
+    compareSliderActive = active;
+
+    if (!active) {
+        compareDragging = false;
+    }
+
+    queue_draw ();
+}
+
+void ImageArea::setCompareFraction (double fraction)
+{
+    compareFraction = std::max (0.0, std::min (1.0, fraction));
+    queue_draw ();
+}
+
+void ImageArea::nudgeCompareFraction (double delta)
+{
+    setCompareFraction (compareFraction + delta);
+}
+
+void ImageArea::setCompareHost (ImageArea* host)
+{
+    compareHost = host;
+}
+
+double ImageArea::compareDividerX () const
+{
+    return compareFraction * get_width();
+}
+
+void ImageArea::drawCompareSlider (const ::Cairo::RefPtr< Cairo::Context> &cr)
+{
+    if (!iLinkedImageArea || !iLinkedImageArea->mainCropWindow) {
+        return;
+    }
+
+    const int width = get_width();
+    const int height = get_height();
+    const double dividerX = compareDividerX();
+
+    iLinkedImageArea->ensureMainCropWindow (width, height,
+                                            RTScalable::getScaleForWidget(this));
+
+    cr->save();
+    cr->rectangle (0, 0, dividerX, height);
+    cr->clip();
+    iLinkedImageArea->mainCropWindow->expose (cr);
+    cr->restore();
+
+    // Divider line and handle.
+    cr->save();
+    cr->set_source_rgba (0.0, 0.0, 0.0, 0.55);
+    cr->set_line_width (3.0);
+    cr->move_to (dividerX, 0);
+    cr->line_to (dividerX, height);
+    cr->stroke();
+    cr->set_source_rgb (1.0, 1.0, 1.0);
+    cr->set_line_width (1.5);
+    cr->move_to (dividerX, 0);
+    cr->line_to (dividerX, height);
+    cr->stroke();
+    const double handleY = height / 2.0;
+    cr->arc (dividerX, handleY, 11.0, 0, 6.283185307179586);
+    cr->set_source_rgba (0.0, 0.0, 0.0, 0.65);
+    cr->fill_preserve();
+    cr->set_source_rgb (1.0, 1.0, 1.0);
+    cr->stroke();
+    cr->set_line_width (1.5);
+    cr->move_to (dividerX - 5.0, handleY);
+    cr->line_to (dividerX - 1.5, handleY - 3.5);
+    cr->line_to (dividerX - 1.5, handleY + 3.5);
+    cr->close_path();
+    cr->move_to (dividerX + 5.0, handleY);
+    cr->line_to (dividerX + 1.5, handleY - 3.5);
+    cr->line_to (dividerX + 1.5, handleY + 3.5);
+    cr->close_path();
+    cr->fill();
+
+    // Before / After labels.
+    const struct { const char* key; double x; bool rightAlign; } labels[] = {
+        { "GENERAL_BEFORE", 8.0, false },
+        { "GENERAL_AFTER", width - 8.0, true },
+    };
+
+    for (const auto& label : labels) {
+        Glib::RefPtr<Pango::Layout> layout = create_pango_layout (M (label.key));
+        int textWidth = 0;
+        int textHeight = 0;
+        layout->get_pixel_size (textWidth, textHeight);
+        const double labelX = label.rightAlign ? label.x - textWidth : label.x;
+        cr->set_source_rgba (0.0, 0.0, 0.0, 0.55);
+        cr->rectangle (labelX - 4.0, 6.0, textWidth + 8.0, textHeight + 6.0);
+        cr->fill();
+        cr->set_source_rgb (1.0, 1.0, 1.0);
+        cr->move_to (labelX, 9.0);
+        layout->add_to_cairo_context (cr);
+        cr->fill();
+    }
+
+    cr->restore();
 }
 
 void ImageArea::switchPickerVisibility (bool isVisible)
@@ -269,6 +409,10 @@ bool ImageArea::on_draw(const ::Cairo::RefPtr< Cairo::Context> &cr)
         mainCropWindow->expose (cr);
     }
 
+    if (compareSliderActive) {
+        drawCompareSlider (cr);
+    }
+
     for (std::list<CropWindow*>::reverse_iterator i = cropWins.rbegin(); i != cropWins.rend(); ++i) {
         (*i)->expose (cr);
     }
@@ -287,6 +431,14 @@ bool ImageArea::on_draw(const ::Cairo::RefPtr< Cairo::Context> &cr)
 
 bool ImageArea::on_motion_notify_event (GdkEventMotion* event)
 {
+
+    if (compareDragging) {
+        if (get_width() > 0) {
+            setCompareFraction (event->x / get_width());
+        }
+
+        return true;
+    }
 
     if (focusGrabber) {
         focusGrabber->pointerMoved (event->state, event->x, event->y);
@@ -315,6 +467,21 @@ bool ImageArea::on_motion_notify_event (GdkEventMotion* event)
 
 bool ImageArea::on_button_press_event (GdkEventButton* event)
 {
+
+    if (compareSliderActive && event->button == 1
+            && std::abs (event->x - compareDividerX()) <= 8.0) {
+        if (event->type == GDK_2BUTTON_PRESS) {
+            setCompareFraction (0.5);
+        } else {
+            compareDragging = true;
+
+            if (get_width() > 0) {
+                setCompareFraction (event->x / get_width());
+            }
+        }
+
+        return true;
+    }
 
     if (focusGrabber) {
         focusGrabber->buttonPress (event->button, event->type, event->state, event->x, event->y);
@@ -345,6 +512,11 @@ bool ImageArea::on_scroll_event (GdkEventScroll* event)
 
 bool ImageArea::on_button_release_event (GdkEventButton* event)
 {
+
+    if (compareDragging && event->button == 1) {
+        compareDragging = false;
+        return true;
+    }
 
     if (focusGrabber) {
         focusGrabber->buttonRelease (event->button, event->type, event->state, event->x, event->y);

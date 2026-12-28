@@ -32,6 +32,7 @@
 #include "guiutils.h"
 #include "options.h"
 #include "navigator.h"
+#include "rtscalable.h"
 #include "previewwindow.h"
 #include "progressconnector.h"
 #include "procparamchangers.h"
@@ -714,6 +715,7 @@ EditorPanel::EditorPanel (FilePanel* filePanel)
       histogram_observable(nullptr), histogram_scope_type(ScopeType::NONE)
 {
 
+    beforeAfterModeChanging = false;
     set_orientation(Gtk::ORIENTATION_VERTICAL);
     epih = new EditorPanelIdleHelper;
     epih->epanel = this;
@@ -773,6 +775,12 @@ EditorPanel::EditorPanel (FilePanel* filePanel)
     beforeAfter->add (*beforeAfterIcon);
     beforeAfter->set_relief (Gtk::RELIEF_NONE);
     beforeAfter->set_tooltip_markup (M ("MAIN_TOOLTIP_TOGGLE"));
+
+    compareSlider = Gtk::manage (new Gtk::ToggleButton ());
+    Gtk::Image* compareSliderIcon = Gtk::manage (new RTImage ("beforeafter", Gtk::ICON_SIZE_LARGE_TOOLBAR));
+    compareSlider->add (*compareSliderIcon);
+    compareSlider->set_relief (Gtk::RELIEF_NONE);
+    compareSlider->set_tooltip_markup (M ("MAIN_TOOLTIP_COMPARESLIDER"));
 
     iBeforeLockON = new RTImage ("padlock-locked-small", Gtk::ICON_SIZE_LARGE_TOOLBAR);
     iBeforeLockOFF = new RTImage ("padlock-unlocked-small", Gtk::ICON_SIZE_LARGE_TOOLBAR);
@@ -838,6 +846,7 @@ EditorPanel::EditorPanel (FilePanel* filePanel)
     toolBarPanel->pack_start (*vseph, Gtk::PACK_SHRINK, 2);
     toolBarPanel->pack_start (*info, Gtk::PACK_SHRINK, 1);
     toolBarPanel->pack_start (*beforeAfter, Gtk::PACK_SHRINK, 1);
+    toolBarPanel->pack_start (*compareSlider, Gtk::PACK_SHRINK, 1);
     toolBarPanel->pack_start (*vsepi, Gtk::PACK_SHRINK, 2);
     toolBarPanel->pack_start (*tpc->getToolBar(), Gtk::PACK_SHRINK, 1);
     toolBarPanel->pack_start (*vsept, Gtk::PACK_SHRINK, 2);
@@ -1080,6 +1089,7 @@ EditorPanel::EditorPanel (FilePanel* filePanel)
     // connect event handlers
     info->signal_toggled().connect ( sigc::mem_fun (*this, &EditorPanel::info_toggled) );
     beforeAfter->signal_toggled().connect ( sigc::mem_fun (*this, &EditorPanel::beforeAfterToggled) );
+    compareSlider->signal_toggled().connect ( sigc::mem_fun (*this, &EditorPanel::compareSliderToggled) );
     hidehp->signal_toggled().connect ( sigc::mem_fun (*this, &EditorPanel::hideHistoryActivated) );
     tbRightPanel_1->signal_toggled().connect ( sigc::mem_fun (*this, &EditorPanel::tbRightPanel_1_toggled) );
     saveimgas->signal_pressed().connect ( sigc::mem_fun (*this, &EditorPanel::saveAsPressed) );
@@ -1297,8 +1307,8 @@ void EditorPanel::open (Thumbnail* tmb, rtengine::InitialImage* isrc)
     info_toggled ();
 
     if (beforeIarea) {
-        beforeAfterToggled();
-        beforeAfterToggled();
+        rebuildBeforeView();
+        rebuildBeforeView();
     }
 
     // If in single tab mode, the main crop window is not constructed the very first time
@@ -1827,6 +1837,26 @@ bool EditorPanel::handleShortcutKey (GdkEventKey* event)
                 case GDK_KEY_B:
                     beforeAfter->set_active (!beforeAfter->get_active());
                     return true;
+
+                case GDK_KEY_C:
+                    compareSlider->set_active (!compareSlider->get_active());
+                    return true;
+
+                case GDK_KEY_comma:
+                    if (compareSlider->get_active()) {
+                        iareapanel->imageArea->nudgeCompareFraction (-0.02);
+                        return true;
+                    }
+
+                    break;
+
+                case GDK_KEY_period:
+                    if (compareSlider->get_active()) {
+                        iareapanel->imageArea->nudgeCompareFraction (0.02);
+                        return true;
+                    }
+
+                    break;
 
                 case GDK_KEY_plus:
                 case GDK_KEY_equal:
@@ -2515,10 +2545,45 @@ void EditorPanel::historyBeforeLineChanged (const rtengine::procparams::ProcPara
 
 void EditorPanel::beforeAfterToggled ()
 {
+    if (beforeAfterModeChanging) {
+        return;
+    }
+
+    if (beforeAfter->get_active () && compareSlider->get_active ()) {
+        beforeAfterModeChanging = true;
+        compareSlider->set_active (false);
+        beforeAfterModeChanging = false;
+    }
+
+    rebuildBeforeView ();
+}
+
+void EditorPanel::compareSliderToggled ()
+{
+    if (beforeAfterModeChanging) {
+        return;
+    }
+
+    if (compareSlider->get_active () && beforeAfter->get_active ()) {
+        beforeAfterModeChanging = true;
+        beforeAfter->set_active (false);
+        beforeAfterModeChanging = false;
+    }
+
+    rebuildBeforeView ();
+}
+
+void EditorPanel::rebuildBeforeView ()
+{
 
     if (!ipc) {
         return;
     }
+
+    const bool sliderMode = compareSlider->get_active ();
+    const bool viewActive = beforeAfter->get_active () || sliderMode;
+
+    iareapanel->imageArea->setCompareSliderActive (false);
 
     removeIfThere (beforeAfterBox,  beforeBox, false);
     removeIfThere (afterBox,  afterHeaderBox, false);
@@ -2530,6 +2595,7 @@ void EditorPanel::beforeAfterToggled ()
 
         iareapanel->setBeforeAfterViews (nullptr, iareapanel);
         iareapanel->imageArea->iLinkedImageArea = nullptr;
+        beforeIarea->imageArea->setCompareHost (nullptr);
         delete beforeIarea;
         beforeIarea = nullptr;
 
@@ -2547,12 +2613,18 @@ void EditorPanel::beforeAfterToggled ()
         beforeIpc = nullptr;
     }
 
-    if (beforeAfter->get_active ()) {
+    if (viewActive) {
 
         int errorCode = 0;
         rtengine::InitialImage *beforeImg = rtengine::InitialImage::load ( isrc->getImageSource ()->getFileName(),  openThm->getType() == FT_Raw, &errorCode, nullptr);
 
         if ( !beforeImg || errorCode ) {
+            if (sliderMode) {
+                beforeAfterModeChanging = true;
+                compareSlider->set_active (false);
+                beforeAfterModeChanging = false;
+            }
+
             return;
         }
 
@@ -2584,12 +2656,14 @@ void EditorPanel::beforeAfterToggled ()
         afterHeaderBox = Gtk::manage (new Gtk::Box (Gtk::ORIENTATION_HORIZONTAL));
         afterHeaderBox->set_size_request (0, HeaderBoxHeight);
         afterHeaderBox->pack_end (*afterLabel, Gtk::PACK_SHRINK, 2);
-        afterBox->pack_start (*afterHeaderBox, Gtk::PACK_SHRINK, 2);
-        afterBox->reorder_child (*afterHeaderBox, 0);
+        if (!sliderMode) {
+            afterBox->pack_start (*afterHeaderBox, Gtk::PACK_SHRINK, 2);
+            afterBox->reorder_child (*afterHeaderBox, 0);
 
-        beforeAfterBox->pack_start (*beforeBox);
-        beforeAfterBox->reorder_child (*beforeBox, 0);
-        beforeAfterBox->show_all ();
+            beforeAfterBox->pack_start (*beforeBox);
+            beforeAfterBox->reorder_child (*beforeBox, 0);
+            beforeAfterBox->show_all ();
+        }
 
         beforePreviewHandler = new PreviewHandler ();
 
@@ -2610,6 +2684,21 @@ void EditorPanel::beforeAfterToggled ()
 
         iareapanel->setBeforeAfterViews (beforeIarea, iareapanel);
         beforeIarea->setBeforeAfterViews (beforeIarea, iareapanel);
+
+        if (sliderMode) {
+            beforeIarea->imageArea->setCompareHost (iareapanel->imageArea);
+            beforeIarea->imageArea->ensureMainCropWindow (
+                iareapanel->imageArea->get_width (),
+                iareapanel->imageArea->get_height (),
+                RTScalable::getScaleForWidget (iareapanel->imageArea));
+            if (beforeIarea->imageArea->mainCropWindow) {
+                beforeIarea->imageArea->mainCropWindow->setZoom (
+                    iareapanel->imageArea->getZoom ());
+            }
+
+            iareapanel->imageArea->setCompareSliderActive (true);
+            iareapanel->syncBeforeAfterViews ();
+        }
 
         rtengine::procparams::ProcParams params;
 

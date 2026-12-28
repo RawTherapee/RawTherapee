@@ -58,6 +58,10 @@ protected:
     rtengine::StagedImageProcessor* ipc;
 
     bool        dirty;
+    bool        compareSliderActive;
+    bool        compareDragging;
+    double      compareFraction;
+    ImageArea*  compareHost;
     CropWindow* focusGrabber;
     CropGUIListener* cropgl;
     PointerMotionListener* pmlistener;
@@ -65,6 +69,8 @@ protected:
     ImageAreaToolListener* listener;
 
     CropWindow* getCropWindow (int x, int y);
+    double compareDividerX () const;
+    void drawCompareSlider (const ::Cairo::RefPtr< Cairo::Context> &cr);
     Gtk::SizeRequestMode get_request_mode_vfunc () const override;
     void get_preferred_height_vfunc (int &minimum_height, int &natural_height) const override;
     void get_preferred_width_vfunc (int &minimum_width, int &natural_width) const override;
@@ -114,6 +120,17 @@ public:
     void on_resized              (Gtk::Allocation& req);
     void on_style_updated        () override;
     void syncBeforeAfterViews    ();
+    // Compare slider (wipe) over the main preview, painting the linked
+    // Before image area left of a draggable divider.
+    void setCompareSliderActive  (bool active);
+    bool isCompareSliderActive   () const
+    {
+        return compareSliderActive;
+    }
+    void setCompareFraction      (double fraction);
+    void nudgeCompareFraction    (double delta);
+    void setCompareHost          (ImageArea* host);
+    void ensureMainCropWindow    (int width, int height, int deviceScale);
 
     void            setCropGUIListener       (CropGUIListener* l);
     void            setPointerMotionListener  (PointerMotionListener* pml);
