@@ -1,135 +1,221 @@
 {
-  "_comment": "API format. Placeholders as sdxl. Needs ComfyUI-GGUF: flux1-kontext-dev-Q4_K_S.gguf (unet), clip_l.safetensors + t5-v1_1-xxl-encoder-Q4_K_S.gguf (clip/text_encoders), ae.safetensors (vae). Kontext is instruction edit, mask optional/ignored here. Guidance 2.5, steps ~20, cfg 1. Verify ReferenceLatent wiring against ComfyUI Kontext template on first run.",
-  "1": {
-    "class_type": "UnetLoaderGGUF",
+  "136": {
     "inputs": {
-      "unet_name": "flux1-kontext-dev-Q4_K_S.gguf"
+      "filename_prefix": "flux.1_kontext_dev",
+      "images": [
+        "192:8",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.39"
     }
   },
-  "2": {
-    "class_type": "DualCLIPLoaderGGUF",
+  "190": {
+    "inputs": {
+      "image": "DSC05331.JPG"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.64"
+    }
+  },
+  "192:39": {
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:135": {
+    "inputs": {
+      "conditioning": [
+        "192:6",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.39"
+    }
+  },
+  "192:8": {
+    "inputs": {
+      "samples": [
+        "192:31",
+        0
+      ],
+      "vae": [
+        "192:39",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:124": {
+    "inputs": {
+      "pixels": [
+        "192:42",
+        0
+      ],
+      "vae": [
+        "192:39",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.39"
+    }
+  },
+  "192:35": {
+    "inputs": {
+      "guidance": 2.5,
+      "conditioning": [
+        "192:177",
+        0
+      ]
+    },
+    "class_type": "FluxGuidance",
+    "_meta": {
+      "title": "FluxGuidance",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:177": {
+    "inputs": {
+      "conditioning": [
+        "192:6",
+        0
+      ],
+      "latent": [
+        "192:124",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "Set Reference Latent",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.41"
+    }
+  },
+  "192:146": {
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 0,
+      "spacing_color": "white",
+      "image1": [
+        "190",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "Stitch Images",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.40"
+    }
+  },
+  "192:42": {
+    "inputs": {
+      "image": [
+        "192:146",
+        0
+      ]
+    },
+    "class_type": "FluxKontextImageScale",
+    "_meta": {
+      "title": "FluxKontextImageScale",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:31": {
+    "inputs": {
+      "seed": 839840583014034,
+      "steps": 20,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "192:194",
+        0
+      ],
+      "positive": [
+        "192:35",
+        0
+      ],
+      "negative": [
+        "192:135",
+        0
+      ],
+      "latent_image": [
+        "192:124",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:6": {
+    "inputs": {
+      "text": "Align the two tables so their front edges form one continuous straight line. Keep everything else unchanged.",
+      "clip": [
+        "192:195",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:194": {
+    "inputs": {
+      "unet_name": "flux1-kontext-dev-Q4_K_S.gguf"
+    },
+    "class_type": "UnetLoaderGGUF",
+    "_meta": {
+      "title": "Unet Loader (GGUF)"
+    }
+  },
+  "192:195": {
     "inputs": {
       "clip_name1": "clip_l.safetensors",
       "clip_name2": "t5-v1_1-xxl-encoder-Q4_K_S.gguf",
       "type": "flux"
-    }
-  },
-  "3": {
-    "class_type": "VAELoader",
-    "inputs": {
-      "vae_name": "ae.safetensors"
-    }
-  },
-  "4": {
-    "class_type": "LoadImage",
-    "inputs": {
-      "image": "{{INPUT_IMAGE}}"
-    }
-  },
-  "5": {
-    "class_type": "VAEEncode",
-    "inputs": {
-      "pixels": [
-        "4",
-        0
-      ],
-      "vae": [
-        "3",
-        0
-      ]
-    }
-  },
-  "6": {
-    "class_type": "CLIPTextEncode",
-    "inputs": {
-      "text": "{{PROMPT}}",
-      "clip": [
-        "2",
-        0
-      ]
-    }
-  },
-  "7": {
-    "class_type": "FluxGuidance",
-    "inputs": {
-      "conditioning": [
-        "6",
-        0
-      ],
-      "guidance": 2.5
-    }
-  },
-  "8": {
-    "class_type": "ReferenceLatent",
-    "inputs": {
-      "conditioning": [
-        "7",
-        0
-      ],
-      "latent": [
-        "5",
-        0
-      ]
-    }
-  },
-  "9": {
-    "class_type": "CLIPTextEncode",
-    "inputs": {
-      "text": "",
-      "clip": [
-        "2",
-        0
-      ]
-    }
-  },
-  "10": {
-    "class_type": "KSampler",
-    "inputs": {
-      "model": [
-        "1",
-        0
-      ],
-      "positive": [
-        "8",
-        0
-      ],
-      "negative": [
-        "9",
-        0
-      ],
-      "latent_image": [
-        "5",
-        0
-      ],
-      "seed": "{{SEED}}",
-      "steps": "{{STEPS}}",
-      "cfg": 1.0,
-      "sampler_name": "euler",
-      "scheduler": "simple",
-      "denoise": 1.0
-    }
-  },
-  "11": {
-    "class_type": "VAEDecode",
-    "inputs": {
-      "samples": [
-        "10",
-        0
-      ],
-      "vae": [
-        "3",
-        0
-      ]
-    }
-  },
-  "12": {
-    "class_type": "SaveImage",
-    "inputs": {
-      "images": [
-        "11",
-        0
-      ],
-      "filename_prefix": "{{OUTPUT_PREFIX}}"
+    },
+    "class_type": "DualCLIPLoaderGGUF",
+    "_meta": {
+      "title": "DualCLIPLoader (GGUF)"
     }
   }
 }

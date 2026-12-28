@@ -92,6 +92,26 @@ def substitute(obj, values):
         return obj
     return obj
 
+
+def patch_by_class(wf, values):
+    """Patch real exported workflows (no placeholders) by node class."""
+    if not isinstance(wf, dict):
+        return wf
+    for node in wf.values():
+        if not isinstance(node, dict):
+            continue
+        ct, inp = node.get("class_type"), node.get("inputs", {})
+        if ct == "LoadImage" and "INPUT_IMAGE" in values:
+            inp["image"] = values["INPUT_IMAGE"]
+        elif ct == "CLIPTextEncode" and "PROMPT" in values:
+            inp["text"] = values["PROMPT"]
+        elif ct == "KSampler":
+            if "SEED" in values: inp["seed"] = values["SEED"]
+            if "STEPS" in values: inp["steps"] = values["STEPS"]
+        elif ct == "SaveImage" and "OUTPUT_PREFIX" in values:
+            inp["filename_prefix"] = values["OUTPUT_PREFIX"]
+    return wf
+
 def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     wf_file = WORKFLOWS[job["scenario"]]
     template = json.loads((ROOT / "workflows" / wf_file).read_text())
@@ -108,7 +128,7 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
         "STEPS": int(job.get("steps", 20)),
         "OUTPUT_PREFIX": job["id"],
     }
-    workflow = substitute(template, values)
+    workflow = patch_by_class(substitute(template, values), values)
     resp = http_json(base + "/prompt",
                      {"prompt": workflow, "client_id": "rt-bridge"})
     prompt_id = resp["prompt_id"]
