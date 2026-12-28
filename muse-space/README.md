@@ -205,3 +205,20 @@ Verified with the owner on iPhone:
   delete); duplicate imports (same name+size) skipped and reported.
 - Wordy explanatory text removed; one-line status, History collapsed.
 - Editor Navigator panel removed; compact histogram in Processing Profiles.
+
+## Progress checkpoint — 2026-12-28 early morning
+
+- AI mode under Muse: Optimal edit: 15 scenarios (beauty portrait,
+  remove anonymous people, add text/context, food hero, wine label,
+  restaurant ambience, landmark cleanup, sky, low-light, architecture,
+  Instagram ready, vintage, B&W, Muse avatars dining, custom), strength
+  selector, agent job, diff verification with retry + honest no-change
+  failure, compact status banner with Retry/View result.
+- Muse avatars dining uses avatar reference files (owner mosaic +
+  ~/workspace/muse-avatar-refs/ xiaoxiao/minnie/jenglee-muse cropped from
+  Muse Network page); no invented strangers, Minnie is a poodle.
+- Compare slider in Editor (Before/After wipe, AI pair vs source,
+  hold-to-peek), white-screen hardened with error boundary.
+- Next: local desktop GPU processing design — same RawTherapee build on
+  Muse VM and Windows desktop, local diffusion/inpainting model on
+  NVIDIA GPU instead of cloud tokens.
