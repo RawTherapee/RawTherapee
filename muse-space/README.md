@@ -169,3 +169,23 @@ Private owner-only Spaces; photos and profiles never leave the account
 except what the owner explicitly commits (like this folder). No simulated
 features, no fake data; environment limits disclosed in the UI, not faked
 around.
+
+## Connecting Muse Cloud Drive (import + export)
+
+The editor now surfaces Cloud Drive as a first-class source and destination:
+
+- **Add photos** opens an in-app menu with four options — Photo Library,
+  Take Photo, Choose Files, and **Upload from Muse Cloud Drive** (the native
+  iOS sheet cannot be extended, so the menu lives in the app).
+- **Queue tab → Save to Muse Cloud Drive** saves edited exports plus merged
+  PP3 sidecars into a chosen Drive folder (default `Edited`); files over the
+  4 MB bridge limit (full-res TIFF 16-bit) are refused explicitly — export
+  JPEG for the Drive, ZIP for TIFF masters.
+- The Drive Space **name is flexible**; enter its exact display name in the
+  import/export dialogs. If no Cloud Drive Space exists yet, the setup guide
+  prompts the user to ask their Muse to create a private owner-only one.
+
+Full step-by-step instructions for other users and their Muse:
+[`connect-muse-cloud-drive.md`](connect-muse-cloud-drive.md) — also available
+in-app via **Connect Muse Cloud Drive** (Copy Markdown / Download .md) and
+from the editor's `getCloudDriveSetupGuide` action.
