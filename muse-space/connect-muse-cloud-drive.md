@@ -10,8 +10,10 @@ paste this whole file into chat and ask Muse to follow it.
 - The Cloud Drive and this editor are **separate Muse Spaces**. No
   Space can browse or call another Space's storage directly, so there
   is no live folder picker.
-- Instead, transfers run **through your Muse**: when you tap
-  "Upload from Muse Cloud Drive" or "Save to Muse Cloud Drive" here,
+- Instead, transfers run **through your Muse**: when you tap the
+  **Muse Cloud Drive** button beside **Add photos** and start an
+  import or export there (or "Save to Muse Cloud Drive" in the
+  Queue tab),
   the editor asks your Muse to carry the files between the two
   Spaces, chunk by chunk, and report back. Progress and the final
   result (how many files, any skipped files or errors) appear in this
@@ -56,16 +58,27 @@ are the defaults this editor suggests):
 
 ## Step 3 — Enter the connection in this editor
 
-1. In the File Browser tab, tap **Add photos** and choose
-   **Upload from Muse Cloud Drive** (the fourth option), or open
-   **Connect Muse Cloud Drive** for these instructions.
+In the File Browser tab there are two buttons side by side:
+
+- **Add photos** — one tap opens the native iOS sheet (Photo
+  Library / Take Photo / Choose Files). It never touches the Cloud
+  Drive.
+- **Muse Cloud Drive** — the fourth source, set aside as its own
+  button beside Add photos. It opens one dialog with both
+  **Import from Muse Cloud Drive** and **Save exports to Muse
+  Cloud Drive** sections, plus job status and a link to these
+  instructions (**Connect Muse Cloud Drive**).
+
+1. Tap **Muse Cloud Drive**.
 2. Enter the Drive's exact display name (default: "Muse Cloud Drive"),
    the source folder to import from (default: "RawTherapee Test"),
-   and confirm. The editor remembers these for next time.
-3. For exports, the Queue tab's **Save to Muse Cloud Drive** controls
-   take the same Drive name plus a destination folder (default:
+   and the destination folder for exports (default:
    "Edited"; the queue template `%p1/converted` also works
-   as a folder path).
+   as a folder path). The editor remembers these when you start an
+   import or export.
+3. The Queue tab's **Save to Muse Cloud Drive** controls take the
+   same Drive name and destination folder, for saving exports
+   per file or all at once.
 
 ## Step 4 — Import photos from the Drive
 
@@ -73,7 +86,7 @@ are the defaults this editor suggests):
    (RAW such as ARW/DNG, JPEG, TIFF, or PNG; .pp3 profiles go in the
    folder or its `Profiles` subfolder; DCP/ICC/HaldCLUT reference
    files are imported too).
-2. Here: **Add photos → Upload from Muse Cloud Drive → Start
+2. Here: **Muse Cloud Drive** (beside Add photos) → **Start
    import**. Muse lists the folder, carries each file over in ~1 MB
    chunks, and the photos appear in the File Browser grid when it
    finishes. The job status line shows pending → done/failed with a
@@ -85,9 +98,12 @@ are the defaults this editor suggests):
 
 1. Approve photos, queue exports in the Queue tab, and wait for them
    to finish. JPEG exports are the reliable path.
-2. In the Exports list, tap **Save to Muse Cloud Drive** on one
-   export, or **Save all exports to Muse Cloud Drive** for the whole
-   list. Check the Drive name and destination folder, then confirm.
+2. Tap **Muse Cloud Drive** beside Add photos and use **Save all
+   exports to Muse Cloud Drive** in its export section, or in the
+   Queue tab's Exports list tap **Save to Muse Cloud Drive** on one
+   export (or Save all there). Check the Drive name and destination
+   folder, then confirm. With no exports yet, the button explains
+   that exports must be queued first.
    Edited copies and their merged .pp3 sidecars are staged here and
    Muse writes them into the destination folder, creating it if
    needed and never overwriting originals.
@@ -110,7 +126,7 @@ are the defaults this editor suggests):
 
 - **"No Cloud Drive Space found" / import fails immediately** — the
   Drive name entered here does not match any of your Spaces. Check
-  the exact display name (Step 1), fix it in the import dialog, and
+  the exact display name (Step 1), fix it in the Muse Cloud Drive dialog, and
   retry. If you truly have no Drive yet, do Step 2 first.
 - **Import finishes with 0 files** — the source folder (and its
   `Profiles` subfolder) was empty, or the folder name differs from
@@ -127,5 +143,8 @@ are the defaults this editor suggests):
   updates here automatically. If it ends as failed, the detail note
   gives the reason — fix that and start the import/export again.
 - **Name mismatch after renaming the Drive** — update the Drive name
-  in the import dialog (and the Queue tab export controls); the
-  editor remembers the new name from then on.
+  in the **Muse Cloud Drive** dialog (and the Queue tab export
+  controls); the editor remembers the new name from then on.
+- **A transfer seems stuck on pending** — if it has been marked
+  running for over 30 minutes, the dialog says so and lets you start
+  again; the new job replaces the stuck one.
