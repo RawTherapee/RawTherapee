@@ -148,3 +148,10 @@ In the File Browser tab there are two buttons side by side:
 - **A transfer seems stuck on pending** — if it has been marked
   running for over 30 minutes, the dialog says so and lets you start
   again; the new job replaces the stuck one.
+
+## Picker notes (2026-12-27)
+
+Browse import mimics the iOS photo picker: thumbnail grid, tap or drag to
+select multiple files, checkmark to import. Files already in the editor are
+badged and skipped as duplicates. Delete removes a photo from the editor
+only; Drive originals are untouched.

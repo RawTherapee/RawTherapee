@@ -190,3 +190,18 @@ Full step-by-step instructions for other users and their Muse:
 [`connect-muse-cloud-drive.md`](connect-muse-cloud-drive.md) — also available
 in-app via **Connect Muse Cloud Drive** (Copy Markdown / Download .md) and
 from the editor's `getCloudDriveSetupGuide` action.
+
+## Progress checkpoint — 2026-12-27 late evening
+
+Verified with the owner on iPhone:
+
+- Muse: Optimal edit (heuristic analysis, shown reasoning, one undoable
+  History step) + Export PP3 for Windows (merged profile, bare DCP/HaldCLUT
+  filenames, no Linux paths).
+- Muse Cloud Drive browse mimics the iOS photo picker: 3-column thumbnail
+  grid, tap/drag multiple selection with check badges, segmented
+  Import|Export, X/✓ chrome, breadcrumb navigation, thumbnails in listing.
+- Delete obvious everywhere (card trash, Editor Delete photo, multi-select
+  delete); duplicate imports (same name+size) skipped and reported.
+- Wordy explanatory text removed; one-line status, History collapsed.
+- Editor Navigator panel removed; compact histogram in Processing Profiles.
