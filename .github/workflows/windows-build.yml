@@ -53,6 +53,7 @@ jobs:
             lcms2:p
             fftw:p
             lensfun:p
+            python:p
             libiptcdata:p
             libjxl:p
             exiv2:p
