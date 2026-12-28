@@ -1,0 +1,33 @@
+# Workflows: replace template with owner's proven Kontext workflow
+
+Templates here are API-format JSON with placeholders. Owner's Comfy
+Desktop v0.50 graph (Flux Kontext Dev template, loaders swapped to
+GGUF, verified running 2026-12-28) is better than any template guess:
+export it and replace flux-kontext-gguf.json.
+
+## Export API JSON from ComfyUI
+1. Open the working Kontext workflow in ComfyUI.
+2. Settings (gear) -> enable Dev mode options if "Save (API Format)"
+   is not visible in the workflow menu.
+3. Workflow menu -> Save (API Format) / Export (API) -> save as
+   flux-kontext-gguf.json into this workflows/ folder (keep a backup
+   of the template as flux-kontext-gguf.template.json).
+4. Edit exported JSON: replace literal values with placeholders:
+   - LoadImage image filename -> {{INPUT_IMAGE}}
+   - prompt text -> {{PROMPT}} (negative -> {{NEGATIVE_PROMPT}})
+   - KSampler seed -> "{{SEED}}"  (quoted; watcher keeps numeric type)
+   - KSampler steps -> "{{STEPS}}", denoise -> "{{STRENGTH}}" if used
+   - SaveImage filename_prefix -> {{OUTPUT_PREFIX}}
+   Keep model filenames literal (flux1-kontext-dev-Q4_K_S.gguf,
+   clip_l.safetensors, t5-v1_1-xxl-encoder-Q4_K_S.gguf, ae.safetensors;
+   DualCLIPLoaderGGUF type=flux).
+5. Verify: py bridge/watcher.py --selftest, then one real job in inbox
+   with ComfyUI running; check outbox result + status.json.
+
+Placeholders supported: INPUT_IMAGE, MASK_IMAGE, PROMPT,
+NEGATIVE_PROMPT, SEED, STRENGTH, STEPS, OUTPUT_PREFIX. Whole-string
+"{{SEED}}" substitutes as number; embedded tokens substitute as text.
+Unknown {{TOKENS}} are left as-is and will fail loudly in ComfyUI.
+
+sdxl-inpaint.json / lama-removal.json: same export-and-placeholder
+process once those graphs are proven in UI.

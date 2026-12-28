@@ -1,0 +1,7 @@
+{
+  "_comment": "LaMa removal runs via IOPaint CLI, not ComfyUI: iopaint run --model=lama --device=cuda --image=<input> --mask=<mask> --output=<dir>. Watcher handles scenario lama-removal directly; this file documents placeholders {{INPUT_IMAGE}} {{MASK_IMAGE}} (mask white=remove). IOPaint archived/unmaintained; disposable eraser, CPU fallback --device=cpu.",
+  "runner": "iopaint-cli",
+  "model": "lama",
+  "input": "{{INPUT_IMAGE}}",
+  "mask": "{{MASK_IMAGE}}"
+}

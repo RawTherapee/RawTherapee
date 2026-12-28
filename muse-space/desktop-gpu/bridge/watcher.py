@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Watched-folder bridge: RawTherapee derivatives -> local ComfyUI -> outbox.
+
+Python standard library only. No network exposure: talks only to a local
+ComfyUI at http://127.0.0.1:8188 by default.
+
+Job JSON (place in inbox/, with input/mask files beside it):
+{
+  "id": "restaurant-align-001",
+  "scenario": "flux-kontext" | "sdxl-inpaint" | "lama-removal",
+  "input": "IMG_8477.jpg",
+  "mask": "IMG_8477_mask.png",        // optional; white = edit area
+  "prompt": "align the two tables into one straight line",
+  "strength": 0.85,                    // denoise 0..1 (inpaint)
+  "seed": 42,
+  "output": "IMG_8477_local-align.jpg" // optional; default <id>_result.png
+}
+
+Result: outbox/<output> + outbox/<id>.status.json
+Processed job files move to inbox/done/ (success) or inbox/failed/.
+"""
+import argparse, datetime, json, mimetypes, os, shutil, subprocess, sys, time
+import urllib.request, urllib.error, uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WORKFLOWS = {
+    "flux-kontext": "flux-kontext-gguf.json",
+    "sdxl-inpaint": "sdxl-inpaint.json",
+    "lama-removal": "lama-removal.json",
+}
+
+LOG_PATH = ROOT / "bridge.log"
+def _now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def log(msg):
+    line = f"{_now()} [bridge] {msg}"
+    print(line, flush=True)
+    try:
+        with LOG_PATH.open("a", encoding="utf-8") as f: f.write(line + "\n")
+    except OSError: pass
+def write_json_atomic(path: Path, obj):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=2), encoding="utf-8")
+    os.replace(tmp, path)
+def heartbeat(outbox: Path, base: str, state="idle", current=None):
+    comfy_ok = False
+    try:
+        http_json(base + "/system_stats", timeout=3); comfy_ok = True
+    except Exception: pass
+    try:
+        write_json_atomic(outbox / "heartbeat.json",
+            {"ts": _now(), "state": state, "current_job": current,
+             "comfy_url": base, "comfy_ok": comfy_ok, "pid": os.getpid()})
+    except OSError: pass
+
+def http_json(url, payload=None, timeout=30):
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = urllib.request.Request(url, data=data,
+        headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode())
+
+def upload_image(base, path: Path) -> str:
+    """POST /upload/image (multipart, stdlib). Returns ComfyUI filename."""
+    boundary = uuid.uuid4().hex
+    mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    body = b""
+    body += f"--{boundary}\r\n".encode()
+    body += (f'Content-Disposition: form-data; name="image"; '
+             f'filename="{path.name}"\r\n').encode()
+    body += f"Content-Type: {mime}\r\n\r\n".encode()
+    body += path.read_bytes() + b"\r\n"
+    body += f"--{boundary}\r\n".encode()
+    body += b'Content-Disposition: form-data; name="overwrite"\r\n\r\ntrue\r\n'
+    body += f"--{boundary}--\r\n".encode()
+    req = urllib.request.Request(base + "/upload/image", data=body,
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read().decode())["name"]
+
+def substitute(obj, values):
+    """Replace {{TOKEN}} placeholders; whole-string tokens keep their type."""
+    if isinstance(obj, dict):
+        return {k: substitute(v, values) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [substitute(v, values) for v in obj]
+    if isinstance(obj, str):
+        if obj.startswith("{{") and obj.endswith("}}") and obj[2:-2] in values:
+            return values[obj[2:-2]]
+        for k, v in values.items():
+            obj = obj.replace("{{" + k + "}}", str(v))
+        return obj
+    return obj
+
+def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
+    wf_file = WORKFLOWS[job["scenario"]]
+    template = json.loads((ROOT / "workflows" / wf_file).read_text())
+    template.pop("_comment", None)
+    input_name = upload_image(base, inbox / job["input"])
+    mask_name = upload_image(base, inbox / job["mask"]) if job.get("mask") else input_name
+    values = {
+        "INPUT_IMAGE": input_name,
+        "MASK_IMAGE": mask_name,
+        "PROMPT": job.get("prompt", ""),
+        "NEGATIVE_PROMPT": job.get("negative_prompt", "blurry, distorted, watermark"),
+        "SEED": int(job.get("seed", 42)),
+        "STRENGTH": float(job.get("strength", 0.85)),
+        "STEPS": int(job.get("steps", 20)),
+        "OUTPUT_PREFIX": job["id"],
+    }
+    workflow = substitute(template, values)
+    resp = http_json(base + "/prompt",
+                     {"prompt": workflow, "client_id": "rt-bridge"})
+    prompt_id = resp["prompt_id"]
+    log(f"queued {job['id']} as {prompt_id}")
+    deadline = time.time() + timeout_s
+    while time.time() < deadline:
+        hist = http_json(f"{base}/history/{prompt_id}", timeout=30)
+        entry = hist.get(prompt_id)
+        if entry:
+            status = entry.get("status", {})
+            if status.get("status_str") == "error":
+                raise RuntimeError(f"ComfyUI error: {json.dumps(status)[:500]}")
+            outputs = entry.get("outputs", {})
+            for node_out in outputs.values():
+                for img in node_out.get("images", []):
+                    q = (f"filename={urllib.request.quote(img['filename'])}"
+                         f"&subfolder={urllib.request.quote(img.get('subfolder',''))}"
+                         f"&type={img.get('type','output')}")
+                    with urllib.request.urlopen(f"{base}/view?{q}", timeout=120) as r:
+                        data = r.read()
+                    out_name = job.get("output") or f"{job['id']}_result.png"
+                    (outbox / out_name).write_bytes(data)
+                    return out_name
+        time.sleep(2)
+    raise TimeoutError(f"job {job['id']} exceeded {timeout_s}s")
+
+def run_lama_job(job, inbox: Path, outbox: Path):
+    """LaMa removal via IOPaint CLI (separate install; see README)."""
+    if not job.get("mask"):
+        raise ValueError("lama-removal requires a mask")
+    exe = shutil.which("iopaint")
+    if not exe:
+        raise RuntimeError("iopaint not on PATH; install per README or use sdxl-inpaint")
+    tmp = outbox / f".lama-{job['id']}"
+    tmp.mkdir(exist_ok=True)
+    cmd = [exe, "run", "--model=lama", "--device=cuda",
+           f"--image={inbox / job['input']}", f"--mask={inbox / job['mask']}",
+           f"--output={tmp}"]
+    log(" ".join(cmd))
+    subprocess.run(cmd, check=True, timeout=1800)
+    results = [p for p in tmp.iterdir() if p.is_file()]
+    if not results:
+        raise RuntimeError("iopaint produced no output")
+    out_name = job.get("output") or f"{job['id']}_result.png"
+    shutil.move(str(results[0]), str(outbox / out_name))
+    shutil.rmtree(tmp, ignore_errors=True)
+    return out_name
+
+def process_job(job_path: Path, inbox: Path, outbox: Path, base: str):
+    job = json.loads(job_path.read_text())
+    for field in ("id", "scenario", "input"):
+        if field not in job:
+            raise ValueError(f"job missing '{field}'")
+    if job["scenario"] not in WORKFLOWS:
+        raise ValueError(f"unknown scenario {job['scenario']!r}; "
+                         f"expected one of {sorted(WORKFLOWS)}")
+    if not (inbox / job["input"]).exists():
+        raise FileNotFoundError(f"input not found: {job['input']}")
+    started = time.time()
+    if job["scenario"] == "lama-removal":
+        out_name = run_lama_job(job, inbox, outbox)
+    else:
+        out_name = run_comfy_job(base, job, inbox, outbox)
+    status = {"id": job["id"], "scenario": job["scenario"], "ok": True,
+              "output": out_name, "seed": job.get("seed", 42),
+              "prompt": job.get("prompt", ""), "finished_at": _now(),
+              "seconds": round(time.time() - started, 1)}
+    write_json_atomic(outbox / f"{job['id']}.status.json", status)
+    return status
+
+def scan_once(inbox: Path, outbox: Path, base: str, max_attempts=2):
+    inbox.mkdir(parents=True, exist_ok=True)
+    outbox.mkdir(parents=True, exist_ok=True)
+    done, failed = inbox / "done", inbox / "failed"
+    done.mkdir(exist_ok=True); failed.mkdir(exist_ok=True)
+    # recover stale claims from a crashed watcher
+    for stale in inbox.glob("*.json.processing"):
+        stale.rename(inbox / stale.name.removesuffix(".processing"))
+    heartbeat(outbox, base)
+    results = []
+    for job_path in sorted(inbox.glob("*.json")):
+        claimed = job_path.with_suffix(".json.processing")
+        try: job_path.rename(claimed)  # atomic claim; sync tools see it taken
+        except OSError: continue
+        jid = claimed.name.removesuffix(".json.processing")
+        try: jid = json.loads(claimed.read_text()).get("id", jid)
+        except Exception: pass
+        heartbeat(outbox, base, state="running", current=jid)
+        last_err = None
+        for attempt in range(1, max_attempts + 1):
+            try:
+                status = process_job(claimed, inbox, outbox, base)
+                status["attempts"] = attempt
+                write_json_atomic(outbox / f"{jid}.status.json", status)
+                log(f"OK {status['id']} -> {status['output']} ({status['seconds']}s, attempt {attempt})")
+                shutil.move(str(claimed), str(done / job_path.name))
+                results.append(status); last_err = None; break
+            except Exception as e:
+                last_err = e
+                log(f"attempt {attempt}/{max_attempts} failed {job_path.name}: {e}")
+                if isinstance(e, (ValueError, FileNotFoundError, KeyError)): break
+                if attempt < max_attempts: time.sleep(5)
+        if last_err is not None:
+            write_json_atomic(outbox / f"{jid}.status.json",
+                {"id": jid, "ok": False, "error": str(last_err),
+                 "attempts": attempt, "finished_at": _now()})
+            shutil.move(str(claimed), str(failed / job_path.name))
+            results.append({"id": jid, "ok": False, "error": str(last_err)})
+        heartbeat(outbox, base)
+    return results
+
+def selftest():
+    """Mock ComfyUI server + temp folders; no GPU/server needed."""
+    import tempfile, threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    png = bytes.fromhex("89504e470d0a1a0a0000000d494844520000000100000001"
+                        "08060000001f15c4890000000a49444154789c636000000002"
+                        "0001e221bc330000000049454e44ae426082")
+    seen = {}
+    class Mock(BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def _json(self, obj):
+            body = json.dumps(obj).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers(); self.wfile.write(body)
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length)
+            if self.path == "/upload/image":
+                self._json({"name": "mock_input.png", "subfolder": "", "type": "input"})
+            elif self.path == "/prompt":
+                seen["workflow"] = json.loads(body)["prompt"]
+                self._json({"prompt_id": "mock-1"})
+            else:
+                self.send_response(404); self.end_headers()
+        def do_GET(self):
+            if self.path.startswith("/history/"):
+                self._json({"mock-1": {"status": {"status_str": "success"},
+                    "outputs": {"9": {"images": [
+                        {"filename": "mock_out.png", "subfolder": "", "type": "output"}]}}}})
+            elif self.path.startswith("/view"):
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(png)))
+                self.end_headers(); self.wfile.write(png)
+            else:
+                self.send_response(404); self.end_headers()
+    server = HTTPServer(("127.0.0.1", 0), Mock)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    with tempfile.TemporaryDirectory() as td:
+        inbox, outbox = Path(td) / "inbox", Path(td) / "outbox"
+        inbox.mkdir(); outbox.mkdir()
+        (inbox / "photo.png").write_bytes(png)
+        (inbox / "job1.json").write_text(json.dumps({
+            "id": "selftest-001", "scenario": "sdxl-inpaint",
+            "input": "photo.png", "prompt": "empty table",
+            "seed": 7, "strength": 0.8}))
+        (inbox / "bad.json").write_text(json.dumps({
+            "id": "selftest-bad", "scenario": "nope", "input": "photo.png"}))
+        results = scan_once(inbox, outbox, base)
+        ok = [r for r in results if r["ok"]]
+        bad = [r for r in results if not r["ok"]]
+        assert len(ok) == 1 and (outbox / "selftest-001_result.png").exists(), results
+        assert len(bad) == 1 and (inbox / "failed" / "bad.json").exists(), results
+        assert (inbox / "done" / "job1.json").exists()
+        wf = json.dumps(seen["workflow"])
+        assert "empty table" in wf and "{{" not in wf, wf[:400]
+        status = json.loads((outbox / "selftest-001.status.json").read_text())
+        assert status["ok"] and status["seed"] == 7
+        hb = json.loads((outbox / "heartbeat.json").read_text()); assert hb["state"] == "idle"
+    server.shutdown()
+    print("SELFTEST PASS: mock ComfyUI job, failure handling, placeholder substitution")
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--inbox", default=str(ROOT / "inbox"))
+    ap.add_argument("--outbox", default=str(ROOT / "outbox"))
+    ap.add_argument("--comfy", default="http://127.0.0.1:8188")
+    ap.add_argument("--once", action="store_true", help="scan once and exit")
+    ap.add_argument("--interval", type=float, default=3.0)
+    ap.add_argument("--max-attempts", type=int, default=2)
+    ap.add_argument("--selftest", action="store_true")
+    args = ap.parse_args()
+    if args.selftest:
+        selftest(); return
+    inbox, outbox = Path(args.inbox), Path(args.outbox)
+    log(f"watching {inbox} -> {outbox} via {args.comfy}")
+    while True:
+        scan_once(inbox, outbox, args.comfy, args.max_attempts)
+        if args.once:
+            break
+        time.sleep(args.interval)
+
+if __name__ == "__main__":
+    main()

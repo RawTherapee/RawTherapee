@@ -1,0 +1,1 @@
+{"id":"restaurant-align-001","input":"IMG_8477.jpg","mask":"IMG_8477_mask.png","output":"IMG_8477_local-align.jpg","prompt":"align the two tables so their front edges form one continuous straight line, keep everything else unchanged","scenario":"flux-kontext","seed":42,"steps":20,"strength":0.85}
