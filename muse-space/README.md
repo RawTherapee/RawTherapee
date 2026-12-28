@@ -176,8 +176,8 @@ The editor now surfaces Cloud Drive as a first-class source and destination:
 
 - **Add photos** is one tap to the native iOS sheet (Photo Library /
   Take Photo / Choose Files). The fourth source is set aside as a separate
-  **Muse Cloud Drive** button beside it, opening one dialog with both
-  Import and Save-exports sections.
+  **Muse Cloud Drive** button beside it, opening a simplified Browse popup: Muse lists the Drive tree,
+  check files/folders, Import selected; export destination browsable too.
 - **Queue tab → Save to Muse Cloud Drive** saves edited exports plus merged
   PP3 sidecars into a chosen Drive folder (default `Edited`); files over the
   4 MB bridge limit (full-res TIFF 16-bit) are refused explicitly — export
