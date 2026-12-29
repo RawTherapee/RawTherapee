@@ -238,7 +238,7 @@ def process_job(job_path: Path, inbox: Path, outbox: Path, base: str):
     write_json_atomic(outbox / f"{job['id']}.status.json", status)
     return status
 
-def scan_once(inbox: Path, outbox: Path, base: str, max_attempts=2):
+def scan_once(inbox: Path, outbox: Path, base: str, max_attempts=1):
     inbox.mkdir(parents=True, exist_ok=True)
     outbox.mkdir(parents=True, exist_ok=True)
     done, failed = inbox / "done", inbox / "failed"
@@ -352,7 +352,7 @@ def main():
     ap.add_argument("--comfy", default="http://127.0.0.1:8188")
     ap.add_argument("--once", action="store_true", help="scan once and exit")
     ap.add_argument("--interval", type=float, default=3.0)
-    ap.add_argument("--max-attempts", type=int, default=2)
+    ap.add_argument("--max-attempts", type=int, default=1)
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
