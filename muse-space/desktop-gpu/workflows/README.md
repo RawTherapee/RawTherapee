@@ -31,3 +31,5 @@ Unknown {{TOKENS}} are left as-is and will fail loudly in ComfyUI.
 
 sdxl-inpaint.json / lama-removal.json: same export-and-placeholder
 process once those graphs are proven in UI.
+
+Standing rule: always keep -ui.json pairs in sync with API workflows; regenerate UI whenever API changes.
