@@ -162,3 +162,14 @@ Muse avatars dining → stay cloud (identity fidelity).
   patterns but were not run on a live ComfyUI here. First run: load
   the equivalent built-in template in the UI and diff node names.
 - IOPaint on Blackwell CUDA — CPU fallback documented above.
+
+## Replacement checkpoints (owner-selected, 2026-12-28)
+
+| Original | Replacement | ComfyUI folder | Source |
+|---|---|---|---|
+| `flux1-kontext-dev-Q6_K.gguf` | Keep QuantStack FLUX.1-Kontext-dev-Q6_K + Flux NSFW LoRA | `models/unet/` + `models/loras/` | https://huggingface.co/QuantStack/FLUX.1-Kontext-dev-GGUF/resolve/main/flux1-kontext-dev-Q6_K.gguf |
+| — (LoRA) | `nsfw_flux_lora_v1.safetensors` | `models/loras/` | https://huggingface.co/Nesslovver/Nsfw_flux_lora/resolve/main/nsfw_flux_lora_v1.safetensors |
+| `sd_xl_base_1.0.safetensors` | LUSTIFY! SDXL v2.0 `lustifySDXLNSFWSFW_v20.safetensors` | `models/checkpoints/` | https://huggingface.co/shootstuff/LUSTIFY-v2.0/resolve/main/lustifySDXLNSFWSFW_v20.safetensors |
+| `sd_xl_base_1.0_inpainting_0.1.safetensors` | Juggernaut XL Inpainting `juggernautXL_versionXInpaint.safetensors` | `models/checkpoints/` | https://huggingface.co/crj/dl-ws/resolve/f0403c375b29837f99f2fa50db621695a2055276/juggernautXL_versionXInpaint.safetensors |
+
+After replacing, re-export API workflows from ComfyUI (LoRA loader node for Kontext) and update `workflows/` filenames so watcher scenarios match.
