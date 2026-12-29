@@ -1,6 +1,6 @@
 {
-  "last_node_id": 13,
-  "last_link_id": 14,
+  "last_node_id": 21,
+  "last_link_id": 18,
   "nodes": [
     {
       "id": 1,
@@ -22,7 +22,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            8
+            10
           ],
           "slot_index": 0
         },
@@ -39,8 +39,8 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            6,
-            13
+            8,
+            15
           ],
           "slot_index": 2
         }
@@ -78,7 +78,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            9
+            11
           ],
           "slot_index": 0
         }
@@ -116,7 +116,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            10
+            12
           ],
           "slot_index": 0
         }
@@ -240,7 +240,7 @@
           "name": "mask",
           "type": "MASK",
           "links": [
-            7
+            6
           ],
           "slot_index": 1
         },
@@ -290,17 +290,17 @@
         {
           "name": "pixels",
           "type": "IMAGE",
-          "link": 5
+          "link": 7
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 6
+          "link": 8
         },
         {
           "name": "mask",
           "type": "MASK",
-          "link": 7
+          "link": 9
         }
       ],
       "outputs": [
@@ -308,7 +308,7 @@
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            11
+            13
           ],
           "slot_index": 0
         }
@@ -338,22 +338,22 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 8
+          "link": 10
         },
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 9
+          "link": 11
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 10
+          "link": 12
         },
         {
           "name": "latent_image",
           "type": "LATENT",
-          "link": 11
+          "link": 13
         }
       ],
       "outputs": [
@@ -361,7 +361,7 @@
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            12
+            14
           ],
           "slot_index": 0
         }
@@ -374,8 +374,8 @@
         "fixed",
         20,
         7.0,
-        "euler",
-        "normal",
+        "dpmpp_2m",
+        "karras",
         1.0
       ]
     },
@@ -397,12 +397,12 @@
         {
           "name": "samples",
           "type": "LATENT",
-          "link": 12
+          "link": 14
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 13
+          "link": 15
         }
       ],
       "outputs": [
@@ -410,7 +410,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            14
+            17
           ],
           "slot_index": 0
         }
@@ -438,7 +438,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 14
+          "link": 18
         }
       ],
       "outputs": [],
@@ -448,6 +448,129 @@
       "widgets_values": [
         "inpaint_result"
       ]
+    },
+    {
+      "id": 20,
+      "type": "InpaintCropImproved",
+      "pos": [
+        760,
+        360
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stitcher",
+          "type": "STITCHER",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "cropped_image",
+          "type": "IMAGE",
+          "links": [
+            7
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "cropped_mask",
+          "type": "MASK",
+          "links": [
+            9
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "InpaintCropImproved"
+      },
+      "widgets_values": [
+        512,
+        512,
+        1.6,
+        16,
+        16,
+        "cpu (compatible)",
+        "bilinear",
+        "bicubic",
+        false,
+        "ensure minimum resolution",
+        512,
+        512,
+        16384,
+        16384,
+        false,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        true,
+        0.1,
+        true,
+        "32",
+        false
+      ]
+    },
+    {
+      "id": 21,
+      "type": "InpaintStitchImproved",
+      "pos": [
+        1480,
+        360
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "stitcher",
+          "type": "STITCHER",
+          "link": 16
+        },
+        {
+          "name": "inpainted_image",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            18
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "InpaintStitchImproved"
+      },
+      "widgets_values": []
     }
   ],
   "links": [
@@ -487,12 +610,28 @@
       5,
       10,
       0,
-      11,
+      20,
       0,
       "IMAGE"
     ],
     [
       6,
+      13,
+      1,
+      20,
+      1,
+      "MASK"
+    ],
+    [
+      7,
+      20,
+      1,
+      11,
+      0,
+      "IMAGE"
+    ],
+    [
+      8,
       1,
       2,
       11,
@@ -500,15 +639,15 @@
       "VAE"
     ],
     [
-      7,
-      13,
-      1,
+      9,
+      20,
+      2,
       11,
       2,
       "MASK"
     ],
     [
-      8,
+      10,
       1,
       0,
       5,
@@ -516,7 +655,7 @@
       "MODEL"
     ],
     [
-      9,
+      11,
       2,
       0,
       5,
@@ -524,7 +663,7 @@
       "CONDITIONING"
     ],
     [
-      10,
+      12,
       3,
       0,
       5,
@@ -532,7 +671,7 @@
       "CONDITIONING"
     ],
     [
-      11,
+      13,
       11,
       0,
       5,
@@ -540,7 +679,7 @@
       "LATENT"
     ],
     [
-      12,
+      14,
       5,
       0,
       6,
@@ -548,7 +687,7 @@
       "LATENT"
     ],
     [
-      13,
+      15,
       1,
       2,
       6,
@@ -556,8 +695,24 @@
       "VAE"
     ],
     [
-      14,
+      16,
+      20,
+      0,
+      21,
+      0,
+      "STITCHER"
+    ],
+    [
+      17,
       6,
+      0,
+      21,
+      1,
+      "IMAGE"
+    ],
+    [
+      18,
+      21,
       0,
       9,
       0,

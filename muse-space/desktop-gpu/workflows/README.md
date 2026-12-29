@@ -33,3 +33,10 @@ sdxl-inpaint.json / lama-removal.json: same export-and-placeholder
 process once those graphs are proven in UI.
 
 Standing rule: always keep -ui.json pairs in sync with API workflows; regenerate UI whenever API changes.
+
+Florence inpaint tuning (2026-12-29): SD1.5 crop target 512x512
+(native), VAEEncodeForInpaint denoise 1.0, dpmpp_2m/karras.
+Juggernaut XL crop target 1024x1536 portrait (swap to 1536x1024
+for landscape masks), noise-mask denoise 0.85, dpmpp_2m/karras.
+Both: Florence2Run -> InpaintCropImproved -> sample crop ->
+InpaintStitchImproved -> SaveImage.

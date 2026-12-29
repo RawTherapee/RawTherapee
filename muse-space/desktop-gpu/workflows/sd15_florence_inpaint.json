@@ -59,16 +59,16 @@
     "class_type": "VAEEncodeForInpaint",
     "inputs": {
       "pixels": [
-        "10",
-        0
+        "20",
+        1
       ],
       "vae": [
         "1",
         2
       ],
       "mask": [
-        "13",
-        1
+        "20",
+        2
       ],
       "grow_mask_by": 6
     }
@@ -95,8 +95,8 @@
       "seed": "{{SEED}}",
       "steps": 20,
       "cfg": 7.0,
-      "sampler_name": "euler",
-      "scheduler": "normal",
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
       "denoise": 1.0
     }
   },
@@ -117,10 +117,60 @@
     "class_type": "SaveImage",
     "inputs": {
       "images": [
-        "6",
+        "21",
         0
       ],
       "filename_prefix": "{{OUTPUT_PREFIX}}"
+    }
+  },
+  "20": {
+    "class_type": "InpaintCropImproved",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "mask": [
+        "13",
+        1
+      ],
+      "output_target_width": 512,
+      "output_target_height": 512,
+      "context_from_mask_extend_factor": 1.6,
+      "mask_expand_pixels": 16,
+      "mask_blend_pixels": 16,
+      "device_mode": "cpu (compatible)",
+      "downscale_algorithm": "bilinear",
+      "upscale_algorithm": "bicubic",
+      "preresize": false,
+      "preresize_mode": "ensure minimum resolution",
+      "preresize_min_width": 512,
+      "preresize_min_height": 512,
+      "preresize_max_width": 16384,
+      "preresize_max_height": 16384,
+      "extend_for_outpainting": false,
+      "extend_left_factor": 1.0,
+      "extend_right_factor": 1.0,
+      "extend_up_factor": 1.0,
+      "extend_down_factor": 1.0,
+      "mask_fill_holes": true,
+      "mask_hipass_filter": 0.1,
+      "output_resize_to_target_size": true,
+      "output_padding": "32",
+      "mask_invert": false
+    }
+  },
+  "21": {
+    "class_type": "InpaintStitchImproved",
+    "inputs": {
+      "stitcher": [
+        "20",
+        0
+      ],
+      "inpainted_image": [
+        "6",
+        0
+      ]
     }
   }
 }

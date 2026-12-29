@@ -457,11 +457,11 @@
         "Node name for S&R": "InpaintCropImproved"
       },
       "widgets_values": [
-        1216,
-        832,
+        1024,
+        1536,
         1.6,
-        24,
-        24,
+        32,
+        32,
         "cpu (compatible)",
         "bilinear",
         "bicubic",
