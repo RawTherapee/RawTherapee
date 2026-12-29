@@ -2,7 +2,7 @@
   "1": {
     "class_type": "CheckpointLoaderSimple",
     "inputs": {
-      "ckpt_name": "sd-v1-5-inpainting-fp16.safetensors"
+      "ckpt_name": "sd-v1-5-inpainting.ckpt"
     }
   },
   "2": {
