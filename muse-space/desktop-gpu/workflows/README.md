@@ -54,3 +54,18 @@ crop (stitch restores full frame; detailed photo PNG typically
 4-7MB), 1536 no-crop (full-frame sampling bound; ~2-4MB PNG).
 Other scenarios keep 1280 cap (8GB VRAM thrash at full res).
 File size depends on detail; solid/blank PNGs stay far smaller.
+
+Full-mask switch (2026-12-29): make-job --full-mask writes job
+"full_mask": true (sd15-florence-inpaint / juggernaut-florence-inpaint
+only). Watcher bypasses Florence entirely: removes
+DownloadAndLoadFlorence2Model + Florence2Run, generates an all-white
+mask PNG sized exactly to the capped input, uploads it as
+LoadImageMask node 99 (red channel), wires InpaintCropImproved /
+VAEEncodeForInpaint / SetLatentNoiseMask mask inputs to it.
+--mask-prompt ignored; drawn mask ignored; cannot combine with
+--photo2 (explicit error). Defaults --no-crop (whole-frame crop only
+resizes/distorts); explicit --crop overrides. API/UI workflow files
+unchanged (watcher-side transform, pairs stay in sync); canvas
+equivalent: delete/bypass the two Florence nodes, add LoadImageMask
+with an all-white image (or SolidMask value 1.0 at image size), wire
+its MASK output to the crop/encode mask input.

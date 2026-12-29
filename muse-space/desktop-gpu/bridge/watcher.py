@@ -15,14 +15,16 @@ Job JSON (place in inbox/, with input/mask files beside it):
   "strength": 0.85,                    // denoise 0..1 (inpaint)
   "seed": 42,
   "output": "IMG_8477_local-align.jpg", // optional; default <id>_result.png
-  "crop": true                         // Florence inpaint only; default on
-                                       // for juggernaut, off for sd15
+  "crop": true,                        // Florence inpaint only; default on
+                                       // for juggernaut, off for sd15/full-mask
+  "full_mask": true                    // Florence scenarios only; bypass
+                                       // Florence, entire image = white mask
 }
 
 Result: outbox/<output> + outbox/<id>.status.json
 Processed job files move to inbox/done/ (success) or inbox/failed/.
 """
-import argparse, datetime, json, mimetypes, os, shutil, subprocess, sys, time
+import argparse, datetime, json, mimetypes, os, shutil, struct, subprocess, sys, tempfile, time, zlib
 import urllib.request, urllib.error, uuid
 from pathlib import Path
 
@@ -133,10 +135,98 @@ def patch_by_class(wf, values):
 FLORENCE_SCENARIOS = {"juggernaut-florence-inpaint", "sd15-florence-inpaint"}
 def resolve_crop(job):
     """Crop default: on for Juggernaut (detail), off for SD1.5 (crop damaged
-    synthetic/blank fills; no-crop proven solid). Explicit job field wins."""
+    synthetic/blank fills; no-crop proven solid) and for full-mask (crop of
+    the whole frame only resizes/distorts). Explicit job field wins."""
     if "crop" in job:
         return bool(job["crop"])
+    if job.get("full_mask"):
+        return False
     return job.get("scenario") == "juggernaut-florence-inpaint"
+
+def _image_size(path):
+    """(width, height) via PIL if present, else PNG/JPEG header parse."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            return im.size
+    except Exception:
+        pass
+    data = Path(path).read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        return struct.unpack(">II", data[16:24])
+    if data[:2] == b"\xff\xd8":  # JPEG: scan for SOF0/SOF2
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1; continue
+            marker = data[i + 1]
+            if marker in (0xC0, 0xC2):
+                h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                return w, h
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2; continue
+            i += 2 + struct.unpack(">H", data[i + 2:i + 4])[0]
+    raise ValueError(f"cannot read image size: {path}")
+
+def make_full_mask_file(input_path, cap):
+    """White PNG sized exactly like the capped upload of input_path, so the
+    mask covers the entire frame. Caller deletes the temp file."""
+    w, h = _image_size(input_path)
+    try:
+        from PIL import Image
+        im = Image.new("RGB", (w, h), (255, 255, 255))
+        im.thumbnail((cap, cap))  # same sizing as upload_image
+        fd, name = tempfile.mkstemp(suffix=".png", prefix="fullmask-")
+        os.close(fd); im.save(name, "PNG"); return Path(name)
+    except ImportError:
+        pass
+    if max(w, h) > cap:
+        scale = cap / max(w, h); w, h = max(1, int(w * scale)), max(1, int(h * scale))
+    def chunk(tag, payload):
+        c = struct.pack(">I", len(payload)) + tag + payload
+        return c + struct.pack(">I", zlib.crc32(tag + payload) & 0xFFFFFFFF)
+    raw = (b"\x00" + b"\xff\xff\xff" * w) * h
+    png = (b"\x89PNG\r\n\x1a\n"
+           + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+           + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+    fd, name = tempfile.mkstemp(suffix=".png", prefix="fullmask-")
+    with os.fdopen(fd, "wb") as f: f.write(png)
+    return Path(name)
+
+def apply_full_mask(workflow, mask_name):
+    """Bypass Florence entirely: drop DownloadAndLoadFlorence2Model +
+    Florence2Run, inject LoadImageMask (node 99, red channel of an
+    all-white image = mask 1.0 everywhere), wire every mask consumer
+    (InpaintCropImproved / VAEEncodeForInpaint / SetLatentNoiseMask)
+    and any Florence mask output reference to it."""
+    remap = {}
+    drop = []
+    for nid, node in list(workflow.items()):
+        if not isinstance(node, dict):
+            continue
+        ct = node.get("class_type")
+        if ct == "Florence2Run":
+            remap[(nid, 1)] = ["99", 0]               # mask output
+            src = node.get("inputs", {}).get("image")
+            if isinstance(src, list):
+                remap[(nid, 0)] = src                 # annotated image -> source
+            drop.append(nid)
+        elif ct == "DownloadAndLoadFlorence2Model":
+            drop.append(nid)
+    workflow["99"] = {"class_type": "LoadImageMask",
+                      "inputs": {"image": mask_name, "channel": "red"}}
+    for nid, node in workflow.items():
+        if nid == "99" or not isinstance(node, dict):
+            continue
+        for k, v in node.get("inputs", {}).items():
+            if isinstance(v, list) and len(v) == 2 and (str(v[0]), v[1]) in remap:
+                node["inputs"][k] = remap[(str(v[0]), v[1])]
+        if node.get("class_type") in ("InpaintCropImproved", "VAEEncodeForInpaint",
+                                      "SetLatentNoiseMask") and "mask" in node.get("inputs", {}):
+            node["inputs"]["mask"] = ["99", 0]
+    for nid in drop:
+        workflow.pop(nid, None)
+    return workflow
 
 def apply_crop_switch(workflow, crop):
     """Bypass InpaintCrop/Stitch when crop off: encode gets LoadImage pixels
@@ -169,6 +259,11 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     template = json.loads((ROOT / "workflows" / wf_file).read_text())
     template.pop("_comment", None)
     crop = resolve_crop(job)
+    full_mask = bool(job.get("full_mask"))
+    if full_mask and job["scenario"] not in FLORENCE_SCENARIOS:
+        raise ValueError(f"full_mask only for {sorted(FLORENCE_SCENARIOS)}, not {job['scenario']!r}")
+    if full_mask and job.get("input2"):
+        raise ValueError("full_mask cannot combine with input2 (mask is sized to first image)")
     # ~4MB PNG target: detailed photo at 2048 long edge is typically
     # 4-7MB PNG. Crop mode samples only the crop, stitch restores full
     # 2048 frame. No-crop samples full frame, so cap 1536 to bound
@@ -204,7 +299,7 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
                 if workflow["97"]["inputs"]["image1"] is None:
                     workflow["97"]["inputs"]["image1"] = node["inputs"][key]
                 node["inputs"][key] = ["97", 0]
-    if job.get("mask"):
+    if job.get("mask") and not full_mask:
         mask_up = upload_image(base, pathlib.Path(job["mask"]), unique_prefix=job["id"] + "-mask-", cap=cap)
         workflow["99"] = {"class_type": "LoadImageMask", "inputs": {"image": mask_up, "channel": "red"}}
         for node in workflow.values():
@@ -223,7 +318,15 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
             elif isinstance(node, dict) and nid == "191":  # second LoadImage only
                 del workflow[nid]
     workflow = apply_crop_switch(workflow, crop)
-    log(f"crop={'on' if crop else 'off'} cap={cap} for {job['id']} [{job['scenario']}]")
+    if full_mask:
+        if job.get("mask"): log("full_mask set: drawn mask ignored")
+        mask_path = make_full_mask_file(inbox / job["input"], cap)
+        try:
+            full_mask_name = upload_image(base, mask_path, unique_prefix=job["id"] + "-fullmask-", cap=cap)
+        finally:
+            mask_path.unlink(missing_ok=True)
+        workflow = apply_full_mask(workflow, full_mask_name)
+    log(f"crop={'on' if crop else 'off'} full_mask={'on' if full_mask else 'off'} cap={cap} for {job['id']} [{job['scenario']}]")
     resp = http_json(base + "/prompt",
                      {"prompt": workflow, "client_id": "rt-bridge"})
     prompt_id = resp["prompt_id"]
@@ -389,14 +492,20 @@ def selftest():
             "seed": 7, "strength": 0.8}))
         (inbox / "bad.json").write_text(json.dumps({
             "id": "selftest-bad", "scenario": "nope", "input": "photo.png"}))
+        (inbox / "zfull.json").write_text(json.dumps({
+            "id": "selftest-fullmask", "scenario": "sd15-florence-inpaint",
+            "input": "photo.png", "prompt": "flat solid blue color",
+            "seed": 43, "full_mask": True}))
         results = scan_once(inbox, outbox, base)
         ok = [r for r in results if r["ok"]]
         bad = [r for r in results if not r["ok"]]
-        assert len(ok) == 1 and (outbox / "selftest-001_result.png").exists(), results
+        assert len(ok) == 2 and (outbox / "selftest-001_result.png").exists(), results
+        assert (outbox / "selftest-fullmask_result.png").exists(), results
         assert len(bad) == 1 and (inbox / "failed" / "bad.json").exists(), results
         assert (inbox / "done" / "job1.json").exists()
         wf = json.dumps(seen["workflow"])
-        assert "empty table" in wf and "{{" not in wf, wf[:400]
+        assert "flat solid blue" in wf and "{{" not in wf, wf[:400]  # last job = full-mask
+        assert "Florence2Run" not in wf and "LoadImageMask" in wf, wf[:400]
         status = json.loads((outbox / "selftest-001.status.json").read_text())
         assert status["ok"] and status["seed"] == 7
         hb = json.loads((outbox / "heartbeat.json").read_text()); assert hb["state"] == "idle"
@@ -416,8 +525,26 @@ def selftest():
         assert off[str(save["inputs"]["images"][0])]["class_type"] == "VAEDecode", scen
         on = apply_crop_switch(json.loads(json.dumps(tpl)), True)
         assert any(n.get("class_type") == "InpaintCropImproved" for n in on.values()), scen
+        # full-mask: Florence gone, mask consumers on node 99, refs valid
+        assert resolve_crop({"scenario": scen, "full_mask": True}) is False
+        for crop_on in (True, False):
+            fm = apply_full_mask(apply_crop_switch(json.loads(json.dumps(tpl)), crop_on), "white.png")
+            ftypes = [n.get("class_type") for n in fm.values() if isinstance(n, dict)]
+            assert "Florence2Run" not in ftypes and "DownloadAndLoadFlorence2Model" not in ftypes, scen
+            assert fm["99"]["class_type"] == "LoadImageMask" and fm["99"]["inputs"]["image"] == "white.png"
+            for n in fm.values():
+                if isinstance(n, dict) and n.get("class_type") in ("InpaintCropImproved", "VAEEncodeForInpaint", "SetLatentNoiseMask"):
+                    assert n["inputs"]["mask"] == ["99", 0], (scen, n)
+            frefs = [v for n in fm.values() if isinstance(n, dict) for v in n.get("inputs", {}).values() if isinstance(v, list)]
+            assert all(str(r[0]) in fm for r in frefs), scen
     server.shutdown()
-    print("SELFTEST PASS: crop switch,  mock ComfyUI job, failure handling, placeholder substitution")
+    # white full-mask file: PNG, sized to capped input
+    with tempfile.TemporaryDirectory() as td:
+        src = Path(td) / "in.png"; src.write_bytes(png)
+        mf = make_full_mask_file(src, 1536)
+        assert mf.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" and _image_size(mf) == (1, 1)
+        mf.unlink()
+    print("SELFTEST PASS: crop switch, full-mask,  mock ComfyUI job, failure handling, placeholder substitution")
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)

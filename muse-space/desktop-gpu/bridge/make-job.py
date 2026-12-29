@@ -13,6 +13,7 @@ def main():
     p.add_argument("--photo2", default=None)
     p.add_argument("--mask-prompt", default=None)
     p.add_argument("--negative", default=None)
+    p.add_argument("--full-mask", action="store_true", help="bypass Florence: entire image is the mask (white); --mask-prompt ignored; defaults --no-crop unless --crop given")
     g=p.add_mutually_exclusive_group()
     g.add_argument("--crop", dest="crop", action="store_true", default=None, help="crop mask region, sample, stitch back (default: on for juggernaut-florence-inpaint, off for sd15-florence-inpaint)")
     g.add_argument("--no-crop", dest="crop", action="store_false", help="sample full frame, bypass crop/stitch")
@@ -28,13 +29,17 @@ def main():
            "output": job_id + "_result.png"}
     if a.mask_prompt: job["mask_prompt"] = a.mask_prompt
     if a.negative: job["negative_prompt"] = a.negative
-    crop = a.crop if a.crop is not None else (a.scenario == "juggernaut-florence-inpaint")
+    if a.full_mask: job["full_mask"] = True
+    crop = a.crop if a.crop is not None else (False if a.full_mask else a.scenario == "juggernaut-florence-inpaint")
     job["crop"] = crop
     if a.photo2:
         p2 = Path(a.photo2); dest2 = inbox / (job_id + "_2" + p2.suffix.lower())
         shutil.copy2(p2, dest2); job["input2"] = dest2.name
     (inbox / (job_id + ".json")).write_text(json.dumps(job, indent=2))
-    print(f"queued {job_id} [{a.scenario}] crop={'on' if crop else 'off'}: {dest.name} -> outbox/{job['output']}")
+    fm = " full-mask" if a.full_mask else ""
+    print(f"queued {job_id} [{a.scenario}]{fm} crop={'on' if crop else 'off'}: {dest.name} -> outbox/{job['output']}")
+    if a.full_mask and a.mask_prompt:
+        print("note: --full-mask bypasses Florence, --mask-prompt ignored")
     return 0
 if __name__ == "__main__":
     raise SystemExit(main())
