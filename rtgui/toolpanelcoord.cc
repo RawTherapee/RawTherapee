@@ -378,6 +378,7 @@ ToolPanelCoordinator::ToolPanelCoordinator (bool batch) : ipc (nullptr), favorit
     compressgamut       = Gtk::manage (new Compressgamut ());
     vignetting          = Gtk::manage(new Vignetting());
     retinex             = Gtk::manage(new Retinex());
+    localgpu            = Gtk::manage(new LocalGpu());
     gradient            = Gtk::manage(new Gradient());
     locallab            = Gtk::manage(new Locallab());
     pcvignette          = Gtk::manage(new PCVignette());
@@ -516,6 +517,7 @@ ToolPanelCoordinator::ToolPanelCoordinator (bool batch) : ipc (nullptr), favorit
 
     advancedPanelSW->add       (*advancedPanelContainer);
     advancedPanelContainer->pack_start(*advancedPanel, Gtk::PACK_SHRINK);
+    advancedPanelContainer->pack_start(*localgpu, Gtk::PACK_SHRINK);
     advancedPanelContainer->pack_start (*vbPanelEnd[6], Gtk::PACK_SHRINK);
 
     locallabPanelSW->add(*locallabPanelContainer);

@@ -727,6 +727,9 @@ EditorPanel::EditorPanel (FilePanel* filePanel)
 
     // construct toolpanelcoordinator
     tpc = new ToolPanelCoordinator();
+    tpc->getLocalGpu()->renderDerivative = [this](const Glib::ustring& path) {
+        return saveImmediately(path, SaveFormat("jpg", 8, 92, 2, 16, false, false, false, false));
+    };
     tpc->setProgressListener(this);
 
     // build GUI

@@ -304,6 +304,8 @@ public:
     };
     EditorOutDir editor_out_dir; // output directory for "open in external editor"
     Glib::ustring editor_custom_out_dir;
+    mutable Glib::ustring localGpuInbox;
+    mutable Glib::ustring localGpuOutbox;
     bool editor_float32;
     bool editor_bypass_output_profile;
 

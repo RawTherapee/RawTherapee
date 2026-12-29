@@ -4891,3 +4891,21 @@ ZOOMPANEL_ZOOMIN;Zoom In\nShortcut: <b>+</b>
 ZOOMPANEL_ZOOMOUT;Zoom Out\nShortcut: <b>-</b>
 //TP_WBALANCE_ITCWBNOPURPLE_TOOLTIP;By default when "Inpaint opposed" is activated, purple colors are not taken into account. However, if the image does not need highlight reconstruction, or if this image naturally contains purple tints (flowers, etc.), it may be necessary to deactivate, to take into account all the colors.
 //TP_WBALANCE_ITCWB_FORCED;Forces use of the entire CIE diagram
+TP_LOCALGPU_LABEL;Local GPU
+TP_LOCALGPU_SEND;Send to Local GPU
+TP_LOCALGPU_OPEN;Open result
+TP_LOCALGPU_RETRY;Retry seed+1
+TP_LOCALGPU_PROMPT;Describe the edit
+TP_LOCALGPU_READY;Watcher online. Ready.
+TP_LOCALGPU_OFFLINE;Watcher offline: no heartbeat in outbox. Start watcher + check folders.
+TP_LOCALGPU_COMFY_DOWN;Watcher online but ComfyUI down. Start ComfyUI.
+TP_LOCALGPU_NOIMAGE;Open a photo first.
+TP_LOCALGPU_NOPROMPT;Enter a prompt first.
+TP_LOCALGPU_RENDERING;Rendering derivative...
+TP_LOCALGPU_RENDERFAIL;Derivative render failed.
+TP_LOCALGPU_WRITEFAIL;Could not write job to inbox. Check folder.
+TP_LOCALGPU_QUEUED;Queued %1
+TP_LOCALGPU_WAITING;Waiting for watcher... %1s
+TP_LOCALGPU_RUNNING;Running on Local GPU... %1s
+TP_LOCALGPU_DONE;Done in %1s. Open result.
+TP_LOCALGPU_FAILED;Failed: %1

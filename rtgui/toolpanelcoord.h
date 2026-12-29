@@ -71,6 +71,7 @@
 #include "tools/rawexposure.h"
 #include "tools/resize.h"
 #include "tools/retinex.h"
+#include "tools/localgpu.h"
 #include "tools/rgbcurves.h"
 #include "tools/rotate.h"
 #include "tools/sensorbayer.h"
@@ -121,6 +122,7 @@ protected:
     Gradient* gradient;
     Locallab* locallab;
     Retinex*  retinex;
+    LocalGpu* localgpu;
     PCVignette* pcvignette;
     LensGeometry* lensgeom;
     LensProfilePanel* lensProf;
@@ -240,6 +242,7 @@ private:
     Gtk::Widget* prevPage;
 
 public:
+    LocalGpu* getLocalGpu() { return localgpu; }
     enum class Panel {
         FAVORITE,
         EXPOSURE,

@@ -55,6 +55,7 @@ set(RT_GUI_TOOL_PANEL_SOURCES
     tools/rawexposure.cc
     tools/resize.cc
     tools/retinex.cc
+    tools/localgpu.cc
     tools/rgbcurves.cc
     tools/rotate.cc
     tools/sensorbayer.cc

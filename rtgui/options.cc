@@ -457,6 +457,8 @@ void Options::setDefaults()
     editorToSendTo = 1;
     editor_out_dir = EDITOR_OUT_DIR_TEMP;
     editor_custom_out_dir = "";
+    localGpuInbox = "";
+    localGpuOutbox = "";
     editor_float32 = false;
     editor_bypass_output_profile = false;
     favoriteDirs.clear();
@@ -913,6 +915,12 @@ void Options::readFromFile(Glib::ustring fname)
 
                 if (keyFile.has_key("External Editor", "CustomOutputDir")) {
                     editor_custom_out_dir = keyFile.get_string("External Editor", "CustomOutputDir");
+                }
+                if (keyFile.has_key("Local GPU", "Inbox")) {
+                    localGpuInbox = keyFile.get_string("Local GPU", "Inbox");
+                }
+                if (keyFile.has_key("Local GPU", "Outbox")) {
+                    localGpuOutbox = keyFile.get_string("Local GPU", "Outbox");
                 }
 
                 if (keyFile.has_key("External Editor", "Float32")) {
@@ -2463,6 +2471,8 @@ void Options::saveToFile(Glib::ustring fname)
         keyFile.set_string("External Editor", "CustomEditor", customEditorProg);
         keyFile.set_integer("External Editor", "OutputDir", int(editor_out_dir));
         keyFile.set_string("External Editor", "CustomOutputDir", editor_custom_out_dir);
+        keyFile.set_string("Local GPU", "Inbox", localGpuInbox);
+        keyFile.set_string("Local GPU", "Outbox", localGpuOutbox);
         keyFile.set_boolean("External Editor", "Float32", editor_float32);
         keyFile.set_boolean("External Editor", "BypassOutputProfile", editor_bypass_output_profile);
 
