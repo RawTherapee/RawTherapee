@@ -102,13 +102,13 @@ def patch_by_class(wf, values):
     """Patch real exported workflows (no placeholders) by node class."""
     if not isinstance(wf, dict):
         return wf
-    prompt_done = False
+    prompt_done = image_done = False
     for nid, node in wf.items():
         if not isinstance(node, dict):
             continue
         ct, inp = node.get("class_type"), node.get("inputs", {})
-        if ct == "LoadImage" and "INPUT_IMAGE" in values and not prompt_done:
-            inp["image"] = values["INPUT_IMAGE"]
+        if ct == "LoadImage" and "INPUT_IMAGE" in values and not image_done:
+            inp["image"] = values["INPUT_IMAGE"]; image_done = True
         elif ct == "CLIPTextEncode" and "PROMPT" in values and not prompt_done and inp.get("text"):
             inp["text"] = values["PROMPT"]; prompt_done = True
         elif ct == "KSampler":
