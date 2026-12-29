@@ -645,7 +645,7 @@
         "Node name for S&R": "CheckpointLoaderSimple"
       },
       "widgets_values": [
-        "juggernautXL_versionXInpaint.safetensors"
+        "lustifySDXLNSFWSFW_v20.safetensors"
       ]
     },
     {
@@ -837,19 +837,19 @@
         "Node name for S&R": "FaceDetailer"
       },
       "widgets_values": [
-        768,
+        512,
         42,
         "fixed",
         20,
         7.0,
         "dpmpp_2m",
         "karras",
-        0.4,
-        5,
+        0.35,
+        15,
         true,
         true,
         0.5,
-        10,
+        20,
         3.0,
         "center-1",
         0,
