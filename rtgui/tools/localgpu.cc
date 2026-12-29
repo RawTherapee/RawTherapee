@@ -35,7 +35,7 @@ LocalGpu::LocalGpu()
     if (opt.localGpuOutbox.empty())
         opt.localGpuOutbox = Glib::build_filename(Glib::get_home_dir(), "rawtherapee-fork", "muse-space", "desktop-gpu", "outbox");
     auto* box = Gtk::manage(new Gtk::Box(Gtk::ORIENTATION_VERTICAL, 4));
-    for (auto s : {"flux-kontext-q6","flux-kontext-q4","flux-kontext","sdxl-inpaint","lama-removal"})
+    for (auto s : {"flux-kontext-q6","juggernaut-inpaint","juggernaut-florence-inpaint","kontext-subject-scene","juggernaut-txt2img"})
         scenario.append(s);
     scenario.set_active(0);
     prompt.set_placeholder_text(M("TP_LOCALGPU_PROMPT"));
@@ -51,6 +51,9 @@ LocalGpu::LocalGpu()
         box->pack_start(*h, Gtk::PACK_SHRINK);
     };
     row("Scenario", scenario); row("Prompt", prompt);
+    maskPrompt.set_placeholder_text("Mask: describe object (Florence2)");
+    maskFile.set_placeholder_text("Mask file PNG (drawn mask)");
+    row("Mask text", maskPrompt); row("Mask file", maskFile);
     row("Seed", seed); row("Steps", steps); row("Strength", strength);
     row("Inbox", inboxEntry); row("Outbox", outboxEntry);
     auto* btns = Gtk::manage(new Gtk::Box(Gtk::ORIENTATION_HORIZONTAL, 4));
@@ -106,7 +109,7 @@ void LocalGpu::onSend() {
     js << "{\"id\":\"" << jobId << "\",\"scenario\":\"" << scenario.get_active_text()
        << "\",\"input\":\"" << input << "\",\"prompt\":\"" << jsonEscape(prompt.get_text())
        << "\",\"seed\":" << int(seed.get_value()) << ",\"steps\":" << int(steps.get_value())
-       << ",\"strength\":" << strength.get_value() << ",\"output\":\"" << output << "\"}";
+       << ",\"mask_prompt\":\"" << jsonEscape(maskPrompt.get_text()) << "\",\"mask\":\"" << jsonEscape(maskFile.get_text()) << "\",\"strength\":" << strength.get_value() << ",\"output\":\"" << output << "\"}";
     Glib::ustring tmp = Glib::build_filename(opt.localGpuInbox, jobId + ".json.tmp");
     Glib::ustring dst = Glib::build_filename(opt.localGpuInbox, jobId + ".json");
     try {
