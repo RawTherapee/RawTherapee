@@ -31,6 +31,7 @@ WORKFLOWS = {
     "juggernaut-inpaint": "juggernaut_xl_inpaint_facedetailer.json",
     "juggernaut-txt2img": "juggernaut_xl_facedetailer.json",
     "juggernaut-florence-inpaint": "juggernaut_xl_florence2_inpaint.json",
+    "sd15-florence-inpaint": "sd15_florence_inpaint.json",
 }
 
 LOG_PATH = ROOT / "bridge.log"

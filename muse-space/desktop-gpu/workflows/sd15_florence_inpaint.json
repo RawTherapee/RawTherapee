@@ -1,0 +1,195 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd-v1-5-inpainting-fp16.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "{{PROMPT}}",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "blurry, deformed, distorted, low quality",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "{{INPUT_IMAGE}}"
+    }
+  },
+  "12": {
+    "class_type": "DownloadAndLoadFlorence2Model",
+    "inputs": {
+      "model": "microsoft/Florence-2-base",
+      "precision": "fp32",
+      "attention": "sdpa"
+    }
+  },
+  "13": {
+    "class_type": "Florence2Run",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "florence2_model": [
+        "12",
+        0
+      ],
+      "text_input": "{{MASK_PROMPT}}",
+      "task": "referring_expression_segmentation",
+      "fill_mask": true
+    }
+  },
+  "30": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "13",
+        1
+      ]
+    }
+  },
+  "31": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "30",
+        0
+      ],
+      "filename_prefix": "{{OUTPUT_PREFIX}}-mask"
+    }
+  },
+  "20": {
+    "class_type": "InpaintCropImproved",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "mask": [
+        "13",
+        1
+      ],
+      "output_target_width": 640,
+      "output_target_height": 512,
+      "context_from_mask_extend_factor": 1.6,
+      "mask_expand_pixels": 16,
+      "mask_blend_pixels": 16,
+      "device_mode": "cpu (compatible)",
+      "downscale_algorithm": "bilinear",
+      "upscale_algorithm": "bicubic",
+      "preresize": false,
+      "preresize_mode": "ensure minimum resolution",
+      "preresize_min_width": 512,
+      "preresize_min_height": 512,
+      "preresize_max_width": 16384,
+      "preresize_max_height": 16384,
+      "extend_for_outpainting": false,
+      "extend_left_factor": 1.0,
+      "extend_right_factor": 1.0,
+      "extend_up_factor": 1.0,
+      "extend_down_factor": 1.0,
+      "mask_fill_holes": true,
+      "mask_hipass_filter": 0.1,
+      "output_resize_to_target_size": true,
+      "output_padding": "32",
+      "mask_invert": false
+    }
+  },
+  "11": {
+    "class_type": "VAEEncodeForInpaint",
+    "inputs": {
+      "pixels": [
+        "20",
+        1
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "mask": [
+        "20",
+        2
+      ],
+      "grow_mask_by": 6
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "11",
+        0
+      ],
+      "seed": "{{SEED}}",
+      "steps": 20,
+      "cfg": 7.0,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1.0
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "21": {
+    "class_type": "InpaintStitchImproved",
+    "inputs": {
+      "stitcher": [
+        "20",
+        0
+      ],
+      "inpainted_image": [
+        "6",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "21",
+        0
+      ],
+      "filename_prefix": "{{OUTPUT_PREFIX}}"
+    }
+  }
+}
