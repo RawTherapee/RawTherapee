@@ -217,7 +217,8 @@ def scan_once(inbox: Path, outbox: Path, base: str, max_attempts=2):
     done.mkdir(exist_ok=True); failed.mkdir(exist_ok=True)
     # recover stale claims from a crashed watcher
     for stale in inbox.glob("*.json.processing"):
-        stale.rename(inbox / stale.name.removesuffix(".processing"))
+        if time.time() - stale.stat().st_mtime > 1800:  # only crashed-watcher claims
+            stale.rename(inbox / stale.name.removesuffix(".processing"))
     heartbeat(outbox, base)
     results = []
     for job_path in sorted(inbox.glob("*.json")):
@@ -240,7 +241,7 @@ def scan_once(inbox: Path, outbox: Path, base: str, max_attempts=2):
             except Exception as e:
                 last_err = e
                 log(f"attempt {attempt}/{max_attempts} failed {job_path.name}: {e}")
-                if isinstance(e, (ValueError, FileNotFoundError, KeyError)): break
+                if isinstance(e, (ValueError, FileNotFoundError, KeyError)) or "ComfyUI error" in str(e) or "HTTP 400" in str(e): break  # deterministic: retry cannot help
                 if attempt < max_attempts: time.sleep(5)
         if last_err is not None:
             write_json_atomic(outbox / f"{jid}.status.json",
