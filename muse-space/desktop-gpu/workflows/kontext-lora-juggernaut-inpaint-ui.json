@@ -1,8 +1,8 @@
 {
   "id": "88cd12ff-7f3e-4c7a-81fa-05e76ea0b449",
   "revision": 0,
-  "last_node_id": 24,
-  "last_link_id": 30,
+  "last_node_id": 25,
+  "last_link_id": 31,
   "nodes": [
     {
       "id": 1,
@@ -588,7 +588,8 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            18
+            18,
+            31
           ],
           "slot_index": 0
         }
@@ -977,6 +978,33 @@
       "widgets_values": [
         ""
       ]
+    },
+    {
+      "id": 25,
+      "type": "PreviewImage",
+      "pos": [
+        1780,
+        320
+      ],
+      "size": [
+        340,
+        300
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 31
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
     }
   ],
   "links": [
@@ -1219,6 +1247,14 @@
       24,
       0,
       "CLIP"
+    ],
+    [
+      31,
+      15,
+      0,
+      25,
+      0,
+      "IMAGE"
     ]
   ],
   "groups": [],
