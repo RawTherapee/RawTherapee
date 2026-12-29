@@ -271,7 +271,7 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     # (full-res SDXL/Kontext thrashes 8GB VRAM). Solid/blank images
     # compress far smaller regardless of resolution.
     if job["scenario"] in FLORENCE_SCENARIOS:
-        cap = 2048 if crop else 1536
+        cap = 1024 if full_mask else (2048 if crop else 1536)
     else:
         cap = 1280
     input_name = upload_image(base, inbox / job["input"], unique_prefix=job["id"] + "-" + uuid.uuid4().hex[:8] + "-", cap=cap)
