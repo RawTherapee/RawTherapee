@@ -944,7 +944,7 @@
     },
     {
       "id": 31,
-      "type": "UltralyticsBBoxDetectorProvider",
+      "type": "UltralyticsDetectorProvider",
       "pos": [
         2100,
         600
@@ -968,7 +968,7 @@
         }
       ],
       "properties": {
-        "Node name for S&R": "UltralyticsBBoxDetectorProvider"
+        "Node name for S&R": "UltralyticsDetectorProvider"
       },
       "widgets_values": [
         "bbox/face_yolov8m.pt"
