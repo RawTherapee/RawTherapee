@@ -233,13 +233,6 @@
       "ckpt_name": "juggernautXL_versionXInpaint.safetensors"
     }
   },
-  "302": {
-    "class_type": "LoadImageMask",
-    "inputs": {
-      "image": "{{MASK_IMAGE}}",
-      "channel": "red"
-    }
-  },
   "303": {
     "class_type": "VAEEncodeForInpaint",
     "inputs": {
@@ -252,8 +245,8 @@
         2
       ],
       "mask": [
-        "302",
-        0
+        "310",
+        1
       ],
       "grow_mask_by": 6
     }
@@ -328,7 +321,7 @@
       "filename_prefix": "{{OUTPUT_PREFIX}}"
     }
   },
-  "_comment": "Chained: Kontext Q6+LoRA two-image edit -> Juggernaut XL inpaint. Placeholders INPUT_IMAGE INPUT_IMAGE_2 MASK_IMAGE PROMPT INPAINT_PROMPT NEGATIVE_PROMPT SEED STEPS STRENGTH OUTPUT_PREFIX. API format, watcher only. LoRA 0.6, empty negative, inpaint denoise via STRENGTH (use 0.35-0.55). Mask must match Kontext output dimensions; bypass SDXL stage to judge Kontext alone.",
+  "_comment": "Chained: Kontext Q6+LoRA two-image edit -> Juggernaut XL inpaint. Placeholders INPUT_IMAGE INPUT_IMAGE_2 MASK_IMAGE PROMPT INPAINT_PROMPT NEGATIVE_PROMPT SEED STEPS STRENGTH OUTPUT_PREFIX. API format, watcher only. LoRA 0.6, empty negative, inpaint denoise via STRENGTH (use 0.35-0.55). Mask must match Kontext output dimensions; bypass SDXL stage to judge Kontext alone. Florence2 auto-mask from MASK_PROMPT on Kontext output; no static mask.",
   "192:199": {
     "class_type": "CLIPTextEncode",
     "inputs": {
@@ -337,6 +330,30 @@
         "192:195",
         0
       ]
+    }
+  },
+  "309": {
+    "class_type": "DownloadAndLoadFlorence2Model",
+    "inputs": {
+      "model": "microsoft/Florence-2-large",
+      "precision": "fp16"
+    }
+  },
+  "310": {
+    "class_type": "Florence2Run",
+    "inputs": {
+      "image": [
+        "192:8",
+        0
+      ],
+      "florence2_model": [
+        "309",
+        0
+      ],
+      "task": "referring_expression_segmentation",
+      "text_input": "{{MASK_PROMPT}}",
+      "fill_mask": true,
+      "output_mask_select": ""
     }
   }
 }

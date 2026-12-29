@@ -1,8 +1,8 @@
 {
   "id": "88cd12ff-7f3e-4c7a-81fa-05e76ea0b449",
   "revision": 0,
-  "last_node_id": 25,
-  "last_link_id": 31,
+  "last_node_id": 27,
+  "last_link_id": 33,
   "nodes": [
     {
       "id": 1,
@@ -589,7 +589,8 @@
           "type": "IMAGE",
           "links": [
             18,
-            31
+            31,
+            33
           ],
           "slot_index": 0
         }
@@ -647,45 +648,6 @@
       },
       "widgets_values": [
         "juggernautXL_versionXInpaint.safetensors"
-      ]
-    },
-    {
-      "id": 17,
-      "type": "LoadImage",
-      "pos": [
-        420,
-        1200
-      ],
-      "size": [
-        320,
-        320
-      ],
-      "flags": {},
-      "order": 17,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [],
-          "slot_index": 0
-        },
-        {
-          "name": "MASK",
-          "type": "MASK",
-          "links": [
-            24
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "LoadImage"
-      },
-      "widgets_values": [
-        "mask.png",
-        "image"
       ]
     },
     {
@@ -1005,6 +967,103 @@
         "Node name for S&R": "PreviewImage"
       },
       "widgets_values": []
+    },
+    {
+      "id": 26,
+      "type": "DownloadAndLoadFlorence2Model",
+      "pos": [
+        420,
+        1200
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "florence2_model",
+          "type": "FL2MODEL",
+          "links": [
+            32
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DownloadAndLoadFlorence2Model"
+      },
+      "widgets_values": [
+        "microsoft/Florence-2-large",
+        "fp16"
+      ]
+    },
+    {
+      "id": 27,
+      "type": "Florence2Run",
+      "pos": [
+        420,
+        1400
+      ],
+      "size": [
+        420,
+        220
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 33
+        },
+        {
+          "name": "florence2_model",
+          "type": "FL2MODEL",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            24
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "caption",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "data",
+          "type": "JSON",
+          "links": [],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Florence2Run"
+      },
+      "widgets_values": [
+        "referring_expression_segmentation",
+        "the main subject",
+        true,
+        ""
+      ]
     }
   ],
   "links": [
@@ -1185,14 +1244,6 @@
       "VAE"
     ],
     [
-      24,
-      17,
-      1,
-      18,
-      2,
-      "MASK"
-    ],
-    [
       25,
       18,
       0,
@@ -1253,6 +1304,30 @@
       15,
       0,
       25,
+      0,
+      "IMAGE"
+    ],
+    [
+      24,
+      27,
+      1,
+      18,
+      2,
+      "MASK"
+    ],
+    [
+      32,
+      26,
+      0,
+      27,
+      1,
+      "FL2MODEL"
+    ],
+    [
+      33,
+      15,
+      0,
+      27,
       0,
       "IMAGE"
     ]
