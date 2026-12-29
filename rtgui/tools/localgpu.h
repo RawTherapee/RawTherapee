@@ -10,7 +10,7 @@ public:
 private:
     Gtk::ComboBoxText scenario;
     Gtk::Entry prompt;
-    Gtk::Entry maskPrompt, maskFile;
+    Gtk::Entry maskPrompt, maskFile, photo2File;
     Gtk::SpinButton seed, steps;
     Gtk::Scale strength;
     Gtk::Entry inboxEntry, outboxEntry;

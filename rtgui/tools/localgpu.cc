@@ -54,6 +54,8 @@ LocalGpu::LocalGpu()
     maskPrompt.set_placeholder_text("Mask: describe object (Florence2)");
     maskFile.set_placeholder_text("Mask file PNG (drawn mask)");
     row("Mask text", maskPrompt); row("Mask file", maskFile);
+    photo2File.set_placeholder_text("Second image path (optional)");
+    row("Image 2", photo2File);
     row("Seed", seed); row("Steps", steps); row("Strength", strength);
     row("Inbox", inboxEntry); row("Outbox", outboxEntry);
     auto* btns = Gtk::manage(new Gtk::Box(Gtk::ORIENTATION_HORIZONTAL, 4));
@@ -109,7 +111,7 @@ void LocalGpu::onSend() {
     js << "{\"id\":\"" << jobId << "\",\"scenario\":\"" << scenario.get_active_text()
        << "\",\"input\":\"" << input << "\",\"prompt\":\"" << jsonEscape(prompt.get_text())
        << "\",\"seed\":" << int(seed.get_value()) << ",\"steps\":" << int(steps.get_value())
-       << ",\"mask_prompt\":\"" << jsonEscape(maskPrompt.get_text()) << "\",\"mask\":\"" << jsonEscape(maskFile.get_text()) << "\",\"strength\":" << strength.get_value() << ",\"output\":\"" << output << "\"}";
+       << ",\"input2\":\"" << jsonEscape(photo2File.get_text()) << "\",\"mask_prompt\":\"" << jsonEscape(maskPrompt.get_text()) << "\",\"mask\":\"" << jsonEscape(maskFile.get_text()) << "\",\"strength\":" << strength.get_value() << ",\"output\":\"" << output << "\"}";
     Glib::ustring tmp = Glib::build_filename(opt.localGpuInbox, jobId + ".json.tmp");
     Glib::ustring dst = Glib::build_filename(opt.localGpuInbox, jobId + ".json");
     try {
