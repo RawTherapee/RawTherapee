@@ -124,7 +124,7 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     template = json.loads((ROOT / "workflows" / wf_file).read_text())
     template.pop("_comment", None)
     input_name = upload_image(base, inbox / job["input"], unique_prefix=job["id"] + "-" + uuid.uuid4().hex[:8] + "-")
-    input2_name = upload_image(base, inbox / job["input2"], unique_prefix=job["id"] + "-2-") if job.get("input2") else input_name
+    input2_name = upload_image(base, (inbox / job["input2"]) if not pathlib.Path(job["input2"]).is_absolute() else pathlib.Path(job["input2"]), unique_prefix=job["id"] + "-2-") if job.get("input2") else input_name
     mask_name = upload_image(base, inbox / job["mask"], unique_prefix=job["id"] + "-mask-") if job.get("mask") else input_name
     values = {
         "INPUT_IMAGE": input_name,
@@ -139,6 +139,15 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
         "OUTPUT_PREFIX": job["id"],
     }
     workflow = patch_by_class(substitute(template, values), values)
+    if job.get("input2") and not any(isinstance(n, dict) and n.get("class_type") == "ImageStitch" for n in workflow.values()):
+        workflow["98"] = {"class_type": "LoadImage", "inputs": {"image": input2_name}}
+        workflow["97"] = {"class_type": "ImageStitch", "inputs": {"image1": None, "image2": ["98", 0], "direction": "right", "match_image_size": True, "spacing_width": 0, "spacing_color": "white"}}
+        for nid, node in workflow.items():
+            if isinstance(node, dict) and node.get("class_type") in ("FluxKontextImageScale", "VAEEncodeForInpaint", "Florence2Run"):
+                key = "pixels" if node["class_type"] != "Florence2Run" else "image"
+                if workflow["97"]["inputs"]["image1"] is None:
+                    workflow["97"]["inputs"]["image1"] = node["inputs"][key]
+                node["inputs"][key] = ["97", 0]
     if job.get("mask"):
         mask_up = upload_image(base, pathlib.Path(job["mask"]), unique_prefix=job["id"] + "-mask-")
         workflow["99"] = {"class_type": "LoadImageMask", "inputs": {"image": mask_up, "channel": "red"}}
