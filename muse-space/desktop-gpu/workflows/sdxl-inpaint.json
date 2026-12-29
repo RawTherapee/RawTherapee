@@ -1,16 +1,9 @@
 {
-  "_comment": "API format. Placeholders {{INPUT_IMAGE}} {{MASK_IMAGE}} {{PROMPT}} {{NEGATIVE_PROMPT}} {{SEED}} {{STRENGTH}} {{STEPS}} {{OUTPUT_PREFIX}}. Needs sd_xl_base_1.0.safetensors (checkpoints) + sd_xl_inpainting_0.1.safetensors (diffusion_models/unet). Mask white=edit. Verify node names on first UI run.",
+  "_comment": "Juggernaut XL Inpainting full checkpoint. Placeholders {{INPUT_IMAGE}} {{MASK_IMAGE}} {{PROMPT}} {{NEGATIVE_PROMPT}} {{SEED}} {{STRENGTH}} {{STEPS}} {{OUTPUT_PREFIX}}. Mask white=edit.",
   "1": {
     "class_type": "CheckpointLoaderSimple",
     "inputs": {
-      "ckpt_name": "sd_xl_base_1.0.safetensors"
-    }
-  },
-  "2": {
-    "class_type": "UNETLoader",
-    "inputs": {
-      "unet_name": "sd_xl_inpainting_0.1.safetensors",
-      "weight_dtype": "default"
+      "ckpt_name": "juggernautXL_versionXInpaint.safetensors"
     }
   },
   "3": {
@@ -68,7 +61,7 @@
     "class_type": "KSampler",
     "inputs": {
       "model": [
-        "2",
+        "1",
         0
       ],
       "positive": [
