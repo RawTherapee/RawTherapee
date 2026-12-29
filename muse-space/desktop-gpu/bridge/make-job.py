@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""Create a bridge job: make-job.py <photo> "<prompt>" [seed]"""
-import json, shutil, sys, time
+"""Create a bridge job: make-job.py <photo> "<prompt>" [seed] [--scenario NAME] [--seed N] [--steps N]"""
+import argparse, json, shutil, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 def main():
-    if len(sys.argv) < 3:
-        print(__doc__); return 2
-    photo, prompt = Path(sys.argv[1]), sys.argv[2]
-    seed = int(sys.argv[3]) if len(sys.argv) > 3 else 42
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("photo"); p.add_argument("prompt")
+    p.add_argument("seed_pos", nargs="?", type=int, default=None)
+    p.add_argument("--scenario", default="flux-kontext")
+    p.add_argument("--seed", type=int, default=None)
+    p.add_argument("--steps", type=int, default=20)
+    a = p.parse_args()
+    photo, prompt = Path(a.photo), a.prompt
+    seed = a.seed if a.seed is not None else (a.seed_pos if a.seed_pos is not None else 42)
     job_id = "job-" + time.strftime("%Y%m%d-%H%M%S")
     inbox = ROOT / "inbox"; inbox.mkdir(exist_ok=True)
     dest = inbox / (job_id + photo.suffix.lower())
     shutil.copy2(photo, dest)
-    job = {"id": job_id, "scenario": "flux-kontext", "input": dest.name,
-           "prompt": prompt, "seed": seed, "steps": 20,
+    job = {"id": job_id, "scenario": a.scenario, "input": dest.name,
+           "prompt": prompt, "seed": seed, "steps": a.steps,
            "output": job_id + "_result.png"}
     (inbox / (job_id + ".json")).write_text(json.dumps(job, indent=2))
-    print(f"queued {job_id}: {dest.name} -> outbox/{job['output']}")
+    print(f"queued {job_id} [{a.scenario}]: {dest.name} -> outbox/{job['output']}")
+    return 0
 if __name__ == "__main__":
     raise SystemExit(main())
