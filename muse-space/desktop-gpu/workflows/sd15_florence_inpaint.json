@@ -18,7 +18,7 @@
   "3": {
     "class_type": "CLIPTextEncode",
     "inputs": {
-      "text": "blurry, deformed, distorted, low quality",
+      "text": "{{NEGATIVE_PROMPT}}",
       "clip": [
         "1",
         1

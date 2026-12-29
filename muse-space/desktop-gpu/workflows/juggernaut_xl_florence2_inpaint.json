@@ -18,7 +18,7 @@
   "3": {
     "class_type": "CLIPTextEncode",
     "inputs": {
-      "text": "deformed, blurry, cartoon, illustration, plastic skin",
+      "text": "{{NEGATIVE_PROMPT}}",
       "clip": [
         "1",
         1
