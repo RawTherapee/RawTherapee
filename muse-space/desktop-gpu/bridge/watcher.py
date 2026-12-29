@@ -143,7 +143,7 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
                         for k, v in n2.get("inputs", {}).items():
                             if v == [nid, 0]: n2["inputs"][k] = src
                 del workflow[nid]
-            elif isinstance(node, dict) and node.get("class_type") == "LoadImage" and node["inputs"].get("image") == values["INPUT_IMAGE_2"]:
+            elif isinstance(node, dict) and nid == "191":  # second LoadImage only
                 del workflow[nid]
     resp = http_json(base + "/prompt",
                      {"prompt": workflow, "client_id": "rt-bridge"})
