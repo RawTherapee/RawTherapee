@@ -72,7 +72,7 @@ def upload_image(base, path: Path, unique_prefix="") -> str:
     try:
         from PIL import Image
         import io
-        im = Image.open(path); im.thumbnail((1024, 1024))
+        im = Image.open(path); im.thumbnail((1280, 1280))
         buf = io.BytesIO(); im.convert("RGB").save(buf, "JPEG", quality=92); data = buf.getvalue(); name = path.stem + ".jpg"
     except Exception:
         mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
