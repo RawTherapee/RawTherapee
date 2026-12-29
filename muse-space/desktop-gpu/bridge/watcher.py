@@ -1,3 +1,4 @@
+import pathlib
 #!/usr/bin/env python3
 """Watched-folder bridge: RawTherapee derivatives -> local ComfyUI -> outbox.
 
@@ -138,6 +139,12 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
         "OUTPUT_PREFIX": job["id"],
     }
     workflow = patch_by_class(substitute(template, values), values)
+    if job.get("mask"):
+        mask_up = upload_image(base, pathlib.Path(job["mask"]), unique_prefix=job["id"] + "-mask-")
+        workflow["99"] = {"class_type": "LoadImageMask", "inputs": {"image": mask_up, "channel": "red"}}
+        for node in workflow.values():
+            if isinstance(node, dict) and node.get("class_type") == "VAEEncodeForInpaint":
+                node["inputs"]["mask"] = ["99", 0]
     if not job.get("input2"):
         # bypass ImageStitch + second LoadImage: feed first image directly
         for nid, node in list(workflow.items()):
