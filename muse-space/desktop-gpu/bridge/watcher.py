@@ -62,8 +62,11 @@ def http_json(url, payload=None, timeout=30):
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(url, data=data,
         headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code} {url}: {e.read().decode(errors='replace')[:1500]}") from e
 
 def upload_image(base, path: Path, unique_prefix="") -> str:
     """POST /upload/image (multipart, stdlib). Returns ComfyUI filename."""
