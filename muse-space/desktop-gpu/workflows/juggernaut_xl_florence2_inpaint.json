@@ -73,7 +73,7 @@
       "cfg": 5.0,
       "sampler_name": "dpmpp_2m",
       "scheduler": "karras",
-      "denoise": 0.95
+      "denoise": 0.62
     }
   },
   "6": {
@@ -165,7 +165,7 @@
   "12": {
     "class_type": "DownloadAndLoadFlorence2Model",
     "inputs": {
-      "model": "microsoft/Florence-2-base",
+      "model": "microsoft/Florence-2-large",
       "precision": "fp16",
       "attention": "sdpa"
     }
@@ -183,7 +183,7 @@
       ],
       "text_input": "{{MASK_PROMPT}}",
       "task": "referring_expression_segmentation",
-      "fill_mask": false
+      "fill_mask": true
     }
   },
   "20": {
