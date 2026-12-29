@@ -10,6 +10,7 @@ def main():
     p.add_argument("--scenario", default="flux-kontext")
     p.add_argument("--seed", type=int, default=None)
     p.add_argument("--steps", type=int, default=20)
+    p.add_argument("--photo2", default=None)
     a = p.parse_args()
     photo, prompt = Path(a.photo), a.prompt
     seed = a.seed if a.seed is not None else (a.seed_pos if a.seed_pos is not None else 42)
@@ -20,6 +21,9 @@ def main():
     job = {"id": job_id, "scenario": a.scenario, "input": dest.name,
            "prompt": prompt, "seed": seed, "steps": a.steps,
            "output": job_id + "_result.png"}
+    if a.photo2:
+        p2 = Path(a.photo2); dest2 = inbox / (job_id + "_2" + p2.suffix.lower())
+        shutil.copy2(p2, dest2); job["input2"] = dest2.name
     (inbox / (job_id + ".json")).write_text(json.dumps(job, indent=2))
     print(f"queued {job_id} [{a.scenario}]: {dest.name} -> outbox/{job['output']}")
     return 0

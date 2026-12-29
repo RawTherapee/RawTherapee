@@ -128,10 +128,12 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     template = json.loads((ROOT / "workflows" / wf_file).read_text())
     template.pop("_comment", None)
     input_name = upload_image(base, inbox / job["input"], unique_prefix=job["id"] + "-" + uuid.uuid4().hex[:8] + "-")
+    input2_name = upload_image(base, inbox / job["input2"], unique_prefix=job["id"] + "-2-") if job.get("input2") else input_name
     mask_name = upload_image(base, inbox / job["mask"], unique_prefix=job["id"] + "-mask-") if job.get("mask") else input_name
     values = {
         "INPUT_IMAGE": input_name,
         "MASK_IMAGE": mask_name,
+        "INPUT_IMAGE_2": input2_name,
         "PROMPT": job.get("prompt", ""),
         "NEGATIVE_PROMPT": job.get("negative_prompt", "blurry, distorted, watermark"),
         "SEED": int(job.get("seed", 42)),
