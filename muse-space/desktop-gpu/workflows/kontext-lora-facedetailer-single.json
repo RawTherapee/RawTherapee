@@ -317,10 +317,6 @@
       "sam_mask_hint_threshold": 0.7,
       "sam_mask_hint_use_negative": "False",
       "drop_size": 10,
-      "bbox_detector_opt": [
-        "304",
-        0
-      ],
       "cycle": 1,
       "wildcard": ""
     }
