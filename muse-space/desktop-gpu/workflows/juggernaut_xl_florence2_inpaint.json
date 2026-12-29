@@ -18,7 +18,7 @@
   "3": {
     "class_type": "CLIPTextEncode",
     "inputs": {
-      "text": "cartoon, illustration, 3d render, cgi, plastic skin, deformed, blurry, seam",
+      "text": "deformed, blurry, cartoon, illustration, plastic skin",
       "clip": [
         "1",
         1
@@ -29,24 +29,6 @@
     "class_type": "LoadImage",
     "inputs": {
       "image": "{{INPUT_IMAGE}}"
-    }
-  },
-  "11": {
-    "class_type": "VAEEncodeForInpaint",
-    "inputs": {
-      "pixels": [
-        "20",
-        1
-      ],
-      "vae": [
-        "1",
-        2
-      ],
-      "mask": [
-        "20",
-        2
-      ],
-      "grow_mask_by": 32
     }
   },
   "5": {
@@ -65,15 +47,15 @@
         0
       ],
       "latent_image": [
-        "11",
+        "22",
         0
       ],
       "seed": "{{SEED}}",
-      "steps": 30,
+      "steps": 35,
       "cfg": 5.0,
       "sampler_name": "dpmpp_2m",
       "scheduler": "karras",
-      "denoise": 0.62
+      "denoise": 0.85
     }
   },
   "6": {
@@ -89,74 +71,11 @@
       ]
     }
   },
-  "7": {
-    "class_type": "UltralyticsDetectorProvider",
-    "inputs": {
-      "model_name": "bbox/face_yolov8m.pt"
-    }
-  },
-  "8": {
-    "class_type": "FaceDetailer",
-    "inputs": {
-      "image": [
-        "21",
-        0
-      ],
-      "model": [
-        "1",
-        0
-      ],
-      "clip": [
-        "1",
-        1
-      ],
-      "vae": [
-        "1",
-        2
-      ],
-      "positive": [
-        "2",
-        0
-      ],
-      "negative": [
-        "3",
-        0
-      ],
-      "bbox_detector": [
-        "7",
-        0
-      ],
-      "guide_size": 512,
-      "guide_size_for": "bbox",
-      "max_size": 1024,
-      "seed": 42,
-      "steps": 20,
-      "cfg": 5.0,
-      "sampler_name": "dpmpp_2m",
-      "scheduler": "karras",
-      "denoise": 0.35,
-      "feather": 5,
-      "noise_mask": true,
-      "force_inpaint": true,
-      "bbox_threshold": 0.5,
-      "bbox_dilation": 10,
-      "bbox_crop_factor": 3.0,
-      "sam_detection_hint": "center-1",
-      "sam_dilation": 0,
-      "sam_threshold": 0.93,
-      "sam_bbox_expansion": 0,
-      "sam_mask_hint_threshold": 0.7,
-      "sam_mask_hint_use_negative": "False",
-      "drop_size": 10,
-      "wildcard": "",
-      "cycle": 1
-    }
-  },
   "9": {
     "class_type": "SaveImage",
     "inputs": {
       "images": [
-        "8",
+        "21",
         0
       ],
       "filename_prefix": "{{OUTPUT_PREFIX}}"
@@ -197,11 +116,11 @@
         "13",
         1
       ],
-      "output_target_width": 1024,
-      "output_target_height": 1024,
-      "context_from_mask_extend_factor": 1.4,
-      "mask_expand_pixels": 16,
-      "mask_blend_pixels": 32,
+      "output_target_width": 1216,
+      "output_target_height": 832,
+      "context_from_mask_extend_factor": 1.6,
+      "mask_expand_pixels": 24,
+      "mask_blend_pixels": 24,
       "device_mode": "cpu (compatible)",
       "downscale_algorithm": "bilinear",
       "upscale_algorithm": "bicubic",
@@ -233,6 +152,32 @@
       "inpainted_image": [
         "6",
         0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "20",
+        1
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "22": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "mask": [
+        "20",
+        2
       ]
     }
   }
