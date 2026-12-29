@@ -13,7 +13,7 @@ def main():
     p.add_argument("--photo2", default=None)
     p.add_argument("--mask-prompt", default=None)
     p.add_argument("--negative", default=None)
-    p.add_argument("--controlnet", choices=["depth","canny","off"], default="off", help="Florence inpaint only: structure lock via ControlNet preprocessor+model")
+    p.add_argument("--controlnet", choices=["depth","canny","openpose","off"], default="off", help="Florence inpaint only: structure lock via ControlNet preprocessor+model")
     p.add_argument("--controlnet-strength", type=float, default=0.6)
     p.add_argument("--detail-passes", type=int, choices=[0,1,2], default=2, help="FaceDetailer passes (default 2: guide512 denoise0.35, then guide768 denoise0.25)")
     p.add_argument("--full-mask", action="store_true", help="bypass Florence: entire image is the mask (white); --mask-prompt ignored; defaults --no-crop unless --crop given")

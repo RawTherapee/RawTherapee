@@ -213,12 +213,12 @@ Preview: Settings -> Live preview method -> taesd, restart. SDXL/Juggernaut flow
   denoise0.35 threshold0.25 feather15) -> FaceDetailer pass2 (guide768
   denoise0.25 threshold0.3 feather10) -> Save. `--detail-passes 0|1|2`
   (default 2; 0 = raw inpaint, 1 = single detailer).
-- `--controlnet depth|canny|off` (default off) +
+- `--controlnet depth|canny|openpose|off` (default off) +
   `--controlnet-strength 0.6`: watcher injects ControlNetLoader +
   preprocessor + ControlNetApplyAdvanced (start 0, end 0.8) into main
   KSampler only; preprocessor reads cropped pixels when crop on, full
   frame when off. Depth = pose/layout/room structure; canny = edges/
-  architecture. Requires comfyui_controlnet_aux (Manager:
+  architecture; openpose = body/hand/face pose lock (DWPreprocessor). Requires comfyui_controlnet_aux (Manager:
   ComfyUI ControlNet Auxiliary Preprocessors,
   https://github.com/Fannovel16/comfyui_controlnet_aux) — preprocessor
   nodes DepthAnythingV2Preprocessor / CannyEdgePreprocessor, depth
@@ -230,6 +230,8 @@ Preview: Settings -> Live preview method -> taesd, restart. SDXL/Juggernaut flow
   | `control_v11p_sd15_canny.pth` | https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_canny.pth |
   | `controlnet-depth-sdxl.safetensors` (rename on save) | https://huggingface.co/diffusers/controlnet-depth-sdxl-1.0/resolve/main/diffusion_pytorch_model.fp16.safetensors |
   | `controlnet-canny-sdxl.safetensors` (rename on save) | https://huggingface.co/diffusers/controlnet-canny-sdxl-1.0/resolve/main/diffusion_pytorch_model.fp16.safetensors |
+  | `control_v11p_sd15_openpose.pth` | https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_openpose.pth |
+  | `controlnet-openpose-sdxl.safetensors` | https://huggingface.co/ll00292007/Controlnet-sdxl-1.0/resolve/main/controlnet-openpose-sdxl.safetensors |
 - Examples:
   `python bridge\make-job.py "inbox\photo.jpg" "<prompt>" --scenario juggernaut-florence-inpaint --mask-prompt "<object>" --controlnet depth --seed 43`
   `python bridge\make-job.py "inbox\photo.jpg" "<prompt>" --scenario sd15-florence-inpaint --mask-prompt "<object>" --controlnet canny --controlnet-strength 0.5 --detail-passes 1 --seed 43`

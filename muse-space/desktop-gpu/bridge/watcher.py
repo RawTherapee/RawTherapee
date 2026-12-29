@@ -19,7 +19,7 @@ Job JSON (place in inbox/, with input/mask files beside it):
                                        // for juggernaut, off for sd15/full-mask
   "full_mask": true,                   // Florence scenarios only; bypass
                                        // Florence, entire image = white mask
-  "controlnet": "depth"|"canny"|"off", // Florence only; structure lock
+  "controlnet": "depth"|"canny"|"openpose"|"off", // Florence only; structure lock
   "controlnet_strength": 0.6,
   "detail_passes": 2                   // FaceDetailer passes 0|1|2
 }
@@ -260,8 +260,10 @@ def apply_crop_switch(workflow, crop):
 CONTROLNET_MODELS = {
     ("sd15-florence-inpaint", "depth"): "control_v11f1p_sd15_depth.pth",
     ("sd15-florence-inpaint", "canny"): "control_v11p_sd15_canny.pth",
+    ("sd15-florence-inpaint", "openpose"): "control_v11p_sd15_openpose.pth",
     ("juggernaut-florence-inpaint", "depth"): "controlnet-depth-sdxl.safetensors",
     ("juggernaut-florence-inpaint", "canny"): "controlnet-canny-sdxl.safetensors",
+    ("juggernaut-florence-inpaint", "openpose"): "controlnet-openpose-sdxl.safetensors",
 }
 def apply_controlnet(workflow, mode, scenario, strength=0.6):
     """Inject ControlNet (nodes 40-42) into main KSampler conditioning.
@@ -270,8 +272,8 @@ def apply_controlnet(workflow, mode, scenario, strength=0.6):
     sampled region. FaceDetailer passes keep plain conditioning."""
     if not mode or mode == "off":
         return workflow
-    if mode not in ("depth", "canny"):
-        raise ValueError(f"controlnet must be depth|canny|off, not {mode!r}")
+    if mode not in ("depth", "canny", "openpose"):
+        raise ValueError(f"controlnet must be depth|canny|openpose|off, not {mode!r}")
     if scenario not in FLORENCE_SCENARIOS:
         raise ValueError(f"controlnet only for {sorted(FLORENCE_SCENARIOS)}, not {scenario!r}")
     ks = next(n for n in workflow.values() if isinstance(n, dict) and n.get("class_type") == "KSampler")
@@ -282,6 +284,13 @@ def apply_controlnet(workflow, mode, scenario, strength=0.6):
         pre = {"class_type": "DepthAnythingV2Preprocessor",
                "inputs": {"image": image, "ckpt_name": "depth_anything_v2_vitl.pth",
                           "resolution": 1024}}
+    elif mode == "openpose":
+        pre = {"class_type": "DWPreprocessor",
+               "inputs": {"image": image, "detect_hand": "enable",
+                          "detect_body": "enable", "detect_face": "enable",
+                          "resolution": 1024, "bbox_detector": "yolox_l.onnx",
+                          "pose_estimator": "dw-ll_ucoco_384_bs5.torchscript.pt",
+                          "scale_stick_for_xinsr_cn": "disable"}}
     else:
         pre = {"class_type": "CannyEdgePreprocessor",
                "inputs": {"image": image, "low_threshold": 100,
@@ -607,11 +616,11 @@ def selftest():
             assert all(str(r[0]) in fm for r in frefs), scen
         # controlnet injection + detail passes, crop on/off
         for crop_on in (True, False):
-            for mode in ("depth", "canny"):
+            for mode in ("depth", "canny", "openpose"):
                 cn = apply_controlnet(apply_crop_switch(json.loads(json.dumps(tpl)), crop_on),
                                       mode, scen, 0.6)
                 assert cn["40"]["inputs"]["control_net_name"] == CONTROLNET_MODELS[(scen, mode)]
-                assert cn["41"]["class_type"] in ("DepthAnythingV2Preprocessor", "CannyEdgePreprocessor")
+                assert cn["41"]["class_type"] in ("DepthAnythingV2Preprocessor", "CannyEdgePreprocessor", "DWPreprocessor")
                 ks = [n for n in cn.values() if n.get("class_type") == "KSampler"][0]
                 assert ks["inputs"]["positive"] == ["42", 0] and ks["inputs"]["negative"] == ["42", 1]
                 crefs = [v for n in cn.values() if isinstance(n, dict) for v in n.get("inputs", {}).values() if isinstance(v, list)]
