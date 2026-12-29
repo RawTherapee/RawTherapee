@@ -1,0 +1,235 @@
+{
+  "136": {
+    "inputs": {
+      "filename_prefix": "flux.1_kontext_dev",
+      "images": [
+        "192:8",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.39"
+    }
+  },
+  "190": {
+    "inputs": {
+      "image": "input.jpg"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.64"
+    }
+  },
+  "192:39": {
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:135": {
+    "inputs": {
+      "conditioning": [
+        "192:6",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.39"
+    }
+  },
+  "192:8": {
+    "inputs": {
+      "samples": [
+        "192:31",
+        0
+      ],
+      "vae": [
+        "192:39",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:124": {
+    "inputs": {
+      "pixels": [
+        "192:42",
+        0
+      ],
+      "vae": [
+        "192:39",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.39"
+    }
+  },
+  "192:35": {
+    "inputs": {
+      "guidance": 2.5,
+      "conditioning": [
+        "192:177",
+        0
+      ]
+    },
+    "class_type": "FluxGuidance",
+    "_meta": {
+      "title": "FluxGuidance",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:177": {
+    "inputs": {
+      "conditioning": [
+        "192:6",
+        0
+      ],
+      "latent": [
+        "192:124",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "Set Reference Latent",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.41"
+    }
+  },
+  "192:146": {
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 0,
+      "spacing_color": "white",
+      "image1": [
+        "190",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "Stitch Images",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.40"
+    }
+  },
+  "192:42": {
+    "inputs": {
+      "image": [
+        "192:146",
+        0
+      ]
+    },
+    "class_type": "FluxKontextImageScale",
+    "_meta": {
+      "title": "FluxKontextImageScale",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:31": {
+    "inputs": {
+      "seed": 839840583014034,
+      "steps": 20,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "192:198",
+        0
+      ],
+      "positive": [
+        "192:35",
+        0
+      ],
+      "negative": [
+        "192:135",
+        0
+      ],
+      "latent_image": [
+        "192:124",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:6": {
+    "inputs": {
+      "text": "Align the two tables so their front edges form one continuous straight line. Keep everything else unchanged.",
+      "clip": [
+        "192:195",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.38"
+    }
+  },
+  "192:194": {
+    "inputs": {
+      "unet_name": "flux1-kontext-dev-Q6_K.gguf"
+    },
+    "class_type": "UnetLoaderGGUF",
+    "_meta": {
+      "title": "Unet Loader (GGUF)"
+    }
+  },
+  "192:195": {
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5-v1_1-xxl-encoder-Q6_K.gguf",
+      "type": "flux"
+    },
+    "class_type": "DualCLIPLoaderGGUF",
+    "_meta": {
+      "title": "DualCLIPLoader (GGUF)"
+    }
+  },
+  "192:198": {
+    "inputs": {
+      "lora_name": "nsfw_flux_lora_v1.safetensors",
+      "strength_model": 0.8,
+      "model": [
+        "192:194",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  }
+}

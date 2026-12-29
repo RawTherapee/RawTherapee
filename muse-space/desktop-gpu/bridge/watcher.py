@@ -28,6 +28,7 @@ WORKFLOWS = {
     "flux-kontext": "flux-kontext-gguf.json",
     "flux-kontext-q6": "flux-kontext-gguf_K6.json",
     "flux-kontext-q4": "flux-kontext-gguf_K4.json",
+    "flux-kontext-q6-lora": "flux-kontext-lora-K6.json",
     "sdxl-inpaint": "sdxl-inpaint.json",
     "lama-removal": "lama-removal.json",
 }
