@@ -149,7 +149,9 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
         if entry:
             status = entry.get("status", {})
             if status.get("status_str") == "error":
-                raise RuntimeError(f"ComfyUI error: {json.dumps(status)[-1500:]}")
+                msgs = [m[1] for m in status.get("messages", []) if m and m[0] == "execution_error"]
+                detail = "; ".join(f"{m.get('node_type')} {m.get('exception_type')}: {m.get('exception_message')}" for m in msgs)
+                raise RuntimeError(f"ComfyUI error: {detail or json.dumps(status)[-800:]}")
             outputs = entry.get("outputs", {})
             for node_out in outputs.values():
                 for img in node_out.get("images", []):
