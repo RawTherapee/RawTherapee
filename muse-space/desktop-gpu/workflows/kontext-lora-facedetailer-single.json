@@ -296,7 +296,7 @@
         0
       ],
       "guide_size": 512,
-      "guide_size_for": true,
+      "guide_size_for": "bbox",
       "max_size": 1024,
       "seed": 42,
       "steps": 20,
@@ -320,7 +320,9 @@
       "bbox_detector_opt": [
         "304",
         0
-      ]
+      ],
+      "cycle": 1,
+      "wildcard": ""
     }
   }
 }
