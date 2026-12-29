@@ -201,7 +201,24 @@
       "output_target_height": 1024,
       "context_from_mask_extend_factor": 1.4,
       "mask_expand_pixels": 16,
-      "mask_blend_pixels": 32
+      "mask_blend_pixels": 32,
+      "device_mode": "cpu (compatible)",
+      "downscale_algorithm": "bilinear",
+      "upscale_algorithm": "bicubic",
+      "preresize": false,
+      "preresize_mode": "ensure minimum resolution",
+      "preresize_min_width": 1024,
+      "preresize_min_height": 1024,
+      "preresize_max_width": 16384,
+      "preresize_max_height": 16384,
+      "extend_for_outpainting": false,
+      "extend_left_factor": 1.0,
+      "extend_right_factor": 1.0,
+      "extend_up_factor": 1.0,
+      "extend_down_factor": 1.0,
+      "mask_fill_holes": true,
+      "mask_hipass_filter": 0.1,
+      "output_resize_to_target_size": true
     }
   },
   "21": {
