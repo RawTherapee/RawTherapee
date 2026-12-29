@@ -102,14 +102,15 @@ def patch_by_class(wf, values):
     """Patch real exported workflows (no placeholders) by node class."""
     if not isinstance(wf, dict):
         return wf
-    for node in wf.values():
+    prompt_done = False
+    for nid, node in wf.items():
         if not isinstance(node, dict):
             continue
         ct, inp = node.get("class_type"), node.get("inputs", {})
-        if ct == "LoadImage" and "INPUT_IMAGE" in values:
+        if ct == "LoadImage" and "INPUT_IMAGE" in values and not prompt_done:
             inp["image"] = values["INPUT_IMAGE"]
-        elif ct == "CLIPTextEncode" and "PROMPT" in values:
-            inp["text"] = values["PROMPT"]
+        elif ct == "CLIPTextEncode" and "PROMPT" in values and not prompt_done and inp.get("text"):
+            inp["text"] = values["PROMPT"]; prompt_done = True
         elif ct == "KSampler":
             if "SEED" in values: inp["seed"] = values["SEED"]
             if "STEPS" in values: inp["steps"] = values["STEPS"]
@@ -137,7 +138,7 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     resp = http_json(base + "/prompt",
                      {"prompt": workflow, "client_id": "rt-bridge"})
     prompt_id = resp["prompt_id"]
-    log(f"queued {job['id']} as {prompt_id}")
+    log(f"queued {job['id']} [{job['scenario']} -> workflows/{wf_file}] seed={values['SEED']} as {prompt_id}")
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         hist = http_json(f"{base}/history/{prompt_id}", timeout=30)
