@@ -185,7 +185,7 @@ void CacheManager::clearFromCache (const Glib::ustring& fname, bool purge) const
     auto iterator = openEntries.find (fname);
 
     if (iterator != openEntries.end ()) {
-        deleteFiles (fname, iterator->second->getMD5(), true, true);
+        deleteFiles (fname, iterator->second->getMD5(), true, purge);
         return;
     }
 

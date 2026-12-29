@@ -50,7 +50,7 @@ using namespace std;
 
 namespace {
 
-int GetRecursionDepth(const Glib::ustring base, const Glib::RefPtr<Gio::File>& directory)
+int getRecursionDepth(const Glib::ustring& base, const Glib::RefPtr<Gio::File>& directory)
 {
     if (!directory || base == directory->get_path()) {
         return 0;
@@ -691,7 +691,7 @@ std::vector<Glib::ustring> FileCatalog::getFileList(std::vector<Glib::RefPtr<Gio
     return names;
 }
 
-std::vector<Glib::ustring> FileCatalog::getFileList(Glib::ustring root, int start_depth, std::vector<Glib::RefPtr<Gio::File>> *dirs_explored)
+std::vector<Glib::ustring> FileCatalog::getFileList(const Glib::ustring& root, int start_depth, std::vector<Glib::RefPtr<Gio::File>> *dirs_explored)
 {
     std::vector<Glib::ustring> names;
 
@@ -849,8 +849,7 @@ void FileCatalog::_refreshProgressBar ()
         const auto filteredCount = min(fileBrowser->getNumFiltered(), previewsLoaded);
         progressLabel->set_text(M("MAIN_FRAME_FILEBROWSER") +
                                 (filteredCount != previewsLoaded ? " [" + Glib::ustring::format(filteredCount) + "/" : " [")
-                                + Glib::ustring::format(previewsLoaded) +
-                                (filteredCount != previewsLoaded ? "]" : "]"));
+                                + Glib::ustring::format(previewsLoaded) + "]");
     } else {
         progressImage->set_from_icon_name("magnifier", Gtk::ICON_SIZE_LARGE_TOOLBAR);
         progressLabel->set_text(M("MAIN_FRAME_FILEBROWSER") + " ["
@@ -1967,7 +1966,7 @@ void FileCatalog::eventDirectoryCreated(const Glib::RefPtr<Gio::File>& directory
         return;
     }
 
-    int recursiondepth = GetRecursionDepth(selectedDirectory, directory);
+    int recursiondepth = getRecursionDepth(selectedDirectory, directory);
 
     if (recursiondepth > options.browseRecursiveDepth || static_cast<int>(dirMonitors.size()) >= options.browseRecursiveMaxDirs) {
         return;
@@ -1995,7 +1994,7 @@ void FileCatalog::eventChangesDoneDirectory(const Glib::RefPtr<Gio::File>& direc
         return;
     }
 
-    int recursiondepth = GetRecursionDepth(selectedDirectory, directory);
+    int recursiondepth = getRecursionDepth(selectedDirectory, directory);
 
     if (recursiondepth > options.browseRecursiveDepth || static_cast<int>(dirMonitors.size()) >= options.browseRecursiveMaxDirs) {
         return;

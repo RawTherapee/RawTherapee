@@ -173,7 +173,7 @@ private:
     void addFile (const Glib::ustring& fName);
     void addToPendingFiles (const Glib::ustring& fName);
     std::vector<Glib::ustring> getFileList(std::vector<Glib::RefPtr<Gio::File>> *dirs_explored = nullptr);
-    std::vector<Glib::ustring> getFileList(Glib::ustring root, int start_depth, std::vector<Glib::RefPtr<Gio::File>> *dirs_explored = nullptr);
+    std::vector<Glib::ustring> getFileList(const Glib::ustring& root, int start_depth, std::vector<Glib::RefPtr<Gio::File>> *dirs_explored = nullptr);
     BrowserFilter getFilter ();
     void refreshDirectoryMonitors(const std::vector<Glib::RefPtr<Gio::File>> &dirs_to_monitor, bool compound_update = false);
     void trashChanged ();
