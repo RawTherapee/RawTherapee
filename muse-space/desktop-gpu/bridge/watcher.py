@@ -31,6 +31,7 @@ WORKFLOWS = {
     "flux-kontext-q6-lora": "flux-kontext-lora-K6.json",
     "kontext-lora-inpaint": "kontext-lora-juggernaut-inpaint.json",
     "kontext-lora-facedetailer": "kontext-lora-facedetailer-single.json",
+    "kontext-lora-facedetailer-juggernaut": "kontext-lora-facedetailer-juggernaut.json",
     "sdxl-inpaint": "sdxl-inpaint.json",
     "lama-removal": "lama-removal.json",
 }
