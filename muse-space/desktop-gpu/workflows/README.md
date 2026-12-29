@@ -40,3 +40,17 @@ Juggernaut XL crop target 1024x1536 portrait (swap to 1536x1024
 for landscape masks), noise-mask denoise 0.85, dpmpp_2m/karras.
 Both: Florence2Run -> InpaintCropImproved -> sample crop ->
 InpaintStitchImproved -> SaveImage.
+
+Crop switch (2026-12-29): make-job --crop / --no-crop writes job
+"crop" field. Default: SD1.5 no-crop (crop damaged blank/synthetic
+fills; no-crop solid proven), Juggernaut crop on (detail). Watcher
+bypasses InpaintCropImproved/InpaintStitchImproved when off: encode
+gets LoadImage + Florence mask, SaveImage gets VAEDecode. UI -ui.json
+pairs show the crop-on graph (canvas equivalent: bypass crop/stitch
+and rewire manually); node sets otherwise in sync.
+
+Output resolution: Florence scenarios input cap 2048 long edge with
+crop (stitch restores full frame; detailed photo PNG typically
+4-7MB), 1536 no-crop (full-frame sampling bound; ~2-4MB PNG).
+Other scenarios keep 1280 cap (8GB VRAM thrash at full res).
+File size depends on detail; solid/blank PNGs stay far smaller.

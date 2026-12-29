@@ -189,3 +189,8 @@ Preview: Settings -> Live preview method -> taesd, restart. SDXL/Juggernaut flow
 - Copy file to: `ComfyUI\models\checkpoints\sd-v1-5-inpainting.ckpt`
 - Florence-2-base/large auto-download via DownloadAndLoadFlorence2Model.
 - Note: SD1.5 dedicated inpaint, denoise 1.0, 512-native; not interchangeable with Juggernaut XL.
+
+## Florence inpaint crop switch + resolution
+- `make-job.py --crop` / `--no-crop`; default SD1.5 off, Juggernaut on.
+- Input cap: 2048 crop / 1536 no-crop (Florence scenarios), 1280 others.
+  Detailed-photo PNG output typically ~4MB+ at 2048; blank/solid far smaller.

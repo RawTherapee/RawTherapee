@@ -14,7 +14,9 @@ Job JSON (place in inbox/, with input/mask files beside it):
   "prompt": "align the two tables into one straight line",
   "strength": 0.85,                    // denoise 0..1 (inpaint)
   "seed": 42,
-  "output": "IMG_8477_local-align.jpg" // optional; default <id>_result.png
+  "output": "IMG_8477_local-align.jpg", // optional; default <id>_result.png
+  "crop": true                         // Florence inpaint only; default on
+                                       // for juggernaut, off for sd15
 }
 
 Result: outbox/<output> + outbox/<id>.status.json
@@ -67,14 +69,14 @@ def http_json(url, payload=None, timeout=30):
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"HTTP {e.code} {url}: {e.read().decode(errors='replace')[:1500]}") from e
 
-def upload_image(base, path: Path, unique_prefix="") -> str:
+def upload_image(base, path: Path, unique_prefix="", cap=1280) -> str:
     """POST /upload/image (multipart, stdlib). Returns ComfyUI filename."""
     data = path.read_bytes(); name = path.name; mime = "image/jpeg"
     try:
         from PIL import Image
         import io
-        im = Image.open(path); im.thumbnail((1280, 1280))
-        buf = io.BytesIO(); im.convert("RGB").save(buf, "JPEG", quality=92); data = buf.getvalue(); name = path.stem + ".jpg"
+        im = Image.open(path); im.thumbnail((cap, cap))
+        buf = io.BytesIO(); im.convert("RGB").save(buf, "JPEG", quality=95); data = buf.getvalue(); name = path.stem + ".jpg"
     except Exception:
         mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     boundary = uuid.uuid4().hex
@@ -127,13 +129,59 @@ def patch_by_class(wf, values):
             inp["filename_prefix"] = values["OUTPUT_PREFIX"]
     return wf
 
+
+FLORENCE_SCENARIOS = {"juggernaut-florence-inpaint", "sd15-florence-inpaint"}
+def resolve_crop(job):
+    """Crop default: on for Juggernaut (detail), off for SD1.5 (crop damaged
+    synthetic/blank fills; no-crop proven solid). Explicit job field wins."""
+    if "crop" in job:
+        return bool(job["crop"])
+    return job.get("scenario") == "juggernaut-florence-inpaint"
+
+def apply_crop_switch(workflow, crop):
+    """Bypass InpaintCrop/Stitch when crop off: encode gets LoadImage pixels
+    + Florence mask directly; SaveImage gets VAEDecode directly."""
+    if crop:
+        return workflow
+    remap = {}
+    for nid, node in list(workflow.items()):
+        if not isinstance(node, dict):
+            continue
+        ct = node.get("class_type")
+        if ct == "InpaintCropImproved":
+            remap[(nid, 1)] = node["inputs"]["image"]   # cropped image -> original
+            remap[(nid, 2)] = node["inputs"]["mask"]    # cropped mask -> Florence mask
+        elif ct == "InpaintStitchImproved":
+            remap[(nid, 0)] = node["inputs"]["inpainted_image"]  # stitched -> decoded
+    if not remap:
+        return workflow
+    for node in workflow.values():
+        if isinstance(node, dict):
+            for k, v in node.get("inputs", {}).items():
+                if isinstance(v, list) and len(v) == 2 and (str(v[0]), v[1]) in remap:
+                    node["inputs"][k] = remap[(str(v[0]), v[1])]
+    for nid in {nid for nid, _ in remap}:
+        workflow.pop(nid, None)
+    return workflow
+
 def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     wf_file = WORKFLOWS[job["scenario"]]
     template = json.loads((ROOT / "workflows" / wf_file).read_text())
     template.pop("_comment", None)
-    input_name = upload_image(base, inbox / job["input"], unique_prefix=job["id"] + "-" + uuid.uuid4().hex[:8] + "-")
-    input2_name = upload_image(base, (inbox / job["input2"]) if not pathlib.Path(job["input2"]).is_absolute() else pathlib.Path(job["input2"]), unique_prefix=job["id"] + "-2-") if job.get("input2") else input_name
-    mask_name = upload_image(base, inbox / job["mask"], unique_prefix=job["id"] + "-mask-") if job.get("mask") else input_name
+    crop = resolve_crop(job)
+    # ~4MB PNG target: detailed photo at 2048 long edge is typically
+    # 4-7MB PNG. Crop mode samples only the crop, stitch restores full
+    # 2048 frame. No-crop samples full frame, so cap 1536 to bound
+    # VRAM/time (still ~2-4MB PNG). Other scenarios keep 1280 cap
+    # (full-res SDXL/Kontext thrashes 8GB VRAM). Solid/blank images
+    # compress far smaller regardless of resolution.
+    if job["scenario"] in FLORENCE_SCENARIOS:
+        cap = 2048 if crop else 1536
+    else:
+        cap = 1280
+    input_name = upload_image(base, inbox / job["input"], unique_prefix=job["id"] + "-" + uuid.uuid4().hex[:8] + "-", cap=cap)
+    input2_name = upload_image(base, (inbox / job["input2"]) if not pathlib.Path(job["input2"]).is_absolute() else pathlib.Path(job["input2"]), unique_prefix=job["id"] + "-2-", cap=cap) if job.get("input2") else input_name
+    mask_name = upload_image(base, inbox / job["mask"], unique_prefix=job["id"] + "-mask-", cap=cap) if job.get("mask") else input_name
     values = {
         "INPUT_IMAGE": input_name,
         "MASK_IMAGE": mask_name,
@@ -157,10 +205,10 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
                     workflow["97"]["inputs"]["image1"] = node["inputs"][key]
                 node["inputs"][key] = ["97", 0]
     if job.get("mask"):
-        mask_up = upload_image(base, pathlib.Path(job["mask"]), unique_prefix=job["id"] + "-mask-")
+        mask_up = upload_image(base, pathlib.Path(job["mask"]), unique_prefix=job["id"] + "-mask-", cap=cap)
         workflow["99"] = {"class_type": "LoadImageMask", "inputs": {"image": mask_up, "channel": "red"}}
         for node in workflow.values():
-            if isinstance(node, dict) and node.get("class_type") == "VAEEncodeForInpaint":
+            if isinstance(node, dict) and node.get("class_type") in ("VAEEncodeForInpaint", "SetLatentNoiseMask"):
                 node["inputs"]["mask"] = ["99", 0]
     if not job.get("input2"):
         # bypass ImageStitch + second LoadImage: feed first image directly
@@ -174,6 +222,8 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
                 del workflow[nid]
             elif isinstance(node, dict) and nid == "191":  # second LoadImage only
                 del workflow[nid]
+    workflow = apply_crop_switch(workflow, crop)
+    log(f"crop={'on' if crop else 'off'} cap={cap} for {job['id']} [{job['scenario']}]")
     resp = http_json(base + "/prompt",
                      {"prompt": workflow, "client_id": "rt-bridge"})
     prompt_id = resp["prompt_id"]
@@ -350,8 +400,24 @@ def selftest():
         status = json.loads((outbox / "selftest-001.status.json").read_text())
         assert status["ok"] and status["seed"] == 7
         hb = json.loads((outbox / "heartbeat.json").read_text()); assert hb["state"] == "idle"
+    # crop switch wiring on both Florence templates
+    for scen, default in (("sd15-florence-inpaint", False),
+                          ("juggernaut-florence-inpaint", True)):
+        assert resolve_crop({"scenario": scen}) is default
+        assert resolve_crop({"scenario": scen, "crop": not default}) is (not default)
+        tpl = json.loads((ROOT / "workflows" / WORKFLOWS[scen]).read_text())
+        off = apply_crop_switch(json.loads(json.dumps(tpl)), False)
+        types = [n.get("class_type") for n in off.values() if isinstance(n, dict)]
+        assert "InpaintCropImproved" not in types and "InpaintStitchImproved" not in types, scen
+        refs = [v for n in off.values() if isinstance(n, dict)
+                for v in n.get("inputs", {}).values() if isinstance(v, list)]
+        assert all(str(r[0]) in off for r in refs), scen
+        save = [n for n in off.values() if n.get("class_type") == "SaveImage"][0]
+        assert off[str(save["inputs"]["images"][0])]["class_type"] == "VAEDecode", scen
+        on = apply_crop_switch(json.loads(json.dumps(tpl)), True)
+        assert any(n.get("class_type") == "InpaintCropImproved" for n in on.values()), scen
     server.shutdown()
-    print("SELFTEST PASS: mock ComfyUI job, failure handling, placeholder substitution")
+    print("SELFTEST PASS: crop switch,  mock ComfyUI job, failure handling, placeholder substitution")
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
