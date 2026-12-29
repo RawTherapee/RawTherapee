@@ -217,7 +217,7 @@ def scan_once(inbox: Path, outbox: Path, base: str, max_attempts=2):
     done.mkdir(exist_ok=True); failed.mkdir(exist_ok=True)
     # recover stale claims from a crashed watcher
     for stale in inbox.glob("*.json.processing"):
-        if time.time() - stale.stat().st_mtime > 1800:  # only crashed-watcher claims
+        if time.time() - stale.stat().st_mtime > 600:  # only crashed-watcher claims
             stale.rename(inbox / stale.name.removesuffix(".processing"))
     heartbeat(outbox, base)
     results = []
