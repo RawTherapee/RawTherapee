@@ -175,3 +175,7 @@ Muse avatars dining → stay cloud (identity fidelity).
 After replacing, re-export API workflows from ComfyUI (LoRA loader node for Kontext) and update `workflows/` filenames so watcher scenarios match.
 
 | Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors | https://huggingface.co/RunDiffusion/Juggernaut-XL-v9/resolve/main/Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors | `ComfyUI\models\checkpoints\Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors` |
+
+## ComfyUI-Florence2
+- Repo: https://github.com/kijai/ComfyUI-Florence2 (installed via ComfyUI Manager; repo documents underlying method, possible future direct calls from RawTherapee panel)
+- Nodes: DownloadAndLoadFlorence2Model, Florence2Run (referring_expression_segmentation auto-mask)
