@@ -173,3 +173,5 @@ Muse avatars dining → stay cloud (identity fidelity).
 | `sd_xl_base_1.0_inpainting_0.1.safetensors` | Juggernaut XL Inpainting `juggernautXL_versionXInpaint.safetensors` | `ComfyUI\models\checkpoints\juggernautXL_versionXInpaint.safetensors` | https://huggingface.co/crj/dl-ws/resolve/f0403c375b29837f99f2fa50db621695a2055276/juggernautXL_versionXInpaint.safetensors |
 
 After replacing, re-export API workflows from ComfyUI (LoRA loader node for Kontext) and update `workflows/` filenames so watcher scenarios match.
+
+| Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors | https://huggingface.co/RunDiffusion/Juggernaut-XL-v9/resolve/main/Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors | `ComfyUI\models\checkpoints\Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors` |
