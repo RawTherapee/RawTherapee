@@ -55,25 +55,6 @@
       "fill_mask": true
     }
   },
-  "30": {
-    "class_type": "MaskToImage",
-    "inputs": {
-      "mask": [
-        "13",
-        1
-      ]
-    }
-  },
-  "31": {
-    "class_type": "SaveImage",
-    "inputs": {
-      "images": [
-        "30",
-        0
-      ],
-      "filename_prefix": "{{OUTPUT_PREFIX}}-mask"
-    }
-  },
   "20": {
     "class_type": "InpaintCropImproved",
     "inputs": {
