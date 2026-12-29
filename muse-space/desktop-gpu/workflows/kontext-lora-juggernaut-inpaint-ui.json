@@ -1,8 +1,8 @@
 {
   "id": "88cd12ff-7f3e-4c7a-81fa-05e76ea0b449",
   "revision": 0,
-  "last_node_id": 23,
-  "last_link_id": 29,
+  "last_node_id": 24,
+  "last_link_id": 30,
   "nodes": [
     {
       "id": 1,
@@ -307,7 +307,7 @@
       },
       "widgets_values": [
         "nsfw_flux_lora_v1.safetensors",
-        0.8
+        0.6
       ]
     },
     {
@@ -330,7 +330,8 @@
           "name": "CLIP",
           "type": "CLIP",
           "links": [
-            11
+            11,
+            30
           ],
           "slot_index": 0
         }
@@ -370,8 +371,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            12,
-            15
+            12
           ],
           "slot_index": 0
         }
@@ -380,7 +380,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "edit instruction using both images"
+        "Place the subject from the left image into the scene on the right image, matching lighting and style. Keep everything else unchanged."
       ]
     },
     {
@@ -770,7 +770,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "inpaint region description"
+        "detailed skin texture, natural lighting, photorealistic, sharp focus"
       ]
     },
     {
@@ -867,7 +867,7 @@
         7.0,
         "dpmpp_2m",
         "karras",
-        0.85
+        0.45
       ]
     },
     {
@@ -938,6 +938,44 @@
       },
       "widgets_values": [
         "kontext-lora-juggernaut"
+      ]
+    },
+    {
+      "id": 24,
+      "type": "CLIPTextEncode",
+      "pos": [
+        840,
+        1000
+      ],
+      "size": [
+        480,
+        100
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
       ]
     }
   ],
@@ -1055,14 +1093,6 @@
       "CONDITIONING"
     ],
     [
-      15,
-      10,
-      0,
-      13,
-      0,
-      "CONDITIONING"
-    ],
-    [
       16,
       13,
       0,
@@ -1173,6 +1203,22 @@
       23,
       0,
       "IMAGE"
+    ],
+    [
+      15,
+      24,
+      0,
+      13,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      30,
+      9,
+      0,
+      24,
+      0,
+      "CLIP"
     ]
   ],
   "groups": [],

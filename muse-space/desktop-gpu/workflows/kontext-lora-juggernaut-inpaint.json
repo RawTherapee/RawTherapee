@@ -24,7 +24,7 @@
   "192:135": {
     "inputs": {
       "conditioning": [
-        "192:6",
+        "192:199",
         0
       ]
     },
@@ -210,7 +210,7 @@
   "192:198": {
     "inputs": {
       "lora_name": "nsfw_flux_lora_v1.safetensors",
-      "strength_model": 0.8,
+      "strength_model": 0.6,
       "model": [
         "192:194",
         0
@@ -328,5 +328,15 @@
       "filename_prefix": "{{OUTPUT_PREFIX}}"
     }
   },
-  "_comment": "Chained: Kontext Q6+LoRA two-image edit -> Juggernaut XL inpaint. Placeholders INPUT_IMAGE INPUT_IMAGE_2 MASK_IMAGE PROMPT INPAINT_PROMPT NEGATIVE_PROMPT SEED STEPS STRENGTH OUTPUT_PREFIX. API format, watcher only."
+  "_comment": "Chained: Kontext Q6+LoRA two-image edit -> Juggernaut XL inpaint. Placeholders INPUT_IMAGE INPUT_IMAGE_2 MASK_IMAGE PROMPT INPAINT_PROMPT NEGATIVE_PROMPT SEED STEPS STRENGTH OUTPUT_PREFIX. API format, watcher only. LoRA 0.6, empty negative, inpaint denoise via STRENGTH (use 0.35-0.55). Mask must match Kontext output dimensions; bypass SDXL stage to judge Kontext alone.",
+  "192:199": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "192:195",
+        0
+      ]
+    }
+  }
 }

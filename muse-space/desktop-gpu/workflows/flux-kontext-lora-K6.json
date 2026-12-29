@@ -221,7 +221,7 @@
   "192:198": {
     "inputs": {
       "lora_name": "nsfw_flux_lora_v1.safetensors",
-      "strength_model": 0.8,
+      "strength_model": 0.6,
       "model": [
         "192:194",
         0
