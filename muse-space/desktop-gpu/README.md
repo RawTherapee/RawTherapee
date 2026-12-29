@@ -233,3 +233,5 @@ Preview: Settings -> Live preview method -> taesd, restart. SDXL/Juggernaut flow
 - Examples:
   `python bridge\make-job.py "inbox\photo.jpg" "<prompt>" --scenario juggernaut-florence-inpaint --mask-prompt "<object>" --controlnet depth --seed 43`
   `python bridge\make-job.py "inbox\photo.jpg" "<prompt>" --scenario sd15-florence-inpaint --mask-prompt "<object>" --controlnet canny --controlnet-strength 0.5 --detail-passes 1 --seed 43`
+- SDXL canny: https://huggingface.co/ll00292007/Controlnet-sdxl-1.0/resolve/71d0befba72b676a5be9e5055149dedf62d2c24e/controlnet-canny-sdxl.safetensors -> `ComfyUI\models\controlnet\controlnet-canny-sdxl.safetensors`
+- SDXL openpose: https://huggingface.co/ll00292007/Controlnet-sdxl-1.0/resolve/main/controlnet-openpose-sdxl.safetensors -> `ComfyUI\models\controlnet\controlnet-openpose-sdxl.safetensors`
