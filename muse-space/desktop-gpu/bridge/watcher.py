@@ -68,14 +68,21 @@ def http_json(url, payload=None, timeout=30):
 
 def upload_image(base, path: Path, unique_prefix="") -> str:
     """POST /upload/image (multipart, stdlib). Returns ComfyUI filename."""
+    data = path.read_bytes(); name = path.name; mime = "image/jpeg"
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(path); im.thumbnail((1024, 1024))
+        buf = io.BytesIO(); im.convert("RGB").save(buf, "JPEG", quality=92); data = buf.getvalue(); name = path.stem + ".jpg"
+    except Exception:
+        mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     boundary = uuid.uuid4().hex
-    mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     body = b""
     body += f"--{boundary}\r\n".encode()
     body += (f'Content-Disposition: form-data; name="image"; '
-             f'filename="{unique_prefix}{path.name}"\r\n').encode()
+             f'filename="{unique_prefix}{name}"\r\n').encode()
     body += f"Content-Type: {mime}\r\n\r\n".encode()
-    body += path.read_bytes() + b"\r\n"
+    body += data + b"\r\n"
     body += f"--{boundary}\r\n".encode()
     body += b'Content-Disposition: form-data; name="overwrite"\r\n\r\ntrue\r\n'
     body += f"--{boundary}--\r\n".encode()
