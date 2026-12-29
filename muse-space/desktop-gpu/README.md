@@ -179,3 +179,6 @@ After replacing, re-export API workflows from ComfyUI (LoRA loader node for Kont
 ## ComfyUI-Florence2
 - Repo: https://github.com/kijai/ComfyUI-Florence2 (installed via ComfyUI Manager; repo documents underlying method, possible future direct calls from RawTherapee panel)
 - Nodes: DownloadAndLoadFlorence2Model, Florence2Run (referring_expression_segmentation auto-mask)
+
+| taesdxl_decoder.safetensors | https://huggingface.co/UmeAiRT/ComfyUI-Auto-Installer-Assets/resolve/e54f2c7305d7335c47f54e84927765f4fb21ecce/models/vae_approx/taesdxl_decoder.safetensors | `ComfyUI\models\vae_approx\taesdxl_decoder.safetensors` |
+Preview: Settings -> Live preview method -> taesd, restart. SDXL/Juggernaut flows; Flux needs taef1_decoder.
