@@ -36,7 +36,7 @@
     "inputs": {
       "pixels": [
         "20",
-        1
+        0
       ],
       "vae": [
         "1",
@@ -44,7 +44,7 @@
       ],
       "mask": [
         "20",
-        2
+        1
       ],
       "grow_mask_by": 32
     }
@@ -228,7 +228,7 @@
     "inputs": {
       "stitcher": [
         "20",
-        0
+        2
       ],
       "inpainted_image": [
         "6",
