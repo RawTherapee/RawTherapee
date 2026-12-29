@@ -46,7 +46,7 @@
         "13",
         1
       ],
-      "grow_mask_by": 16
+      "grow_mask_by": 32
     }
   },
   "5": {
@@ -73,7 +73,7 @@
       "cfg": 5.0,
       "sampler_name": "dpmpp_2m",
       "scheduler": "karras",
-      "denoise": "{{STRENGTH}}"
+      "denoise": 0.95
     }
   },
   "6": {
