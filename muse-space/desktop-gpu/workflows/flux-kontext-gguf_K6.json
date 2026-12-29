@@ -1,125 +1,24 @@
 {
-  "136": {
-    "inputs": {
-      "filename_prefix": "flux.1_kontext_dev",
-      "images": [
-        "192:8",
-        0
-      ]
-    },
-    "class_type": "SaveImage",
-    "_meta": {
-      "title": "Save Image",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.39"
-    }
-  },
   "190": {
-    "inputs": {
-      "image": "input.jpg"
-    },
     "class_type": "LoadImage",
+    "inputs": {
+      "image": "input.png"
+    },
     "_meta": {
-      "title": "Load Image",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.64"
+      "title": "Input image"
     }
   },
-  "192:39": {
+  "191": {
+    "class_type": "LoadImage",
     "inputs": {
-      "vae_name": "ae.safetensors"
+      "image": "input.png"
     },
-    "class_type": "VAELoader",
     "_meta": {
-      "title": "Load VAE",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.38"
-    }
-  },
-  "192:135": {
-    "inputs": {
-      "conditioning": [
-        "192:6",
-        0
-      ]
-    },
-    "class_type": "ConditioningZeroOut",
-    "_meta": {
-      "title": "Conditioning Zero Out",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.39"
-    }
-  },
-  "192:8": {
-    "inputs": {
-      "samples": [
-        "192:31",
-        0
-      ],
-      "vae": [
-        "192:39",
-        0
-      ]
-    },
-    "class_type": "VAEDecode",
-    "_meta": {
-      "title": "VAE Decode",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.38"
-    }
-  },
-  "192:124": {
-    "inputs": {
-      "pixels": [
-        "192:42",
-        0
-      ],
-      "vae": [
-        "192:39",
-        0
-      ]
-    },
-    "class_type": "VAEEncode",
-    "_meta": {
-      "title": "VAE Encode",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.39"
-    }
-  },
-  "192:35": {
-    "inputs": {
-      "guidance": 2.5,
-      "conditioning": [
-        "192:177",
-        0
-      ]
-    },
-    "class_type": "FluxGuidance",
-    "_meta": {
-      "title": "FluxGuidance",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.38"
-    }
-  },
-  "192:177": {
-    "inputs": {
-      "conditioning": [
-        "192:6",
-        0
-      ],
-      "latent": [
-        "192:124",
-        0
-      ]
-    },
-    "class_type": "ReferenceLatent",
-    "_meta": {
-      "title": "Set Reference Latent",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.41"
+      "title": "Second image (optional, --photo2)"
     }
   },
   "192:146": {
+    "class_type": "ImageStitch",
     "inputs": {
       "direction": "right",
       "match_image_size": true,
@@ -134,35 +33,144 @@
         0
       ]
     },
-    "class_type": "ImageStitch",
     "_meta": {
-      "title": "Stitch Images",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.40"
+      "title": "Stitch images (only with --photo2)"
     }
   },
   "192:42": {
+    "class_type": "FluxKontextImageScale",
     "inputs": {
       "image": [
         "192:146",
         0
       ]
     },
-    "class_type": "FluxKontextImageScale",
     "_meta": {
-      "title": "FluxKontextImageScale",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.38"
+      "title": "Scale to Kontext ~1 MP"
+    }
+  },
+  "192:39": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "_meta": {
+      "title": "Flux VAE"
+    }
+  },
+  "192:124": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "192:42",
+        0
+      ],
+      "vae": [
+        "192:39",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference"
+    }
+  },
+  "192:194": {
+    "class_type": "UnetLoaderGGUF",
+    "inputs": {
+      "unet_name": "flux1-kontext-dev-Q6_K.gguf"
+    },
+    "_meta": {
+      "title": "Flux Kontext dev Q6_K"
+    }
+  },
+  "192:195": {
+    "class_type": "DualCLIPLoaderGGUF",
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5-v1_1-xxl-encoder-Q6_K.gguf",
+      "type": "flux"
+    },
+    "_meta": {
+      "title": "CLIP-L + T5 (GGUF)"
+    }
+  },
+  "192:198": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "nsfw_flux_lora_v1.safetensors",
+      "strength_model": 0.0,
+      "model": [
+        "192:194",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Optional LoRA (0 = off; watcher removes it at 0)"
+    }
+  },
+  "192:6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Change the dress to red. Keep the face, pose, framing, lighting and the number of people exactly the same.",
+      "clip": [
+        "192:195",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Edit instruction (Kontext ignores negatives)"
+    }
+  },
+  "192:177": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "192:6",
+        0
+      ],
+      "latent": [
+        "192:124",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Reference latent"
+    }
+  },
+  "192:35": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "guidance": 2.5,
+      "conditioning": [
+        "192:177",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Flux guidance"
+    }
+  },
+  "192:135": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "192:6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Empty negative (CFG 1)"
     }
   },
   "192:31": {
+    "class_type": "KSampler",
     "inputs": {
-      "seed": 839840583014034,
-      "steps": 20,
-      "cfg": 1,
+      "seed": 42,
+      "steps": 28,
+      "cfg": 1.0,
       "sampler_name": "euler",
       "scheduler": "simple",
-      "denoise": 1,
+      "denoise": 1.0,
       "model": [
         "192:198",
         0
@@ -180,60 +188,37 @@
         0
       ]
     },
-    "class_type": "KSampler",
     "_meta": {
-      "title": "KSampler",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.38"
+      "title": "Kontext sampler"
     }
   },
-  "192:6": {
+  "192:8": {
+    "class_type": "VAEDecode",
     "inputs": {
-      "text": "Align the two tables so their front edges form one continuous straight line. Keep everything else unchanged.",
-      "clip": [
-        "192:195",
+      "samples": [
+        "192:31",
+        0
+      ],
+      "vae": [
+        "192:39",
         0
       ]
     },
-    "class_type": "CLIPTextEncode",
     "_meta": {
-      "title": "CLIP Text Encode (Positive Prompt)",
-      "cnr_id": "comfy-core",
-      "ver": "0.3.38"
+      "title": "Decode"
     }
   },
-  "192:194": {
+  "136": {
+    "class_type": "SaveImage",
     "inputs": {
-      "unet_name": "flux1-kontext-dev-Q6_K.gguf"
-    },
-    "class_type": "UnetLoaderGGUF",
-    "_meta": {
-      "title": "Unet Loader (GGUF)"
-    }
-  },
-  "192:195": {
-    "inputs": {
-      "clip_name1": "clip_l.safetensors",
-      "clip_name2": "t5-v1_1-xxl-encoder-Q6_K.gguf",
-      "type": "flux"
-    },
-    "class_type": "DualCLIPLoaderGGUF",
-    "_meta": {
-      "title": "DualCLIPLoader (GGUF)"
-    }
-  },
-  "192:198": {
-    "inputs": {
-      "lora_name": "nsfw_flux_lora_v1.safetensors",
-      "strength_model": 0.6,
-      "model": [
-        "192:194",
+      "images": [
+        "192:8",
         0
-      ]
+      ],
+      "filename_prefix": "flux_kontext"
     },
-    "class_type": "LoraLoaderModelOnly",
     "_meta": {
-      "title": "Load LoRA"
+      "title": "Save"
     }
   }
 }

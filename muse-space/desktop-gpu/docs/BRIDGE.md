@@ -17,7 +17,7 @@ RawTherapee Space (AI mode, Local GPU)
 
 ## Job package
 JSON schema: see bridge/example-job.json. Fields: id, scenario
-(flux-kontext|sdxl-inpaint|lama-removal), input filename beside JSON,
+(see bridge/make-job.py --help), input filename beside JSON,
 optional mask (white=edit), prompt, negative_prompt, strength, seed,
 steps, output. Input is a rendered derivative (1024-1536px long edge
 recommended), never RAW. Write input/mask first, job JSON last

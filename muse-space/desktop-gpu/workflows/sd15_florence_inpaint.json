@@ -3,40 +3,55 @@
     "class_type": "CheckpointLoaderSimple",
     "inputs": {
       "ckpt_name": "sd-v1-5-inpainting.ckpt"
+    },
+    "_meta": {
+      "title": "SD1.5 inpainting checkpoint"
     }
   },
   "2": {
     "class_type": "CLIPTextEncode",
     "inputs": {
-      "text": "{{PROMPT}}",
+      "text": "a woman in a red summer dress, natural light, realistic photo",
       "clip": [
         "1",
         1
       ]
+    },
+    "_meta": {
+      "title": "Positive prompt (describe ONLY the masked area)"
     }
   },
   "3": {
     "class_type": "CLIPTextEncode",
     "inputs": {
-      "text": "{{NEGATIVE_PROMPT}}",
+      "text": "(worst quality, low quality:1.4), deformed, disfigured, bad anatomy, bad proportions, extra limbs, extra fingers, mutated hands, poorly drawn face, cloned face, duplicate, extra people, blurry, watermark, text",
       "clip": [
         "1",
         1
       ]
+    },
+    "_meta": {
+      "title": "Negative prompt"
     }
   },
   "10": {
     "class_type": "LoadImage",
     "inputs": {
-      "image": "{{INPUT_IMAGE}}"
+      "image": "input.png"
+    },
+    "_meta": {
+      "title": "Input image"
     }
   },
   "12": {
     "class_type": "DownloadAndLoadFlorence2Model",
     "inputs": {
-      "model": "microsoft/Florence-2-base",
-      "precision": "fp32",
+      "model": "microsoft/Florence-2-large",
+      "precision": "fp16",
       "attention": "sdpa"
+    },
+    "_meta": {
+      "title": "Florence-2 (mask model)"
     }
   },
   "13": {
@@ -50,81 +65,12 @@
         "12",
         0
       ],
-      "text_input": "{{MASK_PROMPT}}",
+      "text_input": "the person",
       "task": "referring_expression_segmentation",
       "fill_mask": true
-    }
-  },
-  "11": {
-    "class_type": "VAEEncodeForInpaint",
-    "inputs": {
-      "pixels": [
-        "20",
-        1
-      ],
-      "vae": [
-        "1",
-        2
-      ],
-      "mask": [
-        "20",
-        2
-      ],
-      "grow_mask_by": 6
-    }
-  },
-  "5": {
-    "class_type": "KSampler",
-    "inputs": {
-      "model": [
-        "1",
-        0
-      ],
-      "positive": [
-        "2",
-        0
-      ],
-      "negative": [
-        "3",
-        0
-      ],
-      "latent_image": [
-        "11",
-        0
-      ],
-      "seed": "{{SEED}}",
-      "steps": 20,
-      "cfg": 7.0,
-      "sampler_name": "dpmpp_2m",
-      "scheduler": "karras",
-      "denoise": 1.0
-    }
-  },
-  "6": {
-    "class_type": "VAEDecodeTiled",
-    "inputs": {
-      "samples": [
-        "5",
-        0
-      ],
-      "vae": [
-        "1",
-        2
-      ],
-      "tile_size": 512,
-      "overlap": 64,
-      "temporal_size": 64,
-      "temporal_overlap": 8
-    }
-  },
-  "9": {
-    "class_type": "SaveImage",
-    "inputs": {
-      "images": [
-        "31",
-        0
-      ],
-      "filename_prefix": "{{OUTPUT_PREFIX}}"
+    },
+    "_meta": {
+      "title": "Florence-2 mask from MASK_PROMPT"
     }
   },
   "20": {
@@ -162,6 +108,181 @@
       "output_resize_to_target_size": true,
       "output_padding": "32",
       "mask_invert": false
+    },
+    "_meta": {
+      "title": "Crop mask region (crop mode)"
+    }
+  },
+  "11": {
+    "class_type": "InpaintModelConditioning",
+    "inputs": {
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "pixels": [
+        "20",
+        1
+      ],
+      "mask": [
+        "20",
+        2
+      ],
+      "noise_mask": true
+    },
+    "_meta": {
+      "title": "Inpaint conditioning (pass 1, native 512)"
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "11",
+        0
+      ],
+      "negative": [
+        "11",
+        1
+      ],
+      "latent_image": [
+        "11",
+        2
+      ],
+      "seed": 42,
+      "steps": 30,
+      "cfg": 7.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "Pass 1 sampler (native resolution)"
+    }
+  },
+  "6": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 1024,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    },
+    "_meta": {
+      "title": "Decode pass 1"
+    }
+  },
+  "50": {
+    "class_type": "ImageScaleBy",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "scale_by": 2.0
+    },
+    "_meta": {
+      "title": "Hires: upscale by hires factor"
+    }
+  },
+  "51": {
+    "class_type": "InpaintModelConditioning",
+    "inputs": {
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "pixels": [
+        "50",
+        0
+      ],
+      "mask": [
+        "20",
+        2
+      ],
+      "noise_mask": true
+    },
+    "_meta": {
+      "title": "Hires inpaint conditioning"
+    }
+  },
+  "52": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "51",
+        0
+      ],
+      "negative": [
+        "51",
+        1
+      ],
+      "latent_image": [
+        "51",
+        2
+      ],
+      "seed": 42,
+      "steps": 15,
+      "cfg": 7.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.4
+    },
+    "_meta": {
+      "title": "Hires refine sampler (low denoise)"
+    }
+  },
+  "53": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "52",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 1024,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    },
+    "_meta": {
+      "title": "Decode hires"
     }
   },
   "21": {
@@ -172,15 +293,21 @@
         0
       ],
       "inpainted_image": [
-        "6",
+        "53",
         0
       ]
+    },
+    "_meta": {
+      "title": "Stitch back into full frame"
     }
   },
   "7": {
     "class_type": "UltralyticsDetectorProvider",
     "inputs": {
       "model_name": "bbox/face_yolov8m.pt"
+    },
+    "_meta": {
+      "title": "Face detector"
     }
   },
   "30": {
@@ -216,8 +343,8 @@
       ],
       "guide_size": 512,
       "guide_size_for": "bbox",
-      "max_size": 1024,
-      "seed": "{{SEED}}",
+      "max_size": 768,
+      "seed": 42,
       "steps": 20,
       "cfg": 7.0,
       "sampler_name": "dpmpp_2m",
@@ -226,7 +353,7 @@
       "feather": 15,
       "noise_mask": true,
       "force_inpaint": true,
-      "bbox_threshold": 0.25,
+      "bbox_threshold": 0.5,
       "bbox_dilation": 20,
       "bbox_crop_factor": 3.0,
       "sam_detection_hint": "center-1",
@@ -235,9 +362,12 @@
       "sam_bbox_expansion": 0,
       "sam_mask_hint_threshold": 0.7,
       "sam_mask_hint_use_negative": "False",
-      "drop_size": 10,
-      "wildcard": "",
+      "drop_size": 32,
+      "wildcard": "close-up photo of a human face, natural skin texture, detailed eyes, sharp focus, realistic",
       "cycle": 1
+    },
+    "_meta": {
+      "title": "Face pass 1"
     }
   },
   "31": {
@@ -271,19 +401,19 @@
         "7",
         0
       ],
-      "guide_size": 768,
+      "guide_size": 512,
       "guide_size_for": "bbox",
-      "max_size": 1024,
-      "seed": "{{SEED}}",
+      "max_size": 768,
+      "seed": 42,
       "steps": 20,
       "cfg": 7.0,
       "sampler_name": "dpmpp_2m",
       "scheduler": "karras",
-      "denoise": 0.25,
+      "denoise": 0.2,
       "feather": 10,
       "noise_mask": true,
       "force_inpaint": true,
-      "bbox_threshold": 0.3,
+      "bbox_threshold": 0.5,
       "bbox_dilation": 20,
       "bbox_crop_factor": 3.0,
       "sam_detection_hint": "center-1",
@@ -292,9 +422,25 @@
       "sam_bbox_expansion": 0,
       "sam_mask_hint_threshold": 0.7,
       "sam_mask_hint_use_negative": "False",
-      "drop_size": 10,
-      "wildcard": "",
+      "drop_size": 32,
+      "wildcard": "close-up photo of a human face, natural skin texture, detailed eyes, sharp focus, realistic",
       "cycle": 1
+    },
+    "_meta": {
+      "title": "Face pass 2"
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "31",
+        0
+      ],
+      "filename_prefix": "sd15_florence_inpaint"
+    },
+    "_meta": {
+      "title": "Save"
     }
   }
 }

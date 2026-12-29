@@ -1,0 +1,381 @@
+{
+  "190": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "input.png"
+    },
+    "_meta": {
+      "title": "Input image"
+    }
+  },
+  "191": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "input.png"
+    },
+    "_meta": {
+      "title": "Second image (optional, --photo2)"
+    }
+  },
+  "192:146": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 0,
+      "spacing_color": "white",
+      "image1": [
+        "190",
+        0
+      ],
+      "image2": [
+        "191",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Stitch images (only with --photo2)"
+    }
+  },
+  "192:42": {
+    "class_type": "FluxKontextImageScale",
+    "inputs": {
+      "image": [
+        "192:146",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Scale to Kontext ~1 MP"
+    }
+  },
+  "192:39": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "_meta": {
+      "title": "Flux VAE"
+    }
+  },
+  "192:124": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "192:42",
+        0
+      ],
+      "vae": [
+        "192:39",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference"
+    }
+  },
+  "192:194": {
+    "class_type": "UnetLoaderGGUF",
+    "inputs": {
+      "unet_name": "flux1-kontext-dev-Q6_K.gguf"
+    },
+    "_meta": {
+      "title": "Flux Kontext dev Q6_K"
+    }
+  },
+  "192:195": {
+    "class_type": "DualCLIPLoaderGGUF",
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+      "type": "flux"
+    },
+    "_meta": {
+      "title": "CLIP-L + T5 (GGUF)"
+    }
+  },
+  "192:198": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "nsfw_flux_lora_v1.safetensors",
+      "strength_model": 0.0,
+      "model": [
+        "192:194",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Optional LoRA (0 = off; watcher removes it at 0)"
+    }
+  },
+  "192:6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Change the dress to red. Keep the face, pose, framing, lighting and the number of people exactly the same.",
+      "clip": [
+        "192:195",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Edit instruction (Kontext ignores negatives)"
+    }
+  },
+  "192:177": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "192:6",
+        0
+      ],
+      "latent": [
+        "192:124",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Reference latent"
+    }
+  },
+  "192:35": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "guidance": 2.5,
+      "conditioning": [
+        "192:177",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Flux guidance"
+    }
+  },
+  "192:135": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "192:6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Empty negative (CFG 1)"
+    }
+  },
+  "192:31": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 42,
+      "steps": 28,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "model": [
+        "192:198",
+        0
+      ],
+      "positive": [
+        "192:35",
+        0
+      ],
+      "negative": [
+        "192:135",
+        0
+      ],
+      "latent_image": [
+        "192:124",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Kontext sampler"
+    }
+  },
+  "192:8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "192:31",
+        0
+      ],
+      "vae": [
+        "192:39",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode"
+    }
+  },
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors"
+    },
+    "_meta": {
+      "title": "Juggernaut XL v9 (face pass only)"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "close-up photo of a human face, natural skin texture, detailed eyes, sharp focus, realistic",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Face pass positive (SDXL)"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "deformed, bad anatomy, bad proportions, extra limbs, extra people, duplicate, blurry, watermark, text, cartoon, illustration, cgi",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Face pass negative (SDXL)"
+    }
+  },
+  "7": {
+    "class_type": "UltralyticsDetectorProvider",
+    "inputs": {
+      "model_name": "bbox/face_yolov8m.pt"
+    },
+    "_meta": {
+      "title": "Face detector"
+    }
+  },
+  "8": {
+    "class_type": "SAMLoader",
+    "inputs": {
+      "model_name": "sam_vit_b_01ec64.pth",
+      "device_mode": "AUTO"
+    },
+    "_meta": {
+      "title": "SAM (precise face masks)"
+    }
+  },
+  "30": {
+    "class_type": "FaceDetailer",
+    "inputs": {
+      "image": [
+        "192:8",
+        0
+      ],
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "bbox_detector": [
+        "7",
+        0
+      ],
+      "guide_size": 1024,
+      "guide_size_for": "bbox",
+      "max_size": 1024,
+      "seed": 42,
+      "steps": 20,
+      "cfg": 4.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.25,
+      "feather": 15,
+      "noise_mask": true,
+      "force_inpaint": true,
+      "bbox_threshold": 0.5,
+      "bbox_dilation": 20,
+      "bbox_crop_factor": 3.0,
+      "sam_detection_hint": "center-1",
+      "sam_dilation": 0,
+      "sam_threshold": 0.93,
+      "sam_bbox_expansion": 0,
+      "sam_mask_hint_threshold": 0.7,
+      "sam_mask_hint_use_negative": "False",
+      "drop_size": 32,
+      "wildcard": "close-up photo of a human face, natural skin texture, detailed eyes, sharp focus, realistic",
+      "cycle": 1,
+      "sam_model_opt": [
+        "8",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Face pass (Juggernaut, low denoise)"
+    }
+  },
+  "70": {
+    "class_type": "UpscaleModelLoader",
+    "inputs": {
+      "model_name": "4x-UltraSharp.pth"
+    },
+    "_meta": {
+      "title": "Upscale model"
+    }
+  },
+  "71": {
+    "class_type": "ImageUpscaleWithModel",
+    "inputs": {
+      "upscale_model": [
+        "70",
+        0
+      ],
+      "image": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Model upscale x4"
+    }
+  },
+  "72": {
+    "class_type": "ImageScaleBy",
+    "inputs": {
+      "image": [
+        "71",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "scale_by": 0.5
+    },
+    "_meta": {
+      "title": "Final size (x4 / 4 * factor)"
+    }
+  },
+  "136": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "72",
+        0
+      ],
+      "filename_prefix": "claude_flux_kontext"
+    },
+    "_meta": {
+      "title": "Save"
+    }
+  }
+}
