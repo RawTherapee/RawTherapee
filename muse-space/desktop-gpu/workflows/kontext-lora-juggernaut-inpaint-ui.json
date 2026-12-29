@@ -2,7 +2,7 @@
   "id": "88cd12ff-7f3e-4c7a-81fa-05e76ea0b449",
   "revision": 0,
   "last_node_id": 31,
-  "last_link_id": 39,
+  "last_link_id": 40,
   "nodes": [
     {
       "id": 1,
@@ -628,7 +628,8 @@
           "type": "CLIP",
           "links": [
             38,
-            39
+            39,
+            40
           ],
           "slot_index": 0
         },
@@ -770,7 +771,7 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 20
+          "link": 40
         },
         {
           "name": "vae",
@@ -848,7 +849,7 @@
         15,
         true,
         true,
-        0.5,
+        0.25,
         20,
         3.0,
         "center-1",
@@ -1199,6 +1200,14 @@
       23,
       0,
       "IMAGE"
+    ],
+    [
+      40,
+      16,
+      1,
+      28,
+      2,
+      "CLIP"
     ]
   ],
   "groups": [],
