@@ -26,6 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = {
     "kontext-subject-scene": "kontext-subject-scene-facedetailer.json",
+    "juggernaut-inpaint": "juggernaut_xl_inpaint_facedetailer.json",
+    "juggernaut-txt2img": "juggernaut_xl_facedetailer.json",
 }
 
 LOG_PATH = ROOT / "bridge.log"
