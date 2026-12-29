@@ -17,8 +17,11 @@ Job JSON (place in inbox/, with input/mask files beside it):
   "output": "IMG_8477_local-align.jpg", // optional; default <id>_result.png
   "crop": true,                        // Florence inpaint only; default on
                                        // for juggernaut, off for sd15/full-mask
-  "full_mask": true                    // Florence scenarios only; bypass
+  "full_mask": true,                   // Florence scenarios only; bypass
                                        // Florence, entire image = white mask
+  "controlnet": "depth"|"canny"|"off", // Florence only; structure lock
+  "controlnet_strength": 0.6,
+  "detail_passes": 2                   // FaceDetailer passes 0|1|2
 }
 
 Result: outbox/<output> + outbox/<id>.status.json
@@ -254,6 +257,64 @@ def apply_crop_switch(workflow, crop):
         workflow.pop(nid, None)
     return workflow
 
+CONTROLNET_MODELS = {
+    ("sd15-florence-inpaint", "depth"): "control_v11f1p_sd15_depth.pth",
+    ("sd15-florence-inpaint", "canny"): "control_v11p_sd15_canny.pth",
+    ("juggernaut-florence-inpaint", "depth"): "controlnet-depth-sdxl.safetensors",
+    ("juggernaut-florence-inpaint", "canny"): "controlnet-canny-sdxl.safetensors",
+}
+def apply_controlnet(workflow, mode, scenario, strength=0.6):
+    """Inject ControlNet (nodes 40-42) into main KSampler conditioning.
+    Preprocessor (controlnet_aux) reads the same pixels the encoder gets
+    (crop when crop on, full frame when off), so structure matches the
+    sampled region. FaceDetailer passes keep plain conditioning."""
+    if not mode or mode == "off":
+        return workflow
+    if mode not in ("depth", "canny"):
+        raise ValueError(f"controlnet must be depth|canny|off, not {mode!r}")
+    if scenario not in FLORENCE_SCENARIOS:
+        raise ValueError(f"controlnet only for {sorted(FLORENCE_SCENARIOS)}, not {scenario!r}")
+    ks = next(n for n in workflow.values() if isinstance(n, dict) and n.get("class_type") == "KSampler")
+    enc = next(n for n in workflow.values() if isinstance(n, dict)
+               and n.get("class_type") in ("VAEEncodeForInpaint", "VAEEncode"))
+    image = enc["inputs"]["pixels"]
+    if mode == "depth":
+        pre = {"class_type": "DepthAnythingV2Preprocessor",
+               "inputs": {"image": image, "ckpt_name": "depth_anything_v2_vitl.pth",
+                          "resolution": 1024}}
+    else:
+        pre = {"class_type": "CannyEdgePreprocessor",
+               "inputs": {"image": image, "low_threshold": 100,
+                          "high_threshold": 200, "resolution": 1024}}
+    workflow["40"] = {"class_type": "ControlNetLoader",
+                      "inputs": {"control_net_name": CONTROLNET_MODELS[(scenario, mode)]}}
+    workflow["41"] = pre
+    workflow["42"] = {"class_type": "ControlNetApplyAdvanced",
+                      "inputs": {"positive": ks["inputs"]["positive"],
+                                 "negative": ks["inputs"]["negative"],
+                                 "control_net": ["40", 0], "image": ["41", 0],
+                                 "vae": ["1", 2], "strength": float(strength),
+                                 "start_percent": 0.0, "end_percent": 0.8}}
+    ks["inputs"]["positive"] = ["42", 0]; ks["inputs"]["negative"] = ["42", 1]
+    return workflow
+
+def apply_detail_passes(workflow, passes):
+    """FaceDetailer chain is nodes 30 (pass1) -> 31 (pass2) -> Save.
+    passes 0/1 bypass by rewiring Save (and dropping unused nodes)."""
+    passes = int(passes)
+    if passes not in (0, 1, 2):
+        raise ValueError(f"detail_passes must be 0|1|2, not {passes}")
+    if passes == 2 or "30" not in workflow:
+        return workflow
+    src = workflow["30"]["inputs"]["image"]
+    for node in workflow.values():
+        if isinstance(node, dict) and node.get("class_type") == "SaveImage":
+            node["inputs"]["images"] = ["30", 0] if passes == 1 else src
+    workflow.pop("31", None)
+    if passes == 0:
+        workflow.pop("30", None); workflow.pop("7", None)
+    return workflow
+
 def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     wf_file = WORKFLOWS[job["scenario"]]
     template = json.loads((ROOT / "workflows" / wf_file).read_text())
@@ -326,7 +387,12 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
         finally:
             mask_path.unlink(missing_ok=True)
         workflow = apply_full_mask(workflow, full_mask_name)
-    log(f"crop={'on' if crop else 'off'} full_mask={'on' if full_mask else 'off'} cap={cap} for {job['id']} [{job['scenario']}]")
+    controlnet = job.get("controlnet", "off")
+    workflow = apply_controlnet(workflow, controlnet, job["scenario"],
+                                job.get("controlnet_strength", 0.6))
+    detail_passes = int(job.get("detail_passes", 2))
+    workflow = apply_detail_passes(workflow, detail_passes)
+    log(f"crop={'on' if crop else 'off'} full_mask={'on' if full_mask else 'off'} controlnet={controlnet} detail_passes={detail_passes} cap={cap} for {job['id']} [{job['scenario']}]")
     resp = http_json(base + "/prompt",
                      {"prompt": workflow, "client_id": "rt-bridge"})
     prompt_id = resp["prompt_id"]
@@ -539,6 +605,23 @@ def selftest():
                     assert n["inputs"]["mask"] == ["99", 0], (scen, n)
             frefs = [v for n in fm.values() if isinstance(n, dict) for v in n.get("inputs", {}).values() if isinstance(v, list)]
             assert all(str(r[0]) in fm for r in frefs), scen
+        # controlnet injection + detail passes, crop on/off
+        for crop_on in (True, False):
+            for mode in ("depth", "canny"):
+                cn = apply_controlnet(apply_crop_switch(json.loads(json.dumps(tpl)), crop_on),
+                                      mode, scen, 0.6)
+                assert cn["40"]["inputs"]["control_net_name"] == CONTROLNET_MODELS[(scen, mode)]
+                assert cn["41"]["class_type"] in ("DepthAnythingV2Preprocessor", "CannyEdgePreprocessor")
+                ks = [n for n in cn.values() if n.get("class_type") == "KSampler"][0]
+                assert ks["inputs"]["positive"] == ["42", 0] and ks["inputs"]["negative"] == ["42", 1]
+                crefs = [v for n in cn.values() if isinstance(n, dict) for v in n.get("inputs", {}).values() if isinstance(v, list)]
+                assert all(str(r[0]) in cn for r in crefs), (scen, mode)
+            assert "40" not in apply_controlnet(json.loads(json.dumps(tpl)), "off", scen)
+        for passes, faces in ((2, 2), (1, 1), (0, 0)):
+            dp = apply_detail_passes(json.loads(json.dumps(tpl)), passes)
+            assert sum(1 for n in dp.values() if isinstance(n, dict) and n.get("class_type") == "FaceDetailer") == faces, (scen, passes)
+            drefs = [v for n in dp.values() if isinstance(n, dict) for v in n.get("inputs", {}).values() if isinstance(v, list)]
+            assert all(str(r[0]) in dp for r in drefs), (scen, passes)
     server.shutdown()
     # white full-mask file: PNG, sized to capped input
     with tempfile.TemporaryDirectory() as td:
@@ -546,7 +629,7 @@ def selftest():
         mf = make_full_mask_file(src, 1536)
         assert mf.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" and _image_size(mf) == (1, 1)
         mf.unlink()
-    print("SELFTEST PASS: crop switch, full-mask,  mock ComfyUI job, failure handling, placeholder substitution")
+    print("SELFTEST PASS: crop switch, full-mask, controlnet, detail passes,  mock ComfyUI job, failure handling, placeholder substitution")
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)

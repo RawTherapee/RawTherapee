@@ -13,6 +13,9 @@ def main():
     p.add_argument("--photo2", default=None)
     p.add_argument("--mask-prompt", default=None)
     p.add_argument("--negative", default=None)
+    p.add_argument("--controlnet", choices=["depth","canny","off"], default="off", help="Florence inpaint only: structure lock via ControlNet preprocessor+model")
+    p.add_argument("--controlnet-strength", type=float, default=0.6)
+    p.add_argument("--detail-passes", type=int, choices=[0,1,2], default=2, help="FaceDetailer passes (default 2: guide512 denoise0.35, then guide768 denoise0.25)")
     p.add_argument("--full-mask", action="store_true", help="bypass Florence: entire image is the mask (white); --mask-prompt ignored; defaults --no-crop unless --crop given")
     g=p.add_mutually_exclusive_group()
     g.add_argument("--crop", dest="crop", action="store_true", default=None, help="crop mask region, sample, stitch back (default: on for juggernaut-florence-inpaint, off for sd15-florence-inpaint)")
@@ -30,6 +33,8 @@ def main():
     if a.mask_prompt: job["mask_prompt"] = a.mask_prompt
     if a.negative: job["negative_prompt"] = a.negative
     if a.full_mask: job["full_mask"] = True
+    job["controlnet"] = a.controlnet; job["controlnet_strength"] = a.controlnet_strength
+    job["detail_passes"] = a.detail_passes
     crop = a.crop if a.crop is not None else (False if a.full_mask else a.scenario == "juggernaut-florence-inpaint")
     job["crop"] = crop
     if a.photo2:
@@ -37,7 +42,7 @@ def main():
         shutil.copy2(p2, dest2); job["input2"] = dest2.name
     (inbox / (job_id + ".json")).write_text(json.dumps(job, indent=2))
     fm = " full-mask" if a.full_mask else ""
-    print(f"queued {job_id} [{a.scenario}]{fm} crop={'on' if crop else 'off'}: {dest.name} -> outbox/{job['output']}")
+    print(f"queued {job_id} [{a.scenario}]{fm} crop={'on' if crop else 'off'} controlnet={a.controlnet} detail={a.detail_passes}: {dest.name} -> outbox/{job['output']}")
     if a.full_mask and a.mask_prompt:
         print("note: --full-mask bypasses Florence, --mask-prompt ignored")
     return 0

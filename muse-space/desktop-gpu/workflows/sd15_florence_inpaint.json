@@ -117,7 +117,7 @@
     "class_type": "SaveImage",
     "inputs": {
       "images": [
-        "30",
+        "31",
         0
       ],
       "filename_prefix": "{{OUTPUT_PREFIX}}"
@@ -223,6 +223,63 @@
       "noise_mask": true,
       "force_inpaint": true,
       "bbox_threshold": 0.25,
+      "bbox_dilation": 20,
+      "bbox_crop_factor": 3.0,
+      "sam_detection_hint": "center-1",
+      "sam_dilation": 0,
+      "sam_threshold": 0.93,
+      "sam_bbox_expansion": 0,
+      "sam_mask_hint_threshold": 0.7,
+      "sam_mask_hint_use_negative": "False",
+      "drop_size": 10,
+      "wildcard": "",
+      "cycle": 1
+    }
+  },
+  "31": {
+    "class_type": "FaceDetailer",
+    "inputs": {
+      "image": [
+        "30",
+        0
+      ],
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "bbox_detector": [
+        "7",
+        0
+      ],
+      "guide_size": 768,
+      "guide_size_for": "bbox",
+      "max_size": 1024,
+      "seed": "{{SEED}}",
+      "steps": 20,
+      "cfg": 7.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.25,
+      "feather": 10,
+      "noise_mask": true,
+      "force_inpaint": true,
+      "bbox_threshold": 0.3,
       "bbox_dilation": 20,
       "bbox_crop_factor": 3.0,
       "sam_detection_hint": "center-1",

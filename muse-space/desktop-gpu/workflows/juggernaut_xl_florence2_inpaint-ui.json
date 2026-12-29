@@ -1,6 +1,6 @@
 {
-  "last_node_id": 30,
-  "last_link_id": 27,
+  "last_node_id": 31,
+  "last_link_id": 35,
   "nodes": [
     {
       "id": 1,
@@ -23,7 +23,8 @@
           "type": "MODEL",
           "links": [
             3,
-            21
+            21,
+            29
           ],
           "slot_index": 0
         },
@@ -33,7 +34,8 @@
           "links": [
             1,
             2,
-            22
+            22,
+            30
           ],
           "slot_index": 1
         },
@@ -43,7 +45,8 @@
           "links": [
             8,
             17,
-            23
+            23,
+            31
           ],
           "slot_index": 2
         }
@@ -82,7 +85,8 @@
           "type": "CONDITIONING",
           "links": [
             4,
-            24
+            24,
+            32
           ],
           "slot_index": 0
         }
@@ -121,7 +125,8 @@
           "type": "CONDITIONING",
           "links": [
             5,
-            25
+            25,
+            33
           ],
           "slot_index": 0
         }
@@ -277,7 +282,7 @@
       "id": 9,
       "type": "SaveImage",
       "pos": [
-        1480,
+        1840,
         360
       ],
       "size": [
@@ -291,7 +296,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 27
+          "link": 35
         }
       ],
       "outputs": [],
@@ -631,7 +636,8 @@
           "name": "BBOX_DETECTOR",
           "type": "BBOX_DETECTOR",
           "links": [
-            26
+            26,
+            34
           ],
           "slot_index": 0
         }
@@ -699,7 +705,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            27
+            28
           ],
           "slot_index": 0
         }
@@ -722,6 +728,98 @@
         true,
         true,
         0.25,
+        20,
+        3.0,
+        "center-1",
+        0,
+        0.93,
+        0,
+        0.7,
+        "False",
+        10,
+        "",
+        1
+      ]
+    },
+    {
+      "id": 31,
+      "type": "FaceDetailer",
+      "pos": [
+        1480,
+        360
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 28
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 29
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 30
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 31
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 32
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 33
+        },
+        {
+          "name": "bbox_detector",
+          "type": "BBOX_DETECTOR",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            35
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FaceDetailer"
+      },
+      "widgets_values": [
+        768,
+        "bbox",
+        1024,
+        43,
+        "fixed",
+        20,
+        5.0,
+        "dpmpp_2m",
+        "karras",
+        0.25,
+        10,
+        true,
+        true,
+        0.3,
         20,
         3.0,
         "center-1",
@@ -938,8 +1036,64 @@
       "BBOX_DETECTOR"
     ],
     [
-      27,
+      28,
       30,
+      0,
+      31,
+      0,
+      "IMAGE"
+    ],
+    [
+      29,
+      1,
+      0,
+      31,
+      1,
+      "MODEL"
+    ],
+    [
+      30,
+      1,
+      1,
+      31,
+      2,
+      "CLIP"
+    ],
+    [
+      31,
+      1,
+      2,
+      31,
+      3,
+      "VAE"
+    ],
+    [
+      32,
+      2,
+      0,
+      31,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      33,
+      3,
+      0,
+      31,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      34,
+      7,
+      0,
+      31,
+      6,
+      "BBOX_DETECTOR"
+    ],
+    [
+      35,
+      31,
       0,
       9,
       0,

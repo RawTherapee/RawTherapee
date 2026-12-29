@@ -69,3 +69,13 @@ unchanged (watcher-side transform, pairs stay in sync); canvas
 equivalent: delete/bypass the two Florence nodes, add LoadImageMask
 with an all-white image (or SolidMask value 1.0 at image size), wire
 its MASK output to the crop/encode mask input.
+
+Multi-pass + ControlNet (2026-12-29): both Florence templates chain
+FaceDetailer pass1 (node30 guide512/0.35) -> pass2 (node31
+guide768/0.25/threshold0.3/feather10) -> Save; UI pairs synced.
+Watcher --detail-passes 0|1|2 bypasses. --controlnet depth|canny
+injects nodes 40 ControlNetLoader / 41 preprocessor
+(DepthAnythingV2Preprocessor|CannyEdgePreprocessor, controlnet_aux) /
+42 ControlNetApplyAdvanced into main KSampler conditioning only
+(strength default 0.6, end_percent 0.8); canvas equivalent: add those
+three nodes manually. Models in models/controlnet (see main README).

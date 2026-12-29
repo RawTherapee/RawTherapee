@@ -207,3 +207,29 @@ Preview: Settings -> Live preview method -> taesd, restart. SDXL/Juggernaut flow
 - Juggernaut-XL v9 is standard (not dedicated inpaint): denoise 0.65, CFG 5, clean natural prompt, no SD1.5 tag spam. Dedicated Juggernaut-XL-Inpainting / Fooocus patch allows higher denoise.
 - Crop context_from_mask_extend_factor 2.2; Juggernaut crop 832x1216 portrait (swap landscape), SD1.5 crop 512x512 (512x768 portrait native note).
 - FaceDetailer before Save both: guide512 denoise0.35 threshold0.25 feather15 dilation20; requires Impact Pack+Subpack+face_yolov8m.pt in models/ultralytics/bbox/; if detector missing node errors explicitly — install or bypass in canvas.
+
+## Multi-pass detailing + ControlNet (Florence inpaint)
+- Pass 1 inpaint KSampler -> stitch -> FaceDetailer pass1 (guide512
+  denoise0.35 threshold0.25 feather15) -> FaceDetailer pass2 (guide768
+  denoise0.25 threshold0.3 feather10) -> Save. `--detail-passes 0|1|2`
+  (default 2; 0 = raw inpaint, 1 = single detailer).
+- `--controlnet depth|canny|off` (default off) +
+  `--controlnet-strength 0.6`: watcher injects ControlNetLoader +
+  preprocessor + ControlNetApplyAdvanced (start 0, end 0.8) into main
+  KSampler only; preprocessor reads cropped pixels when crop on, full
+  frame when off. Depth = pose/layout/room structure; canny = edges/
+  architecture. Requires comfyui_controlnet_aux (Manager:
+  ComfyUI ControlNet Auxiliary Preprocessors,
+  https://github.com/Fannovel16/comfyui_controlnet_aux) — preprocessor
+  nodes DepthAnythingV2Preprocessor / CannyEdgePreprocessor, depth
+  weights auto-download on first use. NOT yet owner-GPU-verified.
+- ControlNet models -> `ComfyUI\models\controlnet\` (exact filenames):
+  | File | Download |
+  |---|---|
+  | `control_v11f1p_sd15_depth.pth` | https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11f1p_sd15_depth.pth |
+  | `control_v11p_sd15_canny.pth` | https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_canny.pth |
+  | `controlnet-depth-sdxl.safetensors` (rename on save) | https://huggingface.co/diffusers/controlnet-depth-sdxl-1.0/resolve/main/diffusion_pytorch_model.fp16.safetensors |
+  | `controlnet-canny-sdxl.safetensors` (rename on save) | https://huggingface.co/diffusers/controlnet-canny-sdxl-1.0/resolve/main/diffusion_pytorch_model.fp16.safetensors |
+- Examples:
+  `python bridge\make-job.py "inbox\photo.jpg" "<prompt>" --scenario juggernaut-florence-inpaint --mask-prompt "<object>" --controlnet depth --seed 43`
+  `python bridge\make-job.py "inbox\photo.jpg" "<prompt>" --scenario sd15-florence-inpaint --mask-prompt "<object>" --controlnet canny --controlnet-strength 0.5 --detail-passes 1 --seed 43`
