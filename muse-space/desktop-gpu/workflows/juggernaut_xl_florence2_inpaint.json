@@ -55,7 +55,7 @@
       "cfg": 5.0,
       "sampler_name": "dpmpp_2m",
       "scheduler": "karras",
-      "denoise": 0.85
+      "denoise": 0.65
     }
   },
   "6": {
@@ -75,7 +75,7 @@
     "class_type": "SaveImage",
     "inputs": {
       "images": [
-        "21",
+        "30",
         0
       ],
       "filename_prefix": "{{OUTPUT_PREFIX}}"
@@ -116,9 +116,9 @@
         "13",
         1
       ],
-      "output_target_width": 1024,
-      "output_target_height": 1536,
-      "context_from_mask_extend_factor": 1.6,
+      "output_target_width": 832,
+      "output_target_height": 1216,
+      "context_from_mask_extend_factor": 2.2,
       "mask_expand_pixels": 32,
       "mask_blend_pixels": 32,
       "device_mode": "cpu (compatible)",
@@ -179,6 +179,69 @@
         "20",
         2
       ]
+    }
+  },
+  "7": {
+    "class_type": "UltralyticsDetectorProvider",
+    "inputs": {
+      "model_name": "bbox/face_yolov8m.pt"
+    }
+  },
+  "30": {
+    "class_type": "FaceDetailer",
+    "inputs": {
+      "image": [
+        "21",
+        0
+      ],
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "bbox_detector": [
+        "7",
+        0
+      ],
+      "guide_size": 512,
+      "guide_size_for": "bbox",
+      "max_size": 1024,
+      "seed": "{{SEED}}",
+      "steps": 20,
+      "cfg": 5.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.35,
+      "feather": 15,
+      "noise_mask": true,
+      "force_inpaint": true,
+      "bbox_threshold": 0.25,
+      "bbox_dilation": 20,
+      "bbox_crop_factor": 3.0,
+      "sam_detection_hint": "center-1",
+      "sam_dilation": 0,
+      "sam_threshold": 0.93,
+      "sam_bbox_expansion": 0,
+      "sam_mask_hint_threshold": 0.7,
+      "sam_mask_hint_use_negative": "False",
+      "drop_size": 10,
+      "wildcard": "",
+      "cycle": 1
     }
   }
 }

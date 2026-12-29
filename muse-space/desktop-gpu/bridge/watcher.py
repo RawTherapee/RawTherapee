@@ -522,7 +522,9 @@ def selftest():
                 for v in n.get("inputs", {}).values() if isinstance(v, list)]
         assert all(str(r[0]) in off for r in refs), scen
         save = [n for n in off.values() if n.get("class_type") == "SaveImage"][0]
-        assert off[str(save["inputs"]["images"][0])]["class_type"] == "VAEDecode", scen
+        assert off[str(save["inputs"]["images"][0])]["class_type"] == "FaceDetailer", scen
+        face=[n for n in off.values() if n.get("class_type")=="FaceDetailer"][0]
+        assert off[str(face["inputs"]["image"][0])]["class_type"]=="VAEDecode", scen
         on = apply_crop_switch(json.loads(json.dumps(tpl)), True)
         assert any(n.get("class_type") == "InpaintCropImproved" for n in on.values()), scen
         # full-mask: Florence gone, mask consumers on node 99, refs valid

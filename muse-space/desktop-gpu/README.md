@@ -202,3 +202,8 @@ Preview: Settings -> Live preview method -> taesd, restart. SDXL/Juggernaut flow
 - `--mask-prompt` ignored; defaults `--no-crop`, explicit `--crop`
   overrides; cannot combine with `--photo2`.
 - Example: `python bridge\make-job.py "inbox\blank.jpg" "flat solid blue color, no objects, no texture" --scenario sd15-florence-inpaint --full-mask --seed 43`
+
+## Florence inpaint quality notes
+- Juggernaut-XL v9 is standard (not dedicated inpaint): denoise 0.65, CFG 5, clean natural prompt, no SD1.5 tag spam. Dedicated Juggernaut-XL-Inpainting / Fooocus patch allows higher denoise.
+- Crop context_from_mask_extend_factor 2.2; Juggernaut crop 832x1216 portrait (swap landscape), SD1.5 crop 512x512 (512x768 portrait native note).
+- FaceDetailer before Save both: guide512 denoise0.35 threshold0.25 feather15 dilation20; requires Impact Pack+Subpack+face_yolov8m.pt in models/ultralytics/bbox/; if detector missing node errors explicitly — install or bypass in canvas.
