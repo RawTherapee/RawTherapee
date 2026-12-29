@@ -1,8 +1,8 @@
 {
   "id": "88cd12ff-7f3e-4c7a-81fa-05e76ea0b449",
   "revision": 0,
-  "last_node_id": 27,
-  "last_link_id": 33,
+  "last_node_id": 31,
+  "last_link_id": 39,
   "nodes": [
     {
       "id": 1,
@@ -588,9 +588,8 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            18,
             31,
-            33
+            34
           ],
           "slot_index": 0
         }
@@ -628,8 +627,8 @@
           "name": "CLIP",
           "type": "CLIP",
           "links": [
-            20,
-            21
+            38,
+            39
           ],
           "slot_index": 0
         },
@@ -637,8 +636,7 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            22,
-            23
+            22
           ],
           "slot_index": 0
         }
@@ -649,230 +647,6 @@
       "widgets_values": [
         "juggernautXL_versionXInpaint.safetensors"
       ]
-    },
-    {
-      "id": 18,
-      "type": "VAEEncodeForInpaint",
-      "pos": [
-        2100,
-        160
-      ],
-      "size": [
-        320,
-        140
-      ],
-      "flags": {},
-      "order": 18,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "pixels",
-          "type": "IMAGE",
-          "link": 18
-        },
-        {
-          "name": "vae",
-          "type": "VAE",
-          "link": 22
-        },
-        {
-          "name": "mask",
-          "type": "MASK",
-          "link": 24
-        }
-      ],
-      "outputs": [
-        {
-          "name": "LATENT",
-          "type": "LATENT",
-          "links": [
-            25
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "VAEEncodeForInpaint"
-      },
-      "widgets_values": [
-        6
-      ]
-    },
-    {
-      "id": 19,
-      "type": "CLIPTextEncode",
-      "pos": [
-        840,
-        1200
-      ],
-      "size": [
-        480,
-        140
-      ],
-      "flags": {},
-      "order": 19,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "clip",
-          "type": "CLIP",
-          "link": 20
-        }
-      ],
-      "outputs": [
-        {
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "links": [
-            26
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "CLIPTextEncode"
-      },
-      "widgets_values": [
-        "detailed skin texture, natural lighting, photorealistic, sharp focus"
-      ]
-    },
-    {
-      "id": 20,
-      "type": "CLIPTextEncode",
-      "pos": [
-        840,
-        1400
-      ],
-      "size": [
-        480,
-        100
-      ],
-      "flags": {},
-      "order": 20,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "clip",
-          "type": "CLIP",
-          "link": 21
-        }
-      ],
-      "outputs": [
-        {
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "links": [
-            27
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "CLIPTextEncode"
-      },
-      "widgets_values": [
-        "blurry, low quality"
-      ]
-    },
-    {
-      "id": 21,
-      "type": "KSampler",
-      "pos": [
-        2500,
-        160
-      ],
-      "size": [
-        320,
-        260
-      ],
-      "flags": {},
-      "order": 21,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": 19
-        },
-        {
-          "name": "positive",
-          "type": "CONDITIONING",
-          "link": 26
-        },
-        {
-          "name": "negative",
-          "type": "CONDITIONING",
-          "link": 27
-        },
-        {
-          "name": "latent_image",
-          "type": "LATENT",
-          "link": 25
-        }
-      ],
-      "outputs": [
-        {
-          "name": "LATENT",
-          "type": "LATENT",
-          "links": [
-            28
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "KSampler"
-      },
-      "widgets_values": [
-        42,
-        "fixed",
-        20,
-        7.0,
-        "dpmpp_2m",
-        "karras",
-        0.45
-      ]
-    },
-    {
-      "id": 22,
-      "type": "VAEDecode",
-      "pos": [
-        2880,
-        160
-      ],
-      "size": [
-        240,
-        80
-      ],
-      "flags": {},
-      "order": 22,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "samples",
-          "type": "LATENT",
-          "link": 28
-        },
-        {
-          "name": "vae",
-          "type": "VAE",
-          "link": 23
-        }
-      ],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            29
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "VAEDecode"
-      },
-      "widgets_values": []
     },
     {
       "id": 23,
@@ -969,100 +743,235 @@
       "widgets_values": []
     },
     {
-      "id": 26,
-      "type": "DownloadAndLoadFlorence2Model",
+      "id": 28,
+      "type": "FaceDetailer",
       "pos": [
-        420,
-        1200
+        2500,
+        160
       ],
       "size": [
-        360,
-        140
+        380,
+        420
       ],
       "flags": {},
-      "order": 26,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "florence2_model",
-          "type": "FL2MODEL",
-          "links": [
-            32
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "DownloadAndLoadFlorence2Model"
-      },
-      "widgets_values": [
-        "microsoft/Florence-2-large",
-        "fp16"
-      ]
-    },
-    {
-      "id": 27,
-      "type": "Florence2Run",
-      "pos": [
-        420,
-        1400
-      ],
-      "size": [
-        420,
-        220
-      ],
-      "flags": {},
-      "order": 27,
+      "order": 28,
       "mode": 0,
       "inputs": [
         {
           "name": "image",
           "type": "IMAGE",
-          "link": 33
+          "link": 34
         },
         {
-          "name": "florence2_model",
-          "type": "FL2MODEL",
-          "link": 32
+          "name": "model",
+          "type": "MODEL",
+          "link": 19
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 20
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 22
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 35
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 36
+        },
+        {
+          "name": "bbox_detector",
+          "type": "BBOX_DETECTOR",
+          "link": 37
         }
       ],
       "outputs": [
         {
           "name": "image",
           "type": "IMAGE",
-          "links": [],
+          "links": [
+            29
+          ],
           "slot_index": 0
         },
         {
-          "name": "mask",
-          "type": "MASK",
-          "links": [
-            24
-          ],
+          "name": "cropped_refined",
+          "type": "IMAGE",
+          "links": [],
           "slot_index": 1
         },
         {
-          "name": "caption",
-          "type": "STRING",
+          "name": "cropped_enhanced_alpha",
+          "type": "IMAGE",
           "links": [],
           "slot_index": 2
         },
         {
-          "name": "data",
-          "type": "JSON",
+          "name": "mask",
+          "type": "MASK",
           "links": [],
           "slot_index": 3
+        },
+        {
+          "name": "detailer_hook",
+          "type": "DETAILER_HOOK",
+          "links": [],
+          "slot_index": 4
+        },
+        {
+          "name": "cnet_images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 5
         }
       ],
       "properties": {
-        "Node name for S&R": "Florence2Run"
+        "Node name for S&R": "FaceDetailer"
       },
       "widgets_values": [
-        "referring_expression_segmentation",
-        "the main subject",
+        768,
+        42,
+        "fixed",
+        20,
+        7.0,
+        "dpmpp_2m",
+        "karras",
+        0.4,
+        5,
         true,
-        ""
+        true,
+        0.5,
+        10,
+        3.0,
+        "center-1",
+        0,
+        0.93,
+        0,
+        0.7,
+        "False",
+        10,
+        false,
+        false,
+        "",
+        1,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 29,
+      "type": "CLIPTextEncode",
+      "pos": [
+        840,
+        1200
+      ],
+      "size": [
+        480,
+        140
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            35
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "detailed face, natural skin texture, photorealistic, sharp focus"
+      ]
+    },
+    {
+      "id": 30,
+      "type": "CLIPTextEncode",
+      "pos": [
+        840,
+        1400
+      ],
+      "size": [
+        480,
+        100
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            36
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "blurry, deformed, low quality"
+      ]
+    },
+    {
+      "id": 31,
+      "type": "UltralyticsBBoxDetectorProvider",
+      "pos": [
+        2100,
+        600
+      ],
+      "size": [
+        340,
+        100
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": [
+            37
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UltralyticsBBoxDetectorProvider"
+      },
+      "widgets_values": [
+        "bbox/face_yolov8m.pt"
       ]
     }
   ],
@@ -1196,94 +1105,6 @@
       "LATENT"
     ],
     [
-      18,
-      15,
-      0,
-      18,
-      0,
-      "IMAGE"
-    ],
-    [
-      19,
-      16,
-      0,
-      21,
-      0,
-      "MODEL"
-    ],
-    [
-      20,
-      16,
-      1,
-      19,
-      0,
-      "CLIP"
-    ],
-    [
-      21,
-      16,
-      1,
-      20,
-      0,
-      "CLIP"
-    ],
-    [
-      22,
-      16,
-      2,
-      18,
-      1,
-      "VAE"
-    ],
-    [
-      23,
-      16,
-      2,
-      22,
-      1,
-      "VAE"
-    ],
-    [
-      25,
-      18,
-      0,
-      21,
-      3,
-      "LATENT"
-    ],
-    [
-      26,
-      19,
-      0,
-      21,
-      1,
-      "CONDITIONING"
-    ],
-    [
-      27,
-      20,
-      0,
-      21,
-      2,
-      "CONDITIONING"
-    ],
-    [
-      28,
-      21,
-      0,
-      22,
-      0,
-      "LATENT"
-    ],
-    [
-      29,
-      22,
-      0,
-      23,
-      0,
-      "IMAGE"
-    ],
-    [
       15,
       24,
       0,
@@ -1308,26 +1129,74 @@
       "IMAGE"
     ],
     [
-      24,
-      27,
-      1,
-      18,
-      2,
-      "MASK"
-    ],
-    [
-      32,
-      26,
-      0,
-      27,
-      1,
-      "FL2MODEL"
-    ],
-    [
-      33,
+      34,
       15,
       0,
-      27,
+      28,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      16,
+      0,
+      28,
+      1,
+      "MODEL"
+    ],
+    [
+      38,
+      16,
+      1,
+      29,
+      0,
+      "CLIP"
+    ],
+    [
+      39,
+      16,
+      1,
+      30,
+      0,
+      "CLIP"
+    ],
+    [
+      22,
+      16,
+      2,
+      28,
+      3,
+      "VAE"
+    ],
+    [
+      35,
+      29,
+      0,
+      28,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      36,
+      30,
+      0,
+      28,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      37,
+      31,
+      0,
+      28,
+      6,
+      "BBOX_DETECTOR"
+    ],
+    [
+      29,
+      28,
+      0,
+      23,
       0,
       "IMAGE"
     ]
