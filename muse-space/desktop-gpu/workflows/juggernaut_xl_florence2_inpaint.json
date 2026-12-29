@@ -218,7 +218,9 @@
       "extend_down_factor": 1.0,
       "mask_fill_holes": true,
       "mask_hipass_filter": 0.1,
-      "output_resize_to_target_size": true
+      "output_resize_to_target_size": true,
+      "output_padding": "32",
+      "mask_invert": false
     }
   },
   "21": {
