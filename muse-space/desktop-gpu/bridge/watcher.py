@@ -28,6 +28,7 @@ WORKFLOWS = {
     "kontext-subject-scene": "kontext-subject-scene-facedetailer.json",
     "juggernaut-inpaint": "juggernaut_xl_inpaint_facedetailer.json",
     "juggernaut-txt2img": "juggernaut_xl_facedetailer.json",
+    "juggernaut-florence-inpaint": "juggernaut_xl_florence2_inpaint.json",
 }
 
 LOG_PATH = ROOT / "bridge.log"
@@ -128,6 +129,7 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
         "MASK_IMAGE": mask_name,
         "INPUT_IMAGE_2": input2_name,
         "PROMPT": job.get("prompt", ""),
+        "MASK_PROMPT": job.get("mask_prompt", "the main subject"),
         "NEGATIVE_PROMPT": job.get("negative_prompt", "blurry, distorted, watermark"),
         "SEED": int(job.get("seed", 42)),
         "STRENGTH": float(job.get("strength", 0.85)),
