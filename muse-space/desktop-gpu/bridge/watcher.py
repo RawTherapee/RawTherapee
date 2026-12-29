@@ -21,7 +21,8 @@ Job JSON (place in inbox/, with input/mask files beside it):
                                        // Florence, entire image = white mask
   "controlnet": "depth"|"canny"|"openpose"|"off", // Florence only; structure lock
   "controlnet_strength": 0.6,
-  "detail_passes": 2                   // FaceDetailer passes 0|1|2
+  "detail_passes": 2                   // FaceDetailer 0|1|2; default 1 when
+                                       // full_mask or controlnet on, else 2
 }
 
 Result: outbox/<output> + outbox/<id>.status.json
@@ -146,6 +147,32 @@ def resolve_crop(job):
         return False
     return job.get("scenario") == "juggernaut-florence-inpaint"
 
+def resolve_cap(job, crop):
+    """Input long-edge cap. Juggernaut full-mask samples whole frame with
+    SDXL+ControlNet on 8GB: cap 832 (was 1024, VAE OOM/thrash). SD1.5
+    full-mask 1024. Florence crop 2048 (stitch restores), no-crop 1536,
+    other scenarios 1280."""
+    if job.get("scenario") not in FLORENCE_SCENARIOS:
+        return 1280
+    if job.get("full_mask"):
+        return 832 if job["scenario"] == "juggernaut-florence-inpaint" else 1024
+    return 2048 if crop else 1536
+
+def resolve_detail_passes(job):
+    """Default 1 FaceDetailer pass when full-mask or ControlNet on (each
+    pass reloads detector+checkpoint, big VRAM/time on 8GB), else 2.
+    Explicit job field wins."""
+    if "detail_passes" in job:
+        return int(job["detail_passes"])
+    if job.get("full_mask") or job.get("controlnet", "off") != "off":
+        return 1
+    return 2
+
+def resolve_steps(job):
+    """Default 20 steps (Juggernaut template was 35; 20 dpmpp_2m/karras
+    is the speed/quality sweet spot on 8GB). Explicit wins."""
+    return int(job.get("steps", 20))
+
 def _image_size(path):
     """(width, height) via PIL if present, else PNG/JPEG header parse."""
     try:
@@ -265,7 +292,7 @@ CONTROLNET_MODELS = {
     ("juggernaut-florence-inpaint", "canny"): "controlnet-canny-sdxl.safetensors",
     ("juggernaut-florence-inpaint", "openpose"): "controlnet-openpose-sdxl.safetensors",
 }
-def apply_controlnet(workflow, mode, scenario, strength=0.6):
+def apply_controlnet(workflow, mode, scenario, strength=0.6, resolution=1024, end_percent=0.7):
     """Inject ControlNet (nodes 40-42) into main KSampler conditioning.
     Preprocessor (controlnet_aux) reads the same pixels the encoder gets
     (crop when crop on, full frame when off), so structure matches the
@@ -278,23 +305,23 @@ def apply_controlnet(workflow, mode, scenario, strength=0.6):
         raise ValueError(f"controlnet only for {sorted(FLORENCE_SCENARIOS)}, not {scenario!r}")
     ks = next(n for n in workflow.values() if isinstance(n, dict) and n.get("class_type") == "KSampler")
     enc = next(n for n in workflow.values() if isinstance(n, dict)
-               and n.get("class_type") in ("VAEEncodeForInpaint", "VAEEncode"))
+               and n.get("class_type") in ("VAEEncodeForInpaint", "VAEEncode", "VAEEncodeTiled"))
     image = enc["inputs"]["pixels"]
     if mode == "depth":
         pre = {"class_type": "DepthAnythingV2Preprocessor",
                "inputs": {"image": image, "ckpt_name": "depth_anything_v2_vitl.pth",
-                          "resolution": 1024}}
+                          "resolution": resolution}}
     elif mode == "openpose":
         pre = {"class_type": "DWPreprocessor",
                "inputs": {"image": image, "detect_hand": "enable",
                           "detect_body": "enable", "detect_face": "enable",
-                          "resolution": 1024, "bbox_detector": "yolox_l.onnx",
+                          "resolution": resolution, "bbox_detector": "yolox_l.onnx",
                           "pose_estimator": "dw-ll_ucoco_384_bs5.torchscript.pt",
                           "scale_stick_for_xinsr_cn": "disable"}}
     else:
         pre = {"class_type": "CannyEdgePreprocessor",
                "inputs": {"image": image, "low_threshold": 100,
-                          "high_threshold": 200, "resolution": 1024}}
+                          "high_threshold": 200, "resolution": resolution}}
     workflow["40"] = {"class_type": "ControlNetLoader",
                       "inputs": {"control_net_name": CONTROLNET_MODELS[(scenario, mode)]}}
     workflow["41"] = pre
@@ -303,7 +330,7 @@ def apply_controlnet(workflow, mode, scenario, strength=0.6):
                                  "negative": ks["inputs"]["negative"],
                                  "control_net": ["40", 0], "image": ["41", 0],
                                  "vae": ["1", 2], "strength": float(strength),
-                                 "start_percent": 0.0, "end_percent": 0.8}}
+                                 "start_percent": 0.0, "end_percent": float(end_percent)}}
     ks["inputs"]["positive"] = ["42", 0]; ks["inputs"]["negative"] = ["42", 1]
     return workflow
 
@@ -340,10 +367,7 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
     # VRAM/time (still ~2-4MB PNG). Other scenarios keep 1280 cap
     # (full-res SDXL/Kontext thrashes 8GB VRAM). Solid/blank images
     # compress far smaller regardless of resolution.
-    if job["scenario"] in FLORENCE_SCENARIOS:
-        cap = 1024 if full_mask else (2048 if crop else 1536)
-    else:
-        cap = 1280
+    cap = resolve_cap(job, crop)
     input_name = upload_image(base, inbox / job["input"], unique_prefix=job["id"] + "-" + uuid.uuid4().hex[:8] + "-", cap=cap)
     input2_name = upload_image(base, (inbox / job["input2"]) if not pathlib.Path(job["input2"]).is_absolute() else pathlib.Path(job["input2"]), unique_prefix=job["id"] + "-2-", cap=cap) if job.get("input2") else input_name
     mask_name = upload_image(base, inbox / job["mask"], unique_prefix=job["id"] + "-mask-", cap=cap) if job.get("mask") else input_name
@@ -356,7 +380,7 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
         "NEGATIVE_PROMPT": job.get("negative_prompt", "blurry, distorted, watermark"),
         "SEED": int(job.get("seed", 42)),
         "STRENGTH": float(job.get("strength", 0.85)),
-        "STEPS": int(job.get("steps", 20)),
+        "STEPS": resolve_steps(job),
         "OUTPUT_PREFIX": job["id"],
     }
     workflow = patch_by_class(substitute(template, values), values)
@@ -397,11 +421,16 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
             mask_path.unlink(missing_ok=True)
         workflow = apply_full_mask(workflow, full_mask_name)
     controlnet = job.get("controlnet", "off")
+    # Juggernaut full-mask+ControlNet is the VRAM worst case (SDXL 4.9GB
+    # + ControlNet 2.4GB staged): preprocessor at 512, strength default
+    # 0.5, end 0.7 so late steps run ControlNet-free.
+    cn_res = 512 if (full_mask and job["scenario"] == "juggernaut-florence-inpaint") else 1024
+    cn_strength = job.get("controlnet_strength", 0.5 if cn_res == 512 else 0.6)
     workflow = apply_controlnet(workflow, controlnet, job["scenario"],
-                                job.get("controlnet_strength", 0.6))
-    detail_passes = int(job.get("detail_passes", 2))
+                                cn_strength, resolution=cn_res)
+    detail_passes = resolve_detail_passes(job)
     workflow = apply_detail_passes(workflow, detail_passes)
-    log(f"crop={'on' if crop else 'off'} full_mask={'on' if full_mask else 'off'} controlnet={controlnet} detail_passes={detail_passes} cap={cap} for {job['id']} [{job['scenario']}]")
+    log(f"crop={'on' if crop else 'off'} full_mask={'on' if full_mask else 'off'} controlnet={controlnet} detail_passes={detail_passes} cap={cap} steps={resolve_steps(job)} for {job['id']} [{job['scenario']}]")
     resp = http_json(base + "/prompt",
                      {"prompt": workflow, "client_id": "rt-bridge"})
     prompt_id = resp["prompt_id"]
@@ -599,7 +628,7 @@ def selftest():
         save = [n for n in off.values() if n.get("class_type") == "SaveImage"][0]
         assert off[str(save["inputs"]["images"][0])]["class_type"] == "FaceDetailer", scen
         face=[n for n in off.values() if n.get("class_type")=="FaceDetailer"][0]
-        assert off[str(face["inputs"]["image"][0])]["class_type"]=="VAEDecode", scen
+        assert off[str(face["inputs"]["image"][0])]["class_type"]=="VAEDecodeTiled", scen
         on = apply_crop_switch(json.loads(json.dumps(tpl)), True)
         assert any(n.get("class_type") == "InpaintCropImproved" for n in on.values()), scen
         # full-mask: Florence gone, mask consumers on node 99, refs valid
@@ -631,6 +660,23 @@ def selftest():
             assert sum(1 for n in dp.values() if isinstance(n, dict) and n.get("class_type") == "FaceDetailer") == faces, (scen, passes)
             drefs = [v for n in dp.values() if isinstance(n, dict) for v in n.get("inputs", {}).values() if isinstance(v, list)]
             assert all(str(r[0]) in dp for r in drefs), (scen, passes)
+    # speed/VRAM defaults
+    assert resolve_cap({"scenario": "juggernaut-florence-inpaint", "full_mask": True}, False) == 832
+    assert resolve_cap({"scenario": "sd15-florence-inpaint", "full_mask": True}, False) == 1024
+    assert resolve_cap({"scenario": "juggernaut-florence-inpaint"}, True) == 2048
+    assert resolve_detail_passes({"full_mask": True}) == 1
+    assert resolve_detail_passes({"controlnet": "openpose"}) == 1
+    assert resolve_detail_passes({}) == 2
+    assert resolve_detail_passes({"full_mask": True, "detail_passes": 2}) == 2
+    assert resolve_steps({}) == 20 and resolve_steps({"steps": 35}) == 35
+    for scen in FLORENCE_SCENARIOS:
+        tpl = json.loads((ROOT / "workflows" / WORKFLOWS[scen]).read_text())
+        types = [n.get("class_type") for n in tpl.values() if isinstance(n, dict)]
+        assert "VAEDecodeTiled" in types and "VAEDecode" not in types, scen
+        cn = apply_controlnet(apply_crop_switch(json.loads(json.dumps(tpl)), False),
+                              "openpose", scen, 0.5, resolution=512)
+        assert cn["41"]["inputs"]["resolution"] == 512
+        assert cn["42"]["inputs"]["end_percent"] == 0.7 and cn["42"]["inputs"]["strength"] == 0.5
     server.shutdown()
     # white full-mask file: PNG, sized to capped input
     with tempfile.TemporaryDirectory() as td:

@@ -79,3 +79,10 @@ injects nodes 40 ControlNetLoader / 41 preprocessor
 42 ControlNetApplyAdvanced into main KSampler conditioning only
 (strength default 0.6, end_percent 0.8); canvas equivalent: add those
 three nodes manually. Models in models/controlnet (see main README).
+
+Speed/VRAM (2026-12-29): VAEDecodeTiled both Florence workflows,
+VAEEncodeTiled Juggernaut (tile512/overlap64), Juggernaut KSampler
+steps 20; UI pairs synced. Watcher defaults: full-mask cap Juggernaut
+832 / SD1.5 1024, detail-passes 1 with full-mask/ControlNet else 2,
+ControlNet end_percent 0.7, Juggernaut full-mask preprocessor 512 +
+strength 0.5.

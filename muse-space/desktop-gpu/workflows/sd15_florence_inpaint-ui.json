@@ -391,7 +391,7 @@
     },
     {
       "id": 6,
-      "type": "VAEDecode",
+      "type": "VAEDecodeTiled",
       "pos": [
         40,
         680
@@ -428,7 +428,12 @@
       "properties": {
         "Node name for S&R": "VAEDecode"
       },
-      "widgets_values": []
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
     },
     {
       "id": 9,

@@ -239,3 +239,20 @@ Preview: Settings -> Live preview method -> taesd, restart. SDXL/Juggernaut flow
 - SDXL openpose: https://huggingface.co/ll00292007/Controlnet-sdxl-1.0/resolve/main/controlnet-openpose-sdxl.safetensors -> `ComfyUI\models\controlnet\controlnet-openpose-sdxl.safetensors`
 - SD1.5 openpose: https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_openpose.pth -> `ComfyUI\models\controlnet\`
 - SDXL depth: https://huggingface.co/diffusers/controlnet-depth-sdxl-1.0/resolve/main/diffusion_pytorch_model.fp16.safetensors -> save as `ComfyUI\models\controlnet\controlnet-depth-sdxl.safetensors`
+
+## Juggernaut full-mask speed/VRAM (8GB)
+- Full-mask cap: Juggernaut **832** long edge (SD1.5 1024); was 1024,
+  VAE encode OOM -> tiled retry + SDXL/ControlNet thrash.
+- Steps default **20** (template was 35). `--steps N` overrides.
+- `--detail-passes` default **1** with `--full-mask` or `--controlnet`
+  (else 2); each FaceDetailer pass reloads detector+checkpoint.
+- Tiled VAE: VAEDecodeTiled both workflows, VAEEncodeTiled Juggernaut
+  (tile512 overlap64, core nodes); SD1.5 VAEEncodeForInpaint has no
+  tiled variant, kept.
+- ControlNet Juggernaut full-mask: preprocessor resolution 512,
+  strength default 0.5, end_percent 0.7 (late steps ControlNet-free).
+- Unload hints: before a Juggernaut full-mask+ControlNet run, free
+  VRAM — ComfyUI Manager "Unload Models" / restart ComfyUI, close
+  other GPU apps; avoid running Kontext (GGUF) right before without
+  unloading. If still OOM: `--detail-passes 0`, `--steps 15`, or
+  drop ControlNet. Watcher log line shows cap/steps/detail per job.

@@ -230,7 +230,7 @@
       "widgets_values": [
         43,
         "fixed",
-        35,
+        20,
         5.0,
         "dpmpp_2m",
         "karras",
@@ -239,7 +239,7 @@
     },
     {
       "id": 6,
-      "type": "VAEDecode",
+      "type": "VAEDecodeTiled",
       "pos": [
         400,
         360
@@ -276,7 +276,12 @@
       "properties": {
         "Node name for S&R": "VAEDecode"
       },
-      "widgets_values": []
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
     },
     {
       "id": 9,
@@ -536,7 +541,7 @@
     },
     {
       "id": 11,
-      "type": "VAEEncode",
+      "type": "VAEEncodeTiled",
       "pos": [
         1120,
         680
@@ -573,7 +578,12 @@
       "properties": {
         "Node name for S&R": "VAEEncode"
       },
-      "widgets_values": []
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
     },
     {
       "id": 22,
