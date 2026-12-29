@@ -182,3 +182,4 @@ After replacing, re-export API workflows from ComfyUI (LoRA loader node for Kont
 
 | taesdxl_decoder.safetensors | https://huggingface.co/UmeAiRT/ComfyUI-Auto-Installer-Assets/resolve/e54f2c7305d7335c47f54e84927765f4fb21ecce/models/vae_approx/taesdxl_decoder.safetensors | `ComfyUI\models\vae_approx\taesdxl_decoder.safetensors` |
 Preview: Settings -> Live preview method -> taesd, restart. SDXL/Juggernaut flows; Flux needs taef1_decoder.
+- ComfyUI-Inpaint-CropAndStitch: https://github.com/lquesada/ComfyUI-Inpaint-CropAndStitch (Manager install, Florence inpaint crop/stitch)

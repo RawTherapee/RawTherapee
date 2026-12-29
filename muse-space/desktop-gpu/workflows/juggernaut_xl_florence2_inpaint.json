@@ -35,16 +35,16 @@
     "class_type": "VAEEncodeForInpaint",
     "inputs": {
       "pixels": [
-        "10",
-        0
+        "20",
+        1
       ],
       "vae": [
         "1",
         2
       ],
       "mask": [
-        "13",
-        1
+        "20",
+        2
       ],
       "grow_mask_by": 32
     }
@@ -99,7 +99,7 @@
     "class_type": "FaceDetailer",
     "inputs": {
       "image": [
-        "6",
+        "21",
         0
       ],
       "model": [
@@ -184,6 +184,37 @@
       "text_input": "{{MASK_PROMPT}}",
       "task": "referring_expression_segmentation",
       "fill_mask": true
+    }
+  },
+  "20": {
+    "class_type": "InpaintCropImproved",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "mask": [
+        "13",
+        1
+      ],
+      "output_target_width": 1024,
+      "output_target_height": 1024,
+      "context_from_mask_extend_factor": 1.4,
+      "mask_expand_pixels": 16,
+      "mask_blend_pixels": 32
+    }
+  },
+  "21": {
+    "class_type": "InpaintStitchImproved",
+    "inputs": {
+      "stitcher": [
+        "20",
+        0
+      ],
+      "inpainted_image": [
+        "6",
+        0
+      ]
     }
   }
 }
