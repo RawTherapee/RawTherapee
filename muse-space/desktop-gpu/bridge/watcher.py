@@ -25,16 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = {
-    "flux-kontext": "flux-kontext-gguf.json",
-    "flux-kontext-q6": "flux-kontext-gguf_K6.json",
-    "flux-kontext-q4": "flux-kontext-gguf_K4.json",
-    "flux-kontext-q6-lora": "flux-kontext-lora-K6.json",
-    "kontext-lora-inpaint": "kontext-lora-juggernaut-inpaint.json",
-    "kontext-lora-facedetailer": "kontext-lora-facedetailer-single.json",
-    "kontext-lora-facedetailer-juggernaut": "kontext-lora-facedetailer-juggernaut.json",
     "kontext-subject-scene": "kontext-subject-scene-facedetailer.json",
-    "sdxl-inpaint": "sdxl-inpaint.json",
-    "lama-removal": "lama-removal.json",
 }
 
 LOG_PATH = ROOT / "bridge.log"
@@ -142,6 +133,18 @@ def run_comfy_job(base, job, inbox: Path, outbox: Path, timeout_s=1800):
         "OUTPUT_PREFIX": job["id"],
     }
     workflow = patch_by_class(substitute(template, values), values)
+    if not job.get("input2"):
+        # bypass ImageStitch + second LoadImage: feed first image directly
+        for nid, node in list(workflow.items()):
+            if isinstance(node, dict) and node.get("class_type") == "ImageStitch":
+                src = node["inputs"]["image1"]
+                for n2 in workflow.values():
+                    if isinstance(n2, dict):
+                        for k, v in n2.get("inputs", {}).items():
+                            if v == [nid, 0]: n2["inputs"][k] = src
+                del workflow[nid]
+            elif isinstance(node, dict) and node.get("class_type") == "LoadImage" and node["inputs"].get("image") == values["INPUT_IMAGE_2"]:
+                del workflow[nid]
     resp = http_json(base + "/prompt",
                      {"prompt": workflow, "client_id": "rt-bridge"})
     prompt_id = resp["prompt_id"]
@@ -302,7 +305,7 @@ def selftest():
         inbox.mkdir(); outbox.mkdir()
         (inbox / "photo.png").write_bytes(png)
         (inbox / "job1.json").write_text(json.dumps({
-            "id": "selftest-001", "scenario": "sdxl-inpaint",
+            "id": "selftest-001", "scenario": "kontext-subject-scene",
             "input": "photo.png", "prompt": "empty table",
             "seed": 7, "strength": 0.8}))
         (inbox / "bad.json").write_text(json.dumps({
