@@ -128,6 +128,10 @@
       "image1": [
         "190",
         0
+      ],
+      "image2": [
+        "191",
+        0
       ]
     },
     "class_type": "ImageStitch",
@@ -160,7 +164,7 @@
       "scheduler": "simple",
       "denoise": 1,
       "model": [
-        "192:194",
+        "192:198",
         0
       ],
       "positive": [
@@ -216,6 +220,20 @@
     "class_type": "DualCLIPLoaderGGUF",
     "_meta": {
       "title": "DualCLIPLoader (GGUF)"
+    }
+  },
+  "192:198": {
+    "inputs": {
+      "lora_name": "nsfw_flux_lora_v1.safetensors",
+      "strength_model": 0.6,
+      "model": [
+        "192:194",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load LoRA"
     }
   }
 }

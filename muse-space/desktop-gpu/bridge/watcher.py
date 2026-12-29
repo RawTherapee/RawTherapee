@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = {
+    "flux-kontext-q6": "flux-kontext-gguf_K6.json",
     "kontext-subject-scene": "kontext-subject-scene-facedetailer.json",
     "juggernaut-inpaint": "juggernaut_xl_inpaint_facedetailer.json",
     "juggernaut-txt2img": "juggernaut_xl_facedetailer.json",
