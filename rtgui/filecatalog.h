@@ -157,6 +157,7 @@ private:
     ExportPanel* exportPanel;
 
     std::size_t previewsToLoad;
+    bool        loadingPreviews;    ///< Used by _refreshProgressBar to choose how to format status
 
     std::vector<Glib::ustring> fileNameList;                ///< Currently managed files.
     std::vector<std::pair<FileCClock::time_point,Glib::ustring>> pendingFiles; ///< Files that have been created but are not yet managed.

@@ -160,6 +160,7 @@ FileCatalog::FileCatalog (CoarsePanel* cp, ToolBar* tb, FilePanel* filepanel) :
     filterPanel(nullptr),
     exportPanel(nullptr),
     previewsToLoad(0),
+    loadingPreviews(false),
     modifierKey(0),
     coarsePanel(cp),
     toolBar(tb)
@@ -716,6 +717,7 @@ void FileCatalog::dirSelected (const Glib::ustring& dirname, const Glib::ustring
 
         closeDir();
         previewsToLoad = 0;
+        loadingPreviews = false;
 
         // if openfile exists, we have to open it first (it is a command line argument)
         if (!openfile.empty()) {
@@ -736,12 +738,6 @@ void FileCatalog::dirSelected (const Glib::ustring& dirname, const Glib::ustring
         }
 
         _refreshProgressBar ();
-
-        if (previewsToLoad == 0) {
-            filepanel->loadingThumbs(M("PROGRESSBAR_NOIMAGES"), 0);
-        } else {
-            filepanel->loadingThumbs(M("PROGRESSBAR_LOADINGTHUMBS"), 0);
-        }
 
         if (App::get().options().newFileDelayTime > 0) {
             if (!timerEventSource.connected()) {
@@ -844,18 +840,23 @@ void FileCatalog::_refreshProgressBar ()
             nb->set_tab_label(*filepanel, *grid);
         }
     }
-    if (!previewsToLoad) {
+    if (!loadingPreviews) {
         progressImage->set_from_icon_name("folder-closed", Gtk::ICON_SIZE_LARGE_TOOLBAR);
         const auto filteredCount = min(fileBrowser->getNumFiltered(), previewsLoaded);
         progressLabel->set_text(M("MAIN_FRAME_FILEBROWSER") +
                                 (filteredCount != previewsLoaded ? " [" + Glib::ustring::format(filteredCount) + "/" : " [")
                                 + Glib::ustring::format(previewsLoaded) + "]");
+        if (!previewsLoaded) {
+            filepanel->loadingThumbs(M("PROGRESSBAR_NOIMAGES"), 0);
+        } else {
+            filepanel->loadingThumbs(M("PROGRESSBAR_READY"), 0);
+        }
     } else {
         progressImage->set_from_icon_name("magnifier", Gtk::ICON_SIZE_LARGE_TOOLBAR);
         progressLabel->set_text(M("MAIN_FRAME_FILEBROWSER") + " ["
                                 + Glib::ustring::format(previewsLoaded) + " ("
                                 + Glib::ustring::format(previewsToLoad) + ")]" );
-        filepanel->loadingThumbs("", (double)previewsLoaded / (previewsLoaded + previewsToLoad));
+        filepanel->loadingThumbs(M("PROGRESSBAR_LOADINGTHUMBS"), (double)previewsLoaded / (previewsLoaded + previewsToLoad));
     }
 }
 
@@ -975,9 +976,8 @@ void FileCatalog::previewsFinishedUI(int dir_id)
     // restart anything that might have been loaded low quality
     fileBrowser->refreshQuickThumbImages();
     fileBrowser->applyFilter(getFilter());  // refresh total image count
+    loadingPreviews = false;
     _refreshProgressBar();
-
-    filepanel->loadingThumbs(M("PROGRESSBAR_READY"), 0);
 
     if (!imageToSelect_fname.empty()) {
         fileBrowser->selectImage(imageToSelect_fname);
@@ -2118,7 +2118,6 @@ bool FileCatalog::timerEvents()
         }
     }
     if (fileAdded) {
-        filepanel->loadingThumbs(M("PROGRESSBAR_LOADINGTHUMBS"), 0);
         _refreshProgressBar();
     }
 
@@ -2131,6 +2130,7 @@ void FileCatalog::addFile (const Glib::ustring& fName)
         fileNameList.push_back(fName);
         previewLoader->add(selectedDirectoryId, fName, this);
         previewsToLoad++;
+        loadingPreviews = true;
     }
 }
 
