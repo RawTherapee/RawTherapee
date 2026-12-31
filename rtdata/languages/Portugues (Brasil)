@@ -1,5 +1,6 @@
 #001 2018-07-25 Digitalpix58
 #002 2019-03-12 Xendez
+#003 2026-12-31 Overwind
 #100
 #101 @LANGUAGE_DISPLAY_NAME=Português brasileiro
 
@@ -204,7 +205,7 @@ FILEBROWSER_SHOWRANK4HINT;Mostrar imagens classificadas com 4 estrelas.\nAtalho:
 FILEBROWSER_SHOWRANK5HINT;Mostrar imagens classificadas com 5 estrelas.\nAtalho: <b>Shift-5</b>
 FILEBROWSER_SHOWRECENTLYSAVEDHINT;Mostrar imagens salvas.\nAtalho: <b>Alt-7</b>
 FILEBROWSER_SHOWRECENTLYSAVEDNOTHINT;Mostrar imagens não salvas.\nAtalho: <b>Alt-6</b>
-FILEBROWSER_SHOWRECURSIVE;Mostrar imagens das subpastas recursivamente.
+FILEBROWSER_SHOWRECURSIVE;Mostrar recursivamente as imagens nas subpastas.
 FILEBROWSER_SHOWTRASHHINT;Mostrar conteúdo da lixeira.\nAtalho: <b>Ctrl-t</b>
 FILEBROWSER_SHOWUNCOLORHINT;Mostrar imagens sem etiqueta colorida.\nAtalho: <b>Alt-0</b>
 FILEBROWSER_SHOWUNRANKHINT;Mostrar imagens sem classificação.\nAtalho: <b>Shift-0</b>
@@ -255,7 +256,7 @@ GIMP_PLUGIN_INFO;Bem-vindo ao plugin RawTherapee do GIMP!\nDepois de terminar de
 HISTOGRAM_TOOLTIP_B;Mostrar/Ocultar histograma azul.
 HISTOGRAM_TOOLTIP_BAR;Mostrar/ocultar barra do indicador RGB.\nClique com o botão direito do mouse na visualização da imagem para congelar/descongelar.
 HISTOGRAM_TOOLTIP_CHRO;Mostrar/Ocultar histograma de cromaticidade.
-HISTOGRAM_TOOLTIP_CROSSHAIR;Mostrar/Ocultar a mira indicadora.
+HISTOGRAM_TOOLTIP_CROSSHAIR;Mostrar/Ocultar a mira do gráfico.
 HISTOGRAM_TOOLTIP_G;Mostrar/Ocultar histograma verde.
 HISTOGRAM_TOOLTIP_L;Mostrar/Ocultar histograma de luminância CIELab.
 HISTOGRAM_TOOLTIP_MODE;Alternar entre o modo de escala linear, log-linear e log-log para o histograma.
@@ -757,7 +758,7 @@ HISTORY_MSG_509;Local - Método de qualidade do ponto
 HISTORY_MSG_510;Local - TG - Valor da transição
 HISTORY_MSG_511;Local - SD - Limite do escopo ΔE
 HISTORY_MSG_512;Local - SD - Decaimento ΔE
-HISTORY_MSG_513;Local - Ponto - Exclusão - Escopo
+HISTORY_MSG_513;Local - Escopo de exclusão
 HISTORY_MSG_514;Local - Estrutura do ponto
 HISTORY_MSG_515;Edição Seletiva
 HISTORY_MSG_516;Local - Cor e luz
@@ -771,16 +772,16 @@ HISTORY_MSG_523;Local - Curva LL
 HISTORY_MSG_524;Local - Curva CC
 HISTORY_MSG_525;Local - Curva LH
 HISTORY_MSG_526;Local - Curva H
-HISTORY_MSG_527;Local - Cor inverso
+HISTORY_MSG_527;Local - Inversão da cor
 HISTORY_MSG_528;Local - Exposição
-HISTORY_MSG_529;Local - Exp Compensação
+HISTORY_MSG_529;Local - Compensação da exposição
 HISTORY_MSG_530;Local - Exp Compr. realces
-HISTORY_MSG_531;Local - Exp Limite compr. realces
-HISTORY_MSG_532;Local - Exp preto
+HISTORY_MSG_531;Local - Limite da compressão de realces (Exp.)
+HISTORY_MSG_532;Local - Nível de preto (Exp.)
 HISTORY_MSG_533;Local - Exp Compr. sombras
 HISTORY_MSG_534;Local - Quente Frio
 HISTORY_MSG_535;Local - Exp Escopo
-HISTORY_MSG_536;Local - Exp Curva de contraste
+HISTORY_MSG_536;Local - Curva de contraste da exposição
 HISTORY_MSG_537;Local - Vibração
 HISTORY_MSG_538;Local - Vib Saturados
 HISTORY_MSG_539;Local - Vib Pastéis
@@ -799,140 +800,140 @@ HISTORY_MSG_551;Local - Desfoque só da luminância
 HISTORY_MSG_552;Local - Mapeamento de tom
 HISTORY_MSG_553;Local - TM Intensidade da compressão
 HISTORY_MSG_554;Local - TM Gama
-HISTORY_MSG_555;Local - TM Parada nas bordas
+HISTORY_MSG_555;Local - TM - Preservação de bordas
 HISTORY_MSG_556;Local - TM Escala
 HISTORY_MSG_557;Local - TM Reponderação
 HISTORY_MSG_558;Local - TM Escopo
 HISTORY_MSG_559;Local - Retinex
-HISTORY_MSG_560;Local - Retinex Método
-HISTORY_MSG_561;Local - Retinex Intensidade
-HISTORY_MSG_562;Local - Retinex Croma
-HISTORY_MSG_563;Local - Retinex Raio
-HISTORY_MSG_564;Local - Retinex Contraste
+HISTORY_MSG_560;Local - Método Retinex
+HISTORY_MSG_561;Local - Intensidade do Retinex
+HISTORY_MSG_562;Local - Croma do Retinex
+HISTORY_MSG_563;Local - Raio do Retinex
+HISTORY_MSG_564;Local - Contraste do Retinex
 HISTORY_MSG_565;Local - Escopo
-HISTORY_MSG_566;Local - Retinex Curva de ganho
+HISTORY_MSG_566;Local - Curva de ganho do Retinex
 HISTORY_MSG_567;Local - Retinex Inverso
 HISTORY_MSG_568;Local - Nitidez
-HISTORY_MSG_569;Local - Sh Raio
-HISTORY_MSG_570;Local - Sh Montante
-HISTORY_MSG_571;Local - Sh Atenuação
-HISTORY_MSG_572;Local - Sh Iterações
-HISTORY_MSG_573;Local - Sh Escopo
-HISTORY_MSG_574;Local - Sh Inverso
+HISTORY_MSG_569;Local - Nitidez - Raio
+HISTORY_MSG_570;Local - Nitidez - Montante
+HISTORY_MSG_571;Local - Nitidez - Atenuação
+HISTORY_MSG_572;Local - Nitidez - Iterações
+HISTORY_MSG_573;Local - Nitidez - Escopo
+HISTORY_MSG_574;Local - Nitidez - Inverso
 HISTORY_MSG_575;Local - CBDL
-HISTORY_MSG_576;Local - cbdl mult
+HISTORY_MSG_576;Local - Multiplicador CBDL
 HISTORY_MSG_577;Local - cbdl croma
 HISTORY_MSG_578;Local - cbdl limite
 HISTORY_MSG_579;Local - cbdl escopo
 HISTORY_MSG_580;--não usado--
-HISTORY_MSG_581;Local - Redução de ruído lum f 1
-HISTORY_MSG_582;Local - Redução de ruído lum c
-HISTORY_MSG_583;Local - Redução de ruído lum detalhe
+HISTORY_MSG_581;Local - Redução de ruído de luminância fina 1
+HISTORY_MSG_582;Local - Redução de ruído de luminância grosseira
+HISTORY_MSG_583;Local - Recuperação de detalhes de luminância
 HISTORY_MSG_584;Local - Redução de ruído equalizador branco-preto
-HISTORY_MSG_585;Local - Redução de ruído cro f
-HISTORY_MSG_586;Local - Redução de ruído cro c
-HISTORY_MSG_587;Local - Redução de ruído cro detalhe
+HISTORY_MSG_585;Local - Redução de ruído de croma fino
+HISTORY_MSG_586;Local - Redução de ruído de croma grosseiro
+HISTORY_MSG_587;Local - Recuperação de detalhes de croma
 HISTORY_MSG_588;Local - Redução de ruído equalizador azul-vermelho
 HISTORY_MSG_589;Local - Redução de ruído bilateral
-HISTORY_MSG_590;Local - Redução de ruído escopo
+HISTORY_MSG_590;Local - Escopo da redução de ruído
 HISTORY_MSG_591;Local - Evitar mudança de cor
-HISTORY_MSG_592;Local - Sh Contraste
+HISTORY_MSG_592;Local - Nitidez - Contraste
 HISTORY_MSG_593;Local - Contraste local
-HISTORY_MSG_594;Local - Contraste local raio
-HISTORY_MSG_595;Local - Contraste local montante
-HISTORY_MSG_596;Local - Contraste local escuridão
-HISTORY_MSG_597;Local - Contraste local claridade
-HISTORY_MSG_598;Local - Contraste local escopo
-HISTORY_MSG_599;Local - Retinex remover neblina
-HISTORY_MSG_600;Local - Luz suave ativar
-HISTORY_MSG_601;Local - Luz suave intensidade
-HISTORY_MSG_602;Local - Luz suave escopo
-HISTORY_MSG_603;Local - Sh Raio do desfoque
+HISTORY_MSG_594;Local - Raio do contraste local
+HISTORY_MSG_595;Local - Montante do contraste local
+HISTORY_MSG_596;Local - Escuridão do contraste local
+HISTORY_MSG_597;Local - Claridade do contraste local
+HISTORY_MSG_598;Local - Escopo do contraste local
+HISTORY_MSG_599;Local - Retinex - Remover neblina
+HISTORY_MSG_600;Local - Ativar luz suave
+HISTORY_MSG_601;Local - Intensidade da luz suave
+HISTORY_MSG_602;Local - Escopo da luz suave
+HISTORY_MSG_603;Local - Nitidez - Raio do desfoque
 HISTORY_MSG_605;Local - Escolha da pré-visualização da máscara
 HISTORY_MSG_606;Ponto local selecionado
-HISTORY_MSG_607;Local - Cor Máscara C
-HISTORY_MSG_608;Local - Cor Máscara L
-HISTORY_MSG_609;Local - Exp Máscara C
-HISTORY_MSG_610;Local - Exp Máscara L
-HISTORY_MSG_611;Local - Cor Máscara H
-HISTORY_MSG_612;Local - Cor Estrutura
-HISTORY_MSG_613;Local - Exp Estrutura
-HISTORY_MSG_614;Local - Exp Máscara H
-HISTORY_MSG_615;Local - Mistura cor
-HISTORY_MSG_616;Local - Mistura Exp
-HISTORY_MSG_617;Local - Desfoque Exp
+HISTORY_MSG_607;Local - Máscara de cor C
+HISTORY_MSG_608;Local - Máscara de cor L
+HISTORY_MSG_609;Local - Máscara Exp C
+HISTORY_MSG_610;Local - Máscara Exp L
+HISTORY_MSG_611;Local - Máscara de cor H
+HISTORY_MSG_612;Local - Estrutura da máscara de cor
+HISTORY_MSG_613;Local - Estrutura da máscara Exp
+HISTORY_MSG_614;Local - Máscara Exp H
+HISTORY_MSG_615;Local - Mistura da máscara de cor
+HISTORY_MSG_616;Local - Mistura da máscara Exp
+HISTORY_MSG_617;Local - Desfoque da máscara Exp
 HISTORY_MSG_618;Local - Usar máscara de cor
 HISTORY_MSG_619;Local - Usar máscara Exp
-HISTORY_MSG_620;Local - Desfoque cor
-HISTORY_MSG_621;Local - Exp inverso
-HISTORY_MSG_622;Local - Ponto - Exclusão - Estrutura do ponto
-HISTORY_MSG_623;Local - Exp Compensação de croma
+HISTORY_MSG_620;Local - Desfoque da máscara de cor
+HISTORY_MSG_621;Local - Inverter máscara Exp
+HISTORY_MSG_622;Local - Estrutura do ponto de exclusão
+HISTORY_MSG_623;Local - Compensação de croma Exp
 HISTORY_MSG_624;Local - Grade de correção de cor
 HISTORY_MSG_625;Local - Intensidade da correção de cor
 HISTORY_MSG_626;Local - Método da correção de cor
-HISTORY_MSG_627;Local - Sombras Realces
+HISTORY_MSG_627;Local - Sombras/Realces
 HISTORY_MSG_628;Local - SH Realces
 HISTORY_MSG_629;Local - SH Largura tonal R
 HISTORY_MSG_630;Local - SH Sombras
 HISTORY_MSG_631;Local - SH Largura tonal S
 HISTORY_MSG_632;Local - SH raio
 HISTORY_MSG_633;Local - SH Escopo
-HISTORY_MSG_634;Local - raio cor
-HISTORY_MSG_635;Local - raio Exp
+HISTORY_MSG_634;Local - Raio da máscara de cor
+HISTORY_MSG_635;Local - Raio da máscara Exp
 HISTORY_MSG_636;Local - Ferramenta adicionada
 HISTORY_MSG_637;Local - SH Máscara C
 HISTORY_MSG_638;Local - SH Máscara L
 HISTORY_MSG_639;Local - SH Máscara H
-HISTORY_MSG_640;Local - SH mistura
+HISTORY_MSG_640;Local - SH - Mistura
 HISTORY_MSG_641;Local - Usar máscara SH
 HISTORY_MSG_642;Local - raio SH
 HISTORY_MSG_643;Local - Desfoque SH
-HISTORY_MSG_644;Local - inverso SH
-HISTORY_MSG_645;Local - SD - Balanço claridade-croma
-HISTORY_MSG_646;Local - Exp máscara croma
-HISTORY_MSG_647;Local - Exp máscara gama
-HISTORY_MSG_648;Local - Exp máscara declive
-HISTORY_MSG_649;Local - Exp raio suave
-HISTORY_MSG_650;Local - Cor máscara croma
-HISTORY_MSG_651;Local - Cor máscara gama
-HISTORY_MSG_652;Local - Cor máscara declive
-HISTORY_MSG_653;Local - SH máscara croma
-HISTORY_MSG_654;Local - SH máscara gama
-HISTORY_MSG_655;Local - SH máscara declive
-HISTORY_MSG_656;Local - Cor raio suave
-HISTORY_MSG_657;Local - Retinex Reduzir artefatos
-HISTORY_MSG_658;Local - CBDL raio suave
+HISTORY_MSG_644;Local - Inverter máscara SH
+HISTORY_MSG_645;Local - SD - Balanço entre claridade e croma
+HISTORY_MSG_646;Local - Croma da máscara Exp
+HISTORY_MSG_647;Local - Gama da máscara Exp
+HISTORY_MSG_648;Local - Declive da máscara Exp
+HISTORY_MSG_649;Local - Raio suave da máscara Exp
+HISTORY_MSG_650;Local - Croma da máscara de cor
+HISTORY_MSG_651;Local - Gama da máscara de cor
+HISTORY_MSG_652;Local - Declive da máscara de cor
+HISTORY_MSG_653;Local - Croma da máscara SH
+HISTORY_MSG_654;Local - Gama da máscara SH
+HISTORY_MSG_655;Local - Declive da máscara SH
+HISTORY_MSG_656;Local - Raio suave da máscara de cor
+HISTORY_MSG_657;Local - Retinex - Reduzir artefatos
+HISTORY_MSG_658;Local - CBDL - Raio suave
 HISTORY_MSG_659;Local - TG - Decaimento da transição
-HISTORY_MSG_660;Local - cbdl clareza
-HISTORY_MSG_661;Local - cbdl contraste residual
-HISTORY_MSG_662;Local - Redução de ruído lum f 0
-HISTORY_MSG_663;Local - Redução de ruído lum f 2
+HISTORY_MSG_660;Local - CBDL - Clareza
+HISTORY_MSG_661;Local - CBDL - Contraste residual
+HISTORY_MSG_662;Local - Redução de ruído de luminância fina 0
+HISTORY_MSG_663;Local - Redução de ruído de luminância fina 2
 HISTORY_MSG_664;--não usado--
-HISTORY_MSG_665;Local - cbdl máscara Mistura
-HISTORY_MSG_666;Local - cbdl máscara raio
-HISTORY_MSG_667;Local - cbdl máscara croma
-HISTORY_MSG_668;Local - cbdl máscara gama
-HISTORY_MSG_669;Local - cbdl máscara declive
-HISTORY_MSG_670;Local - cbdl máscara C
-HISTORY_MSG_671;Local - cbdl máscara L
-HISTORY_MSG_672;Local - cbdl máscara CL
-HISTORY_MSG_673;Local - Usar máscara cbdl
+HISTORY_MSG_665;Local - CBDL - Mistura da máscara
+HISTORY_MSG_666;Local - CBDL - Raio da máscara
+HISTORY_MSG_667;Local - CBDL - Croma da máscara
+HISTORY_MSG_668;Local - CBDL - Gama da máscara
+HISTORY_MSG_669;Local - CBDL - Declive da máscara
+HISTORY_MSG_670;Local - CBDL - Máscara C
+HISTORY_MSG_671;Local - CBDL - Máscara L
+HISTORY_MSG_672;Local - CBDL - Máscara CL
+HISTORY_MSG_673;Local - Usar máscara CBDL
 HISTORY_MSG_674;Local - Ferramenta removida
 HISTORY_MSG_675;Local - TM raio suave
 HISTORY_MSG_676;Local - TG - Diferenciação da transição
 HISTORY_MSG_677;Local - TM montante
 HISTORY_MSG_678;Local - TM saturação
-HISTORY_MSG_679;Local - Retinex máscara C
-HISTORY_MSG_680;Local - Retinex máscara L
-HISTORY_MSG_681;Local - Retinex máscara CL
-HISTORY_MSG_682;Local - Retinex máscara
-HISTORY_MSG_683;Local - Retinex máscara Mistura
-HISTORY_MSG_684;Local - Retinex máscara raio
-HISTORY_MSG_685;Local - Retinex máscara croma
-HISTORY_MSG_686;Local - Retinex máscara gama
-HISTORY_MSG_687;Local - Retinex máscara declive
+HISTORY_MSG_679;Local - Retinex - Máscara C
+HISTORY_MSG_680;Local - Retinex - Máscara L
+HISTORY_MSG_681;Local - Retinex - Máscara CL
+HISTORY_MSG_682;Local - Retinex - Máscara
+HISTORY_MSG_683;Local - Retinex - Mistura da máscara
+HISTORY_MSG_684;Local - Retinex - Raio da máscara
+HISTORY_MSG_685;Local - Retinex - Croma da máscara
+HISTORY_MSG_686;Local - Retinex - Gama da máscara
+HISTORY_MSG_687;Local - Retinex - Declive da máscara
 HISTORY_MSG_688;Local - Ferramenta removida
-HISTORY_MSG_689;Local - Retinex máscara mapa de transmissão
+HISTORY_MSG_689;Local - Retinex - Mapa de transmissão da máscara
 HISTORY_MSG_690;Local - Retinex escala
 HISTORY_MSG_691;Local - Retinex escuridão
 HISTORY_MSG_692;Local - Retinex claridade
@@ -941,218 +942,218 @@ HISTORY_MSG_694;Local - Retinex limite Laplaciano
 HISTORY_MSG_695;Local - Método suave
 HISTORY_MSG_696;Local - Retinex Normalizar
 HISTORY_MSG_697;Local - TM Normalizar
-HISTORY_MSG_698;Local - Contraste local Fast Fourier
-HISTORY_MSG_699;Local - Retinex Fast Fourier
+HISTORY_MSG_698;Local - Contraste local - Transformada rápida de Fourier
+HISTORY_MSG_699;Local - Retinex - Transformada rápida de Fourier
 HISTORY_MSG_701;Local - Exp Sombras
 HISTORY_MSG_702;Local - Exp Método
 HISTORY_MSG_703;Local - Exp limite Laplaciano
 HISTORY_MSG_704;Local - Exp balanço PDE
 HISTORY_MSG_705;Local - Exp linearidade
-HISTORY_MSG_706;Local - TM máscara C
-HISTORY_MSG_707;Local - TM máscara L
-HISTORY_MSG_708;Local - TM máscara CL
+HISTORY_MSG_706;Local - Máscara TM - C
+HISTORY_MSG_707;Local - Máscara TM - L
+HISTORY_MSG_708;Local - Máscara TM - CL
 HISTORY_MSG_709;Local - Usar máscara TM
-HISTORY_MSG_710;Local - TM máscara Mistura
-HISTORY_MSG_711;Local - TM máscara raio
-HISTORY_MSG_712;Local - TM máscara croma
-HISTORY_MSG_713;Local - TM máscara gama
-HISTORY_MSG_714;Local - TM máscara declive
+HISTORY_MSG_710;Local - TM - Mistura da máscara
+HISTORY_MSG_711;Local - Raio da máscara TM
+HISTORY_MSG_712;Local - Croma da máscara TM
+HISTORY_MSG_713;Local - Gama da máscara TM
+HISTORY_MSG_714;Local - Declive da máscara TM
 HISTORY_MSG_716;Local - Método local
 HISTORY_MSG_717;Local - Contraste local
-HISTORY_MSG_718;Local - Contraste local níveis
-HISTORY_MSG_719;Local - Contraste local residual L
-HISTORY_MSG_720;Local - Desfoque máscara C
-HISTORY_MSG_721;Local - Desfoque máscara L
-HISTORY_MSG_722;Local - Desfoque máscara CL
+HISTORY_MSG_718;Local - Níveis de contraste local
+HISTORY_MSG_719;Local - Componente residual L do contraste local
+HISTORY_MSG_720;Local - Máscara de desfoque - C
+HISTORY_MSG_721;Local - Máscara de desfoque - L
+HISTORY_MSG_722;Local - Máscara de desfoque - CL
 HISTORY_MSG_723;Local - Usar máscara de desfoque
-HISTORY_MSG_725;Local - Desfoque máscara Mistura
-HISTORY_MSG_726;Local - Desfoque máscara raio
-HISTORY_MSG_727;Local - Desfoque máscara croma
-HISTORY_MSG_728;Local - Desfoque máscara gama
-HISTORY_MSG_729;Local - Desfoque máscara declive
+HISTORY_MSG_725;Local - Máscara de desfoque - Mistura
+HISTORY_MSG_726;Local - Raio da máscara de desfoque
+HISTORY_MSG_727;Local - Croma da máscara de desfoque
+HISTORY_MSG_728;Local - Gama da máscara de desfoque
+HISTORY_MSG_729;Local - Declive da máscara de desfoque
 HISTORY_MSG_730;Local - Método de desfoque
-HISTORY_MSG_731;Local - método mediano
-HISTORY_MSG_732;Local - iterações do mediano
+HISTORY_MSG_731;Local - Método da mediana
+HISTORY_MSG_732;Local - Iterações do método da mediana
 HISTORY_MSG_733;Local - raio suave
 HISTORY_MSG_734;Local - detalhe
-HISTORY_MSG_738;Local - Contraste local Mesclar L
-HISTORY_MSG_739;Local - Contraste local Raio suave
-HISTORY_MSG_740;Local - Contraste local Mesclar C
-HISTORY_MSG_741;Local - Contraste local Residual C
-HISTORY_MSG_742;Local - Exp gama Laplaciano
-HISTORY_MSG_743;Local - Exp Fattal Montante
-HISTORY_MSG_744;Local - Exp Fattal Detalhe
-HISTORY_MSG_745;Local - Exp Fattal Compensação
-HISTORY_MSG_746;Local - Exp Fattal Sigma
+HISTORY_MSG_738;Local - Mesclagem L do contraste local
+HISTORY_MSG_739;Local - Raio suave do contraste local
+HISTORY_MSG_740;Local - Mesclagem C do contraste local
+HISTORY_MSG_741;Local - Componente residual C do contraste local
+HISTORY_MSG_742;Local - Gama do método laplaciano de exposição
+HISTORY_MSG_743;Local - Intensidade de Fattal em Exp
+HISTORY_MSG_744;Local - Detalhe de Fattal em Exp
+HISTORY_MSG_745;Local - Compensação de Fattal em Exp
+HISTORY_MSG_746;Local - Sigma de Fattal em Exp
 HISTORY_MSG_747;Ponto local criado
-HISTORY_MSG_748;Local - Exp Redução de ruído
-HISTORY_MSG_749;Local - Reti Profundidade
-HISTORY_MSG_750;Local - Reti Modo log - lin
-HISTORY_MSG_751;Local - Reti Saturação da remoção de neblina
-HISTORY_MSG_752;Local - Reti Compensação
-HISTORY_MSG_753;Local - Reti Mapa de transmissão
-HISTORY_MSG_754;Local - Reti Recorte
-HISTORY_MSG_755;Local - TM Usar máscara TM
-HISTORY_MSG_756;Local - Exp Usar máscara do algoritmo de exposição
-HISTORY_MSG_757;Local - Exp Máscara Laplaciana
-HISTORY_MSG_758;Local - Reti Máscara Laplaciana
-HISTORY_MSG_759;Local - Exp Máscara Laplaciana
-HISTORY_MSG_760;Local - Cor Máscara Laplaciana
-HISTORY_MSG_761;Local - SH Máscara Laplaciana
-HISTORY_MSG_762;Local - cbdl Máscara Laplaciana
-HISTORY_MSG_763;Local - Desfoque Máscara Laplaciana
-HISTORY_MSG_764;Local - Resolver PDE Máscara Laplaciana
-HISTORY_MSG_765;Local - Redução de ruído Limite de detalhe
-HISTORY_MSG_766;Local - Desfoque Fast Fourier
+HISTORY_MSG_748;Local - Redução de ruído de Exp
+HISTORY_MSG_749;Local - Retinex - Profundidade
+HISTORY_MSG_750;Local - Retinex - Modo log - lin
+HISTORY_MSG_751;Local - Retinex - Saturação da remoção de neblina
+HISTORY_MSG_752;Local - Retinex - Compensação
+HISTORY_MSG_753;Local - Retinex - Mapa de transmissão
+HISTORY_MSG_754;Local - Retinex - Recorte
+HISTORY_MSG_755;Local - TM - Usar máscara
+HISTORY_MSG_756;Local - Usar máscara algorítmica de Exp
+HISTORY_MSG_757;Local - Máscara laplaciana de Exp
+HISTORY_MSG_758;Local - Máscara laplaciana de Retinex
+HISTORY_MSG_759;Local - Máscara laplaciana de Exp
+HISTORY_MSG_760;Local - Máscara laplaciana de cor
+HISTORY_MSG_761;Local - Máscara laplaciana SH
+HISTORY_MSG_762;Local - Máscara laplaciana CBDL
+HISTORY_MSG_763;Local - Máscara laplaciana de desfoque
+HISTORY_MSG_764;Local - Máscara laplaciana do método de resolução de PDE
+HISTORY_MSG_765;Local - Limite de detalhe da redução de ruído
+HISTORY_MSG_766;Local - Transformada rápida de Fourier para desfoque
 HISTORY_MSG_767;Local - Granulação ISO
-HISTORY_MSG_768;Local - Granulação Intensidade
-HISTORY_MSG_769;Local - Granulação Escala
-HISTORY_MSG_770;Local - Cor Máscara curva de contraste
-HISTORY_MSG_771;Local - Exp Máscara curva de contraste
-HISTORY_MSG_772;Local - SH Máscara curva de contraste
-HISTORY_MSG_773;Local - TM Máscara curva de contraste
-HISTORY_MSG_774;Local - Reti Máscara curva de contraste
-HISTORY_MSG_775;Local - CBDL Máscara curva de contraste
-HISTORY_MSG_776;Local - Desfoque Redução de ruído Máscara curva de contraste
-HISTORY_MSG_777;Local - Desfoque Máscara curva de contraste local
-HISTORY_MSG_778;Local - Máscara realces
-HISTORY_MSG_779;Local - Cor Máscara curva de contraste local
-HISTORY_MSG_780;Local - Cor Máscara sombras
-HISTORY_MSG_781;Local - Contraste Máscara nível wavelet
-HISTORY_MSG_782;Local - Desfoque Redução de ruído Máscara níveis wavelet
-HISTORY_MSG_783;Local - Cor Níveis wavelet
-HISTORY_MSG_784;Local - Máscara - Máscara de imagem ΔE
-HISTORY_MSG_785;Local - Máscara - Escopo
-HISTORY_MSG_786;Local - SH método
-HISTORY_MSG_787;Local - Equalizador multiplicador
-HISTORY_MSG_788;Local - Equalizador detalhe
-HISTORY_MSG_789;Local - SH máscara montante
-HISTORY_MSG_790;Local - SH máscara âncora
-HISTORY_MSG_791;Local - Máscara Curvas L curtas
+HISTORY_MSG_768;Local - Intensidade da granulação
+HISTORY_MSG_769;Local - Escala da granulação
+HISTORY_MSG_770;Local - Curva de contraste da máscara de cor
+HISTORY_MSG_771;Local - Curva de contraste da máscara Exp
+HISTORY_MSG_772;Local - Curva de contraste da máscara SH
+HISTORY_MSG_773;Local - Curva de contraste da máscara TM
+HISTORY_MSG_774;Local - Curva de contraste da máscara Retinex
+HISTORY_MSG_775;Local - Curva de contraste da máscara CBDL
+HISTORY_MSG_776;Local - Curva de contraste da máscara de desfoque e redução de ruído
+HISTORY_MSG_777;Local - Curva de contraste local da máscara de desfoque
+HISTORY_MSG_778;Local - Realces da máscara
+HISTORY_MSG_779;Local - Curva de contraste local da máscara de cor
+HISTORY_MSG_780;Local - Sombras da máscara de cor
+HISTORY_MSG_781;Local - Nível wavelet da máscara de contraste
+HISTORY_MSG_782;Local - Níveis wavelet da máscara de desfoque e redução de ruído
+HISTORY_MSG_783;Local - Níveis wavelet do ajuste de cor
+HISTORY_MSG_784;Local - Máscara de imagem ΔE
+HISTORY_MSG_785;Local - Escopo da máscara
+HISTORY_MSG_786;Local - Método SH
+HISTORY_MSG_787;Local - Multiplicador do equalizador
+HISTORY_MSG_788;Local - Detalhe do equalizador
+HISTORY_MSG_789;Local - Montante da máscara SH
+HISTORY_MSG_790;Local - Âncora da máscara SH
+HISTORY_MSG_791;Local - Curvas L curtas da máscara
 HISTORY_MSG_792;Local - Máscara - Fundo
-HISTORY_MSG_793;Local - SH TRC gama
-HISTORY_MSG_794;Local - SH TRC declive
-HISTORY_MSG_795;Local - Máscara salvar/restaurar imagem
+HISTORY_MSG_793;Local - SH - Gama da TRC
+HISTORY_MSG_794;Local - SH - Declive da TRC
+HISTORY_MSG_795;Local - Salvar/restaurar imagem da máscara
 HISTORY_MSG_796;Local - SC - Referências recursivas
-HISTORY_MSG_797;Local - Método de mesclagem com o original
+HISTORY_MSG_797;Local - Método de mesclagem com a imagem original
 HISTORY_MSG_798;Local - Opacidade
-HISTORY_MSG_799;Local - Cor Curva de tom RGB
-HISTORY_MSG_800;Local - Cor Método da curva de tom
-HISTORY_MSG_801;Local - Cor Curva de tom especial
+HISTORY_MSG_799;Local - Curva de tons RGB da cor
+HISTORY_MSG_800;Local - Método da curva de tons da cor
+HISTORY_MSG_801;Local - Opção especial da curva de tons da cor
 HISTORY_MSG_802;Local - Limite de contraste
-HISTORY_MSG_803;Local - Cor Mesclar
-HISTORY_MSG_804;Local - Cor máscara Estrutura
-HISTORY_MSG_805;Local - Desfoque Ruído máscara Estrutura
-HISTORY_MSG_806;Local - Cor máscara Estrutura como ferramenta
-HISTORY_MSG_807;Local - Desfoque Ruído máscara Estrutura como ferramenta
-HISTORY_MSG_808;Local - Cor máscara curva H(H)
-HISTORY_MSG_809;Local - Vib máscara curva C(C)
-HISTORY_MSG_810;Local - Vib máscara curva L(L)
-HISTORY_MSG_811;Local - Vib máscara curva LC(H)
-HISTORY_MSG_813;Local - Usar máscara Vib
-HISTORY_MSG_814;Local - Vib máscara Mistura
-HISTORY_MSG_815;Local - Vib máscara raio
-HISTORY_MSG_816;Local - Vib máscara croma
-HISTORY_MSG_817;Local - Vib máscara gama
-HISTORY_MSG_818;Local - Vib máscara declive
-HISTORY_MSG_819;Local - Vib máscara Laplaciano
-HISTORY_MSG_820;Local - Vib máscara curva de contraste
-HISTORY_MSG_821;Local - cor grade de fundo
-HISTORY_MSG_822;Local - cor mesclagem do fundo
-HISTORY_MSG_823;Local - cor luminância do fundo
-HISTORY_MSG_824;Local - Exp máscara gradiente intensidade
-HISTORY_MSG_825;Local - Exp máscara gradiente ângulo
-HISTORY_MSG_826;Local - Exp gradiente intensidade
-HISTORY_MSG_827;Local - Exp gradiente ângulo
-HISTORY_MSG_828;Local - SH gradiente intensidade
-HISTORY_MSG_829;Local - SH gradiente ângulo
-HISTORY_MSG_830;Local - Cor gradiente intensidade L
-HISTORY_MSG_831;Local - Cor gradiente ângulo
-HISTORY_MSG_832;Local - Cor gradiente intensidade C
-HISTORY_MSG_833;Local - Máscara gradiente difusão
-HISTORY_MSG_834;Local - Cor gradiente intensidade H
-HISTORY_MSG_835;Local - Vib gradiente intensidade L
-HISTORY_MSG_836;Local - Vib gradiente ângulo
-HISTORY_MSG_837;Local - Vib gradiente intensidade C
-HISTORY_MSG_838;Local - Vib gradiente intensidade H
+HISTORY_MSG_803;Local - Mesclagem de cores
+HISTORY_MSG_804;Local - Estrutura da máscara de cor
+HISTORY_MSG_805;Local - Estrutura da máscara de desfoque e redução de ruído
+HISTORY_MSG_806;Local - Estrutura da máscara de cor como ferramenta
+HISTORY_MSG_807;Local - Estrutura da máscara de desfoque e redução de ruído como ferramenta
+HISTORY_MSG_808;Local - Curva H(H) da máscara de cor
+HISTORY_MSG_809;Local - Curva C(C) da máscara de Vibração
+HISTORY_MSG_810;Local - Curva L(L) da máscara de Vibração
+HISTORY_MSG_811;Local - Curva LC(H) da máscara de Vibração
+HISTORY_MSG_813;Local - Usar máscara de Vibração
+HISTORY_MSG_814;Local - Mistura da máscara de Vibração
+HISTORY_MSG_815;Local - Raio da máscara de Vibração
+HISTORY_MSG_816;Local - Croma da máscara de Vibração
+HISTORY_MSG_817;Local - Gama da máscara de Vibração
+HISTORY_MSG_818;Local - Declive da máscara de Vibração
+HISTORY_MSG_819;Local - Máscara laplaciana de Vibração
+HISTORY_MSG_820;Local - Curva de contraste da máscara de Vibração
+HISTORY_MSG_821;Local - Fundo da grade de cores
+HISTORY_MSG_822;Local - Mesclagem do fundo da grade de cores
+HISTORY_MSG_823;Local - Luminância do fundo da grade de cores
+HISTORY_MSG_824;Local - Intensidade do gradiente da máscara Exp
+HISTORY_MSG_825;Local - Ângulo do gradiente da máscara Exp
+HISTORY_MSG_826;Local - Intensidade do gradiente Exp
+HISTORY_MSG_827;Local - Ângulo do gradiente Exp
+HISTORY_MSG_828;Local - Intensidade do gradiente SH
+HISTORY_MSG_829;Local - Ângulo do gradiente SH
+HISTORY_MSG_830;Local - Intensidade L do gradiente de cor
+HISTORY_MSG_831;Local - Ângulo do gradiente de cor
+HISTORY_MSG_832;Local - Intensidade C do gradiente de cor
+HISTORY_MSG_833;Local - Difusão do gradiente da máscara
+HISTORY_MSG_834;Local - Intensidade H do gradiente de cor
+HISTORY_MSG_835;Local - Intensidade L do gradiente de Vibração
+HISTORY_MSG_836;Local - Ângulo do gradiente de Vibração
+HISTORY_MSG_837;Local - Intensidade C do gradiente de Vibração
+HISTORY_MSG_838;Local - Intensidade H do gradiente de Vibração
 HISTORY_MSG_839;Local - Complexidade do software
 HISTORY_MSG_840;Local - Curva CL
 HISTORY_MSG_841;Local - Curva LC
-HISTORY_MSG_842;Local - Desfoque máscara Raio
-HISTORY_MSG_843;Local - Desfoque máscara Limite de contraste
-HISTORY_MSG_844;Local - Desfoque máscara FFTW
+HISTORY_MSG_842;Local - Raio da máscara de desfoque
+HISTORY_MSG_843;Local - Limite de contraste da máscara de desfoque
+HISTORY_MSG_844;Local - FFTW da máscara de desfoque
 HISTORY_MSG_845;Local - Codificação Log
 HISTORY_MSG_846;Local - Codificação Log automática
-HISTORY_MSG_847;Local - Codificação Log Origem
-HISTORY_MSG_849;Local - Codificação Log Origem automática
-HISTORY_MSG_850;Local - Codificação Log B_Ev
-HISTORY_MSG_851;Local - Codificação Log W_Ev
-HISTORY_MSG_852;Local - Codificação Log Alvo
-HISTORY_MSG_853;Local - Codificação Log contraste local
-HISTORY_MSG_854;Local - Codificação Log Escopo
-HISTORY_MSG_855;Local - Codificação Log Imagem inteira
-HISTORY_MSG_856;Local - Codificação Log Faixa de sombras
-HISTORY_MSG_857;Local - Wavelet Desfoque residual
-HISTORY_MSG_858;Local - Wavelet Desfoque só da luminância
-HISTORY_MSG_859;Local - Wavelet Desfoque máximo
-HISTORY_MSG_860;Local - Wavelet Níveis de desfoque
-HISTORY_MSG_861;Local - Wavelet Níveis de contraste
-HISTORY_MSG_862;Local - Wavelet Atenuação do contraste
-HISTORY_MSG_863;Local - Wavelet Mesclar imagem original
-HISTORY_MSG_864;Local - Wavelet Atenuação do contraste direcional
-HISTORY_MSG_865;Local - Wavelet Delta do contraste direcional
-HISTORY_MSG_866;Local - Wavelet Compressão direcional
-HISTORY_MSG_868;Local - SD - Balanço matiz-croma
+HISTORY_MSG_847;Local - Origem da codificação Log
+HISTORY_MSG_849;Local - Origem automática da codificação Log
+HISTORY_MSG_850;Local - Ponto preto (B_Ev) da codificação Log
+HISTORY_MSG_851;Local - Ponto branco (W_Ev) da codificação Log
+HISTORY_MSG_852;Local - Luminância-alvo da codificação Log
+HISTORY_MSG_853;Local - Contraste local da codificação Log
+HISTORY_MSG_854;Local - Escopo da codificação Log
+HISTORY_MSG_855;Local - Codificação Log - Imagem inteira
+HISTORY_MSG_856;Local - Faixa de sombras da codificação Log
+HISTORY_MSG_857;Local - Componente residual do desfoque wavelet
+HISTORY_MSG_858;Local - Desfoque wavelet apenas na luminância
+HISTORY_MSG_859;Local - Desfoque wavelet máximo
+HISTORY_MSG_860;Local - Níveis de desfoque wavelet
+HISTORY_MSG_861;Local - Níveis de contraste wavelet
+HISTORY_MSG_862;Local - Atenuação do contraste wavelet
+HISTORY_MSG_863;Local - Mesclagem da imagem original no resultado wavelet
+HISTORY_MSG_864;Local - Atenuação do contraste direcional wavelet
+HISTORY_MSG_865;Local - Delta do contraste direcional wavelet
+HISTORY_MSG_866;Local - Compressão do contraste direcional wavelet
+HISTORY_MSG_868;Local - SD - Balanço entre matiz e croma
 HISTORY_MSG_869;Local - Redução de ruído por nível
-HISTORY_MSG_870;Local - Wavelet Máscara curva H
-HISTORY_MSG_871;Local - Wavelet Máscara curva C
-HISTORY_MSG_872;Local - Wavelet Máscara curva L
-HISTORY_MSG_873;Local - Wavelet Máscara
-HISTORY_MSG_875;Local - Wavelet Máscara mistura
-HISTORY_MSG_876;Local - Wavelet Máscara suavizar
-HISTORY_MSG_877;Local - Wavelet Máscara croma
-HISTORY_MSG_878;Local - Wavelet Máscara curva de contraste
-HISTORY_MSG_879;Local - Wavelet Contraste croma
-HISTORY_MSG_880;Local - Wavelet Desfoque croma
-HISTORY_MSG_881;Local - Wavelet Contraste compensação
-HISTORY_MSG_882;Local - Wavelet Desfoque
-HISTORY_MSG_883;Local - Wavelet Contraste por nível
-HISTORY_MSG_884;Local - Wavelet Contraste direcional
-HISTORY_MSG_885;Local - Wavelet Mapeamento de tom
-HISTORY_MSG_886;Local - Wavelet Mapeamento de tom compressão
-HISTORY_MSG_887;Local - Wavelet Mapeamento de tom compressão residual
-HISTORY_MSG_888;Local - Contraste Wavelet Limite de balanço
-HISTORY_MSG_889;Local - Contraste Wavelet Intensidade do graduado
-HISTORY_MSG_890;Local - Contraste Wavelet Ângulo do graduado
-HISTORY_MSG_891;Local - Contraste Wavelet Graduado
-HISTORY_MSG_892;Local - Codificação Log Intensidade do graduado
-HISTORY_MSG_893;Local - Codificação Log Ângulo do graduado
-HISTORY_MSG_894;Local - SD - Intensidade da cor da pré-visualização ΔE
-HISTORY_MSG_897;Local - Contraste Wavelet ES intensidade
-HISTORY_MSG_898;Local - Contraste Wavelet ES raio
-HISTORY_MSG_899;Local - Contraste Wavelet ES detalhe
-HISTORY_MSG_900;Local - Contraste Wavelet ES gradiente
-HISTORY_MSG_901;Local - Contraste Wavelet ES limite baixo
-HISTORY_MSG_902;Local - Contraste Wavelet ES limite alto
-HISTORY_MSG_903;Local - Contraste Wavelet ES contraste local
-HISTORY_MSG_904;Local - Contraste Wavelet ES primeiro nível
-HISTORY_MSG_905;Local - Contraste Wavelet Nitidez de borda
-HISTORY_MSG_906;Local - Contraste Wavelet ES sensibilidade
-HISTORY_MSG_907;Local - Contraste Wavelet ES amplificação
+HISTORY_MSG_870;Local - Curva H da máscara wavelet
+HISTORY_MSG_871;Local - Curva C da máscara wavelet
+HISTORY_MSG_872;Local - Curva L da máscara wavelet
+HISTORY_MSG_873;Local - Máscara wavelet
+HISTORY_MSG_875;Local - Mistura da máscara wavelet
+HISTORY_MSG_876;Local - Suavização da máscara wavelet
+HISTORY_MSG_877;Local - Croma da máscara wavelet
+HISTORY_MSG_878;Local - Curva de contraste da máscara wavelet
+HISTORY_MSG_879;Local - Croma do contraste wavelet
+HISTORY_MSG_880;Local - Croma do desfoque wavelet
+HISTORY_MSG_881;Local - Compensação do contraste wavelet
+HISTORY_MSG_882;Local - Desfoque wavelet
+HISTORY_MSG_883;Local - Contraste wavelet por nível
+HISTORY_MSG_884;Local - Contraste wavelet direcional
+HISTORY_MSG_885;Local - Mapeamento de tons wavelet
+HISTORY_MSG_886;Local - Compressão do mapeamento de tons wavelet
+HISTORY_MSG_887;Local - Componente residual da compressão do mapeamento de tons wavelet
+HISTORY_MSG_888;Local - Limite de balanço do contraste wavelet
+HISTORY_MSG_889;Local - Intensidade do filtro graduado de contraste wavelet
+HISTORY_MSG_890;Local - Ângulo do filtro graduado de contraste wavelet
+HISTORY_MSG_891;Local - Filtro graduado de contraste wavelet
+HISTORY_MSG_892;Local - Intensidade do filtro graduado de codificação Log
+HISTORY_MSG_893;Local - Ângulo do filtro graduado de codificação Log
+HISTORY_MSG_894;Local - SD - Intensidade da cor na pré-visualização de ΔE
+HISTORY_MSG_897;Local - Intensidade da nitidez de borda wavelet
+HISTORY_MSG_898;Local - Raio da nitidez de borda wavelet
+HISTORY_MSG_899;Local - Detalhe da nitidez de borda wavelet
+HISTORY_MSG_900;Local - Gradiente da nitidez de borda wavelet
+HISTORY_MSG_901;Local - Limite inferior da nitidez de borda wavelet
+HISTORY_MSG_902;Local - Limite superior da nitidez de borda wavelet
+HISTORY_MSG_903;Local - Contraste local da nitidez de borda wavelet
+HISTORY_MSG_904;Local - Primeiro nível da nitidez de borda wavelet
+HISTORY_MSG_905;Local - Nitidez de borda wavelet
+HISTORY_MSG_906;Local - Sensibilidade da nitidez de borda wavelet
+HISTORY_MSG_907;Local - Amplificação da nitidez de borda wavelet
 HISTORY_MSG_908;Local - Contraste Wavelet ES vizinhança
-HISTORY_MSG_909;Local - Contraste Wavelet ES mostrar
+HISTORY_MSG_909;Local - Exibir nitidez de borda wavelet
 HISTORY_MSG_910;Local - SC - Desempenho de borda wavelet
-HISTORY_MSG_911;Local - Desfoque Croma Luma
-HISTORY_MSG_912;Local - Desfoque Intensidade do filtro guiado
-HISTORY_MSG_913;Local - Contraste Wavelet Sigma DR
-HISTORY_MSG_914;Local - Desfoque Wavelet Sigma BL
-HISTORY_MSG_915;Local - Borda Wavelet Sigma ED
-HISTORY_MSG_916;Local - Wavelet residual sombras
-HISTORY_MSG_917;Local - Wavelet residual limite das sombras
-HISTORY_MSG_918;Local - Wavelet residual realces
-HISTORY_MSG_919;Local - Wavelet residual limite dos realces
-HISTORY_MSG_920;Local - Wavelet Sigma LC
-HISTORY_MSG_921;Local - Wavelet Graduado sigma LC2
+HISTORY_MSG_911;Local - Desfoque de croma e luminância
+HISTORY_MSG_912;Local - Intensidade do filtro guiado no desfoque
+HISTORY_MSG_913;Local - Sigma DR do contraste wavelet
+HISTORY_MSG_914;Local - Sigma BL do desfoque wavelet
+HISTORY_MSG_915;Local - Sigma ED da borda wavelet
+HISTORY_MSG_916;Local - Sombras do residual wavelet
+HISTORY_MSG_917;Local - Limite das sombras do residual wavelet
+HISTORY_MSG_918;Local - Realces do residual wavelet
+HISTORY_MSG_919;Local - Limite dos realces do residual wavelet
+HISTORY_MSG_920;Local - Sigma LC do contraste local wavelet
+HISTORY_MSG_921;Local - Sigma LC2 do filtro graduado wavelet
 HISTORY_MSG_922;Local - SC - Mudanças em P&B
 HISTORY_MSG_923;Local - Modo de complexidade da ferramenta
 HISTORY_MSG_924;--não usado--
@@ -1160,110 +1161,110 @@ HISTORY_MSG_925;Local - Escopo (ferramentas de cor)
 HISTORY_MSG_926;Local - Tipo de máscara exibida
 HISTORY_MSG_927;Local - Sombra
 HISTORY_MSG_928;Local - Máscara de cor comum
-HISTORY_MSG_929;Local - Máscara escopo comum
-HISTORY_MSG_930;Local - Máscara comum mistura luma
-HISTORY_MSG_931;Local - Máscara comum ativar
-HISTORY_MSG_932;Local - Máscara comum raio suave
-HISTORY_MSG_933;Local - Máscara comum Laplaciano
-HISTORY_MSG_934;Local - Máscara comum croma
-HISTORY_MSG_935;Local - Máscara comum gama
-HISTORY_MSG_936;Local - Máscara comum declive
-HISTORY_MSG_937;Local - Máscara comum curva C(C)
-HISTORY_MSG_938;Local - Máscara comum curva L(L)
-HISTORY_MSG_939;Local - Máscara comum curva LC(H)
-HISTORY_MSG_940;Local - Máscara comum estrutura como ferramenta
-HISTORY_MSG_941;Local - Máscara comum intensidade da estrutura
-HISTORY_MSG_942;Local - Máscara comum curva H(H)
-HISTORY_MSG_943;Local - Máscara comum FFT
-HISTORY_MSG_944;Local - Máscara comum raio do desfoque
-HISTORY_MSG_945;Local - Máscara comum limite de contraste
-HISTORY_MSG_946;Local - Máscara comum sombras
-HISTORY_MSG_947;Local - Máscara comum curva de contraste
-HISTORY_MSG_948;Local - Máscara comum curva wavelet
-HISTORY_MSG_949;Local - Máscara comum níveis de limite
-HISTORY_MSG_950;Local - Máscara comum GF intensidade
-HISTORY_MSG_951;Local - Máscara comum GF ângulo
-HISTORY_MSG_952;Local - Máscara comum raio suave
-HISTORY_MSG_953;Local - Máscara comum mistura croma
+HISTORY_MSG_929;Local - Escopo da máscara comum
+HISTORY_MSG_930;Local - Mistura de luminância da máscara comum
+HISTORY_MSG_931;Local - Ativar máscara comum
+HISTORY_MSG_932;Local - Raio suave da máscara comum
+HISTORY_MSG_933;Local - Laplaciano da máscara comum
+HISTORY_MSG_934;Local - Croma da máscara comum
+HISTORY_MSG_935;Local - Gama da máscara comum
+HISTORY_MSG_936;Local - Declive da máscara comum
+HISTORY_MSG_937;Local - Curva C(C) da máscara comum
+HISTORY_MSG_938;Local - Curva L(L) da máscara comum
+HISTORY_MSG_939;Local - Curva LC(H) da máscara comum
+HISTORY_MSG_940;Local - Estrutura da máscara comum como ferramenta
+HISTORY_MSG_941;Local - Intensidade da estrutura da máscara comum
+HISTORY_MSG_942;Local - Curva H(H) da máscara comum
+HISTORY_MSG_943;Local - FFT da máscara comum
+HISTORY_MSG_944;Local - Raio do desfoque da máscara comum
+HISTORY_MSG_945;Local - Limite de contraste da máscara comum
+HISTORY_MSG_946;Local - Sombras da máscara comum
+HISTORY_MSG_947;Local - Curva de contraste da máscara comum
+HISTORY_MSG_948;Local - Curva wavelet da máscara comum
+HISTORY_MSG_949;Local - Níveis de limite da máscara comum
+HISTORY_MSG_950;Local - Intensidade do filtro guiado da máscara comum
+HISTORY_MSG_951;Local - Ângulo do filtro guiado da máscara comum
+HISTORY_MSG_952;Local - Raio suave da máscara comum
+HISTORY_MSG_953;Local - Mistura de croma da máscara comum
 HISTORY_MSG_954;Local - Mostrar/ocultar ferramentas
 HISTORY_MSG_955;Local - Ativar ponto
 HISTORY_MSG_956;Local - Curva CH
 HISTORY_MSG_957;Local - Modo de redução de ruído
 HISTORY_MSG_958;Local - Mostrar/ocultar configurações
 HISTORY_MSG_959;Local - Desfoque inverso
-HISTORY_MSG_960;Local - Codificação Log - cat16
+HISTORY_MSG_960;Local - Codificação Log - CAT16
 HISTORY_MSG_961;Local - Codificação Log CIECAM
 HISTORY_MSG_962;Local - Codificação Log Luminância absoluta da origem
 HISTORY_MSG_963;Local - Codificação Log Luminância absoluta do alvo
-HISTORY_MSG_964;Local - Codificação Log Ambiente
-HISTORY_MSG_965;Local - Codificação Log Saturação s
-HISTORY_MSG_966;Local - Codificação Log Contraste J
-HISTORY_MSG_967;Local - Codificação Log Máscara curva C
-HISTORY_MSG_968;Local - Codificação Log Máscara curva L
-HISTORY_MSG_969;Local - Codificação Log Máscara curva H
-HISTORY_MSG_970;Local - Codificação Log Máscara ativar
-HISTORY_MSG_971;Local - Codificação Log Máscara mistura
-HISTORY_MSG_972;Local - Codificação Log Máscara raio
-HISTORY_MSG_973;Local - Codificação Log Máscara croma
-HISTORY_MSG_974;Local - Codificação Log Máscara contraste
-HISTORY_MSG_975;Local - Codificação Log Claridade J
-HISTORY_MSG_977;Local - Codificação Log Contraste Q
-HISTORY_MSG_978;Local - Codificação Log Ambiente da origem
-HISTORY_MSG_979;Local - Codificação Log Brilho Q
-HISTORY_MSG_980;Local - Codificação Log Colorido M
-HISTORY_MSG_981;Local - Codificação Log Intensidade
-HISTORY_MSG_982;Local - Equalizador matiz
-HISTORY_MSG_983;Local - redução de ruído limite alto da máscara
-HISTORY_MSG_984;Local - redução de ruído limite baixo da máscara
-HISTORY_MSG_985;Local - redução de ruído Laplaciano
-HISTORY_MSG_986;Local - redução de ruído reforçar
-HISTORY_MSG_987;Local - GF limite de recuperação
-HISTORY_MSG_988;Local - GF limite baixo da máscara
-HISTORY_MSG_989;Local - GF limite alto da máscara
-HISTORY_MSG_990;Local - Redução de ruído limite de recuperação
-HISTORY_MSG_991;Local - Redução de ruído limite baixo da máscara
-HISTORY_MSG_992;Local - Redução de ruído limite alto da máscara
-HISTORY_MSG_993;Local - Redução de ruído algoritmo inverso
-HISTORY_MSG_994;Local - GF algoritmo inverso
-HISTORY_MSG_995;Local - Redução de ruído decaimento
-HISTORY_MSG_996;Local - Cor limite de recuperação
-HISTORY_MSG_997;Local - Cor limite baixo da máscara
-HISTORY_MSG_998;Local - Cor limite alto da máscara
-HISTORY_MSG_999;Local - Cor decaimento
-HISTORY_MSG_1000;Local - Redução de ruído luminância cinza
-HISTORY_MSG_1001;Local - Log limite de recuperação
-HISTORY_MSG_1002;Local - Log limite baixo da máscara
-HISTORY_MSG_1003;Local - Log limite alto da máscara
-HISTORY_MSG_1004;Local - Log decaimento
-HISTORY_MSG_1005;Local - Exp limite de recuperação
-HISTORY_MSG_1006;Local - Exp limite baixo da máscara
-HISTORY_MSG_1007;Local - Exp limite alto da máscara
-HISTORY_MSG_1008;Local - Exp decaimento
-HISTORY_MSG_1009;Local - SH limite de recuperação
-HISTORY_MSG_1010;Local - SH limite baixo da máscara
-HISTORY_MSG_1011;Local - SH limite alto da máscara
-HISTORY_MSG_1012;Local - SH decaimento
-HISTORY_MSG_1013;Local - vib limite de recuperação
-HISTORY_MSG_1014;Local - vib limite baixo da máscara
-HISTORY_MSG_1015;Local - vib limite alto da máscara
-HISTORY_MSG_1016;Local - vib decaimento
-HISTORY_MSG_1017;Local - lc limite de recuperação
-HISTORY_MSG_1018;Local - lc limite baixo da máscara
-HISTORY_MSG_1019;Local - lc limite alto da máscara
-HISTORY_MSG_1020;Local - lc decaimento
-HISTORY_MSG_1021;Local - Redução de ruído crominância cinza
-HISTORY_MSG_1022;Local - TM limite de recuperação
-HISTORY_MSG_1023;Local - TM limite baixo da máscara
-HISTORY_MSG_1024;Local - TM limite alto da máscara
-HISTORY_MSG_1025;Local - TM decaimento
-HISTORY_MSG_1026;Local - cbdl limite de recuperação
-HISTORY_MSG_1027;Local - cbdl limite baixo da máscara
-HISTORY_MSG_1028;Local - cbdl limite alto da máscara
-HISTORY_MSG_1029;Local - cbdl decaimento
-HISTORY_MSG_1030;Local - reti limite de recuperação
-HISTORY_MSG_1031;Local - reti limite baixo da máscara
-HISTORY_MSG_1032;Local - reti limite alto da máscara
-HISTORY_MSG_1033;Local - reti decaimento
+HISTORY_MSG_964;Local - Ambiente de visualização da codificação Log
+HISTORY_MSG_965;Local - Saturação S da codificação Log
+HISTORY_MSG_966;Local - Contraste J da codificação Log
+HISTORY_MSG_967;Local - Curva C da máscara de codificação Log
+HISTORY_MSG_968;Local - Curva L da máscara de codificação Log
+HISTORY_MSG_969;Local - Curva H da máscara de codificação Log
+HISTORY_MSG_970;Local - Ativar máscara da codificação Log
+HISTORY_MSG_971;Local - Mistura da máscara de codificação Log
+HISTORY_MSG_972;Local - Raio da máscara de codificação Log
+HISTORY_MSG_973;Local - Croma da máscara de codificação Log
+HISTORY_MSG_974;Local - Contraste da máscara de codificação Log
+HISTORY_MSG_975;Local - Claridade J da codificação Log
+HISTORY_MSG_977;Local - Contraste Q da codificação Log
+HISTORY_MSG_978;Local - Ambiente de visualização da origem
+HISTORY_MSG_979;Local - Brilho Q da codificação Log
+HISTORY_MSG_980;Local - Colorido M da codificação Log
+HISTORY_MSG_981;Local - Intensidade da codificação Log
+HISTORY_MSG_982;Local - Matiz do equalizador
+HISTORY_MSG_983;Local - Limite superior da máscara de redução de ruído
+HISTORY_MSG_984;Local - Limite inferior da máscara de redução de ruído
+HISTORY_MSG_985;Local - Laplaciano da redução de ruído
+HISTORY_MSG_986;Local - Reforço da redução de ruído
+HISTORY_MSG_987;Local - Limite de recuperação do filtro guiado
+HISTORY_MSG_988;Local - Limite inferior da máscara do filtro guiado
+HISTORY_MSG_989;Local - Limite superior da máscara do filtro guiado
+HISTORY_MSG_990;Local - Limite de recuperação da redução de ruído
+HISTORY_MSG_991;Local - Limite inferior da máscara de redução de ruído
+HISTORY_MSG_992;Local - Limite superior da máscara de redução de ruído
+HISTORY_MSG_993;Local - Algoritmo inverso da redução de ruído
+HISTORY_MSG_994;Local - Algoritmo inverso do filtro guiado
+HISTORY_MSG_995;Local - Decaimento da redução de ruído
+HISTORY_MSG_996;Local - Limite de recuperação do processamento de cor
+HISTORY_MSG_997;Local - Limite inferior da máscara de cor
+HISTORY_MSG_998;Local - Limite superior da máscara de cor
+HISTORY_MSG_999;Local - Decaimento do processamento de cor
+HISTORY_MSG_1000;Local - Redução de ruído - Luminância cinza
+HISTORY_MSG_1001;Local - Limite de recuperação da codificação Log
+HISTORY_MSG_1002;Local - Limite inferior da máscara da codificação Log
+HISTORY_MSG_1003;Local - Limite superior da máscara da codificação Log
+HISTORY_MSG_1004;Local - Decaimento da codificação Log
+HISTORY_MSG_1005;Local - Limite de recuperação de Exp
+HISTORY_MSG_1006;Local - Limite inferior da máscara de Exp
+HISTORY_MSG_1007;Local - Limite superior da máscara de Exp
+HISTORY_MSG_1008;Local - Decaimento de Exp
+HISTORY_MSG_1009;Local - Limite de recuperação de SH
+HISTORY_MSG_1010;Local - Limite inferior da máscara de SH
+HISTORY_MSG_1011;Local - Limite superior da máscara de SH
+HISTORY_MSG_1012;Local - Decaimento de SH
+HISTORY_MSG_1013;Local - Limite de recuperação da Vibração
+HISTORY_MSG_1014;Local - Limite inferior da máscara de Vibração
+HISTORY_MSG_1015;Local - Limite superior da máscara de Vibração
+HISTORY_MSG_1016;Local - Decaimento da Vibração
+HISTORY_MSG_1017;Local - Limite de recuperação do contraste local
+HISTORY_MSG_1018;Local - Limite inferior da máscara de contraste local
+HISTORY_MSG_1019;Local - Limite superior da máscara de contraste local
+HISTORY_MSG_1020;Local - Decaimento do contraste local
+HISTORY_MSG_1021;Local - Redução de ruído - Crominância cinza
+HISTORY_MSG_1022;Local - Limite de recuperação de TM
+HISTORY_MSG_1023;Local - Limite inferior da máscara de TM
+HISTORY_MSG_1024;Local - Limite superior da máscara de TM
+HISTORY_MSG_1025;Local - Decaimento de TM
+HISTORY_MSG_1026;Local - Limite de recuperação de CBDL
+HISTORY_MSG_1027;Local - Limite inferior da máscara CBDL
+HISTORY_MSG_1028;Local - Limite superior da máscara CBDL
+HISTORY_MSG_1029;Local - Decaimento de CBDL
+HISTORY_MSG_1030;Local - Limite de recuperação de Retinex
+HISTORY_MSG_1031;Local - Limite inferior da máscara Retinex
+HISTORY_MSG_1032;Local - Limite superior da máscara Retinex
+HISTORY_MSG_1033;Local - Decaimento de Retinex
 HISTORY_MSG_1034;Local - Nlmeans - intensidade
 HISTORY_MSG_1035;Local - Nlmeans - detalhe
 HISTORY_MSG_1036;Local - Nlmeans - patch
@@ -1280,19 +1281,19 @@ HISTORY_MSG_1046;Local - Intensidade da redução de ruído
 HISTORY_MSG_1047;Local - Intensidade de SH e Equalizador de Tons
 HISTORY_MSG_1048;Local - Intensidade de DR e Exposição
 HISTORY_MSG_1049;Local - Intensidade do TM
-HISTORY_MSG_1050;Local - Codificação Log croma
-HISTORY_MSG_1051;Local - Wavelet residual gama
-HISTORY_MSG_1052;Local - Wavelet residual declive
-HISTORY_MSG_1053;Local - Redução de ruído Gama
-HISTORY_MSG_1054;Local - Wavelet Gama
-HISTORY_MSG_1055;Local - Cor e Luz gama
-HISTORY_MSG_1056;Local - DR e Exposição gama
+HISTORY_MSG_1050;Local - Croma da codificação Log
+HISTORY_MSG_1051;Local - Gama do residual wavelet
+HISTORY_MSG_1052;Local - Declive do residual wavelet
+HISTORY_MSG_1053;Local - Gama da redução de ruído
+HISTORY_MSG_1054;Local - Gama do processamento wavelet
+HISTORY_MSG_1055;Local - Gama da operação Cor e Luz
+HISTORY_MSG_1056;Local - Gama de DR e Exposição
 HISTORY_MSG_1057;Local - CIECAM Ativado
 HISTORY_MSG_1058;Local - CIECAM Intensidade geral
 HISTORY_MSG_1059;Local - CIECAM Cinza automático
 HISTORY_MSG_1060;Local - CIECAM Luminância média da origem
 HISTORY_MSG_1061;Local - CIECAM Absoluta da origem
-HISTORY_MSG_1062;Local - CIECAM Ambiente da origem
+HISTORY_MSG_1062;Local - CIECAM - Ambiente de visualização da origem
 HISTORY_MSG_1063;Local - CIECAM Saturação
 HISTORY_MSG_1064;Local - CIECAM Croma
 HISTORY_MSG_1065;Local - CIECAM claridade J
@@ -1306,22 +1307,22 @@ HISTORY_MSG_1072;Local - CIECAM Luminância média
 HISTORY_MSG_1073;Local - CIECAM Cat16
 HISTORY_MSG_1074;Local - CIECAM Contraste local
 HISTORY_MSG_1075;Local - CIECAM Ambiente de visualização
-HISTORY_MSG_1076;Local - CIECAM Escopo
-HISTORY_MSG_1077;Local - CIECAM Modo
-HISTORY_MSG_1078;Local - Proteção de vermelhos e pele
-HISTORY_MSG_1079;Local - CIECAM Sigmoide Q Contraste
-HISTORY_MSG_1080;Local - CIECAM Sigmoide Q Assimetria
-HISTORY_MSG_1081;Local - CIECAM Sigmoide Q Ponto branco da tela
-HISTORY_MSG_1082;Local - CIECAM Limite automático
-HISTORY_MSG_1083;Local - CIECAM Matiz
-HISTORY_MSG_1084;Local - Usa Black Ev - White Ev
+HISTORY_MSG_1076;Local - Escopo do CIECAM
+HISTORY_MSG_1077;Local - Modo do CIECAM
+HISTORY_MSG_1078;Local - Proteção dos tons vermelhos e dos tons de pele
+HISTORY_MSG_1079;Local - Contraste da sigmoide Q do CIECAM
+HISTORY_MSG_1080;Local - Assimetria da curva sigmoide Q do CIECAM
+HISTORY_MSG_1081;Local - Ponto branco de exibição da curva sigmoide Q do CIECAM
+HISTORY_MSG_1082;Local - Limite automático do CIECAM
+HISTORY_MSG_1083;Local - Matiz do CIECAM
+HISTORY_MSG_1084;Local - Usa EV do preto - EV do branco
 HISTORY_MSG_1085;Local - Jz claridade
 HISTORY_MSG_1086;Local - Jz contraste
 HISTORY_MSG_1087;Local - Jz croma
 HISTORY_MSG_1088;Local - Jz matiz
-HISTORY_MSG_1089;Local - Jz Sigmoide contraste
-HISTORY_MSG_1090;Local - Jz Sigmoide assimetria
-HISTORY_MSG_1091;Local - Jz Sigmoide Ponto branco da tela
+HISTORY_MSG_1089;Local - Contraste da sigmoide Jz
+HISTORY_MSG_1090;Local - Assimetria da curva sigmoide Jz
+HISTORY_MSG_1091;Local - Ponto branco de exibição da curva sigmoide Jz
 HISTORY_MSG_1092;Local - Jz adaptação
 HISTORY_MSG_1093;Local - Modelo CAM
 HISTORY_MSG_1094;Local - Jz realces
@@ -1333,54 +1334,54 @@ HISTORY_MSG_1099;Local - Curva Cz(Hz)
 HISTORY_MSG_1100;Local - Jz referência 100
 HISTORY_MSG_1101;Local - Jz remapeamento PQ
 HISTORY_MSG_1102;Local - Curva Jz(Hz)
-HISTORY_MSG_1103;Local - Vibração gama
-HISTORY_MSG_1104;Local - Nitidez gama
-HISTORY_MSG_1105;Local - CIECAM Método de tom
-HISTORY_MSG_1106;Local - CIECAM Curva de tom
-HISTORY_MSG_1107;Local - CIECAM Método de cor
-HISTORY_MSG_1108;Local - CIECAM Curva de cor
+HISTORY_MSG_1103;Local - Gama da vibração
+HISTORY_MSG_1104;Local - Gama da nitidez
+HISTORY_MSG_1105;Local - Método de tom do CIECAM
+HISTORY_MSG_1106;Local - Curva de tom do CIECAM
+HISTORY_MSG_1107;Local - Método de cor do CIECAM
+HISTORY_MSG_1108;Local - Curva de cor do CIECAM
 HISTORY_MSG_1109;Local - Curva Jz(Jz)
 HISTORY_MSG_1110;Local - Curva Cz(Cz)
 HISTORY_MSG_1111;Local - Curva Cz(Jz)
 HISTORY_MSG_1112;Local - forçar Jz
 HISTORY_MSG_1113;Local - HDR PQ
-HISTORY_MSG_1114;Local - Cie máscara ativar
-HISTORY_MSG_1115;Local - Cie máscara curva C
-HISTORY_MSG_1116;Local - Cie máscara curva L
-HISTORY_MSG_1117;Local - Cie máscara curva H
-HISTORY_MSG_1118;Local - Cie máscara mistura
-HISTORY_MSG_1119;Local - Cie máscara raio
-HISTORY_MSG_1120;Local - Cie máscara croma
-HISTORY_MSG_1121;Local - Cie máscara curva de contraste
-HISTORY_MSG_1122;Local - Cie máscara limite de recuperação
-HISTORY_MSG_1123;Local - Cie máscara recuperação escuro
-HISTORY_MSG_1124;Local - Cie máscara recuperação claro
-HISTORY_MSG_1125;Local - Cie máscara decaimento da recuperação
-HISTORY_MSG_1126;Local - Cie máscara Laplaciano
-HISTORY_MSG_1127;Local - Cie máscara gama
-HISTORY_MSG_1128;Local - Cie máscara declive
-HISTORY_MSG_1129;Local - Cie Luminância relativa
-HISTORY_MSG_1130;Local - Cie Saturação Jz
+HISTORY_MSG_1114;Local - Ativar máscara CIE
+HISTORY_MSG_1115;Local - Curva C da máscara CIE
+HISTORY_MSG_1116;Local - Curva L da máscara CIE
+HISTORY_MSG_1117;Local - Curva H da máscara CIE
+HISTORY_MSG_1118;Local - Mistura da máscara CIE
+HISTORY_MSG_1119;Local - Raio da máscara CIE
+HISTORY_MSG_1120;Local - Croma da máscara CIE
+HISTORY_MSG_1121;Local - Curva de contraste da máscara CIE
+HISTORY_MSG_1122;Local - Limite de recuperação da máscara CIE
+HISTORY_MSG_1123;Local - Recuperação de áreas escuras da máscara CIE
+HISTORY_MSG_1124;Local - Recuperação de áreas claras da máscara CIE
+HISTORY_MSG_1125;Local - Decaimento da recuperação da máscara CIE
+HISTORY_MSG_1126;Local - Laplaciano da máscara CIE
+HISTORY_MSG_1127;Local - Gama da máscara CIE
+HISTORY_MSG_1128;Local - Declive da máscara CIE
+HISTORY_MSG_1129;Local - Luminância relativa CIE
+HISTORY_MSG_1130;Local - Saturação Jz do modelo CIE
 HISTORY_MSG_1131;Local - Máscara - Redução de ruído
-HISTORY_MSG_1132;Local - Cie Wav sigma Jz
-HISTORY_MSG_1133;Local - Cie Wav nível Jz
-HISTORY_MSG_1134;Local - Cie Wav contraste local Jz
-HISTORY_MSG_1135;Local - Cie Wav clareza Jz
-HISTORY_MSG_1136;Local - Cie Wav clareza Cz
-HISTORY_MSG_1137;Local - Cie Wav clareza suave
-HISTORY_MSG_1138;Local - Local - Curva Hz(Hz)
+HISTORY_MSG_1132;Local - Sigma da wavelet CIE em Jz
+HISTORY_MSG_1133;Local - Nível Jz da wavelet CIE
+HISTORY_MSG_1134;Local - Contraste local Jz da wavelet CIE
+HISTORY_MSG_1135;Local - Clareza Jz da wavelet CIE
+HISTORY_MSG_1136;Local - Clareza Cz da wavelet CIE
+HISTORY_MSG_1137;Local - Suavização da clareza na wavelet CIE
+HISTORY_MSG_1138;Local - Curva Hz(Hz)
 HISTORY_MSG_1139;Local - Jz Curvas suaves H
-HISTORY_MSG_1140;Local - Jz Limite de croma
+HISTORY_MSG_1140;Local - Limite de croma Jz
 HISTORY_MSG_1141;Local - curva de croma Jz(Hz)
-HISTORY_MSG_1142;Local - intensidade suave
-HISTORY_MSG_1143;Local - Jz blackev
-HISTORY_MSG_1144;Local - Jz whiteev
-HISTORY_MSG_1145;Local - Jz Codificação Log
-HISTORY_MSG_1146;Local - Jz Codificação Log cinza alvo
-HISTORY_MSG_1147;Local - Jz Escala Yb da cena
-HISTORY_MSG_1148;Local - Jz Sigmoide
-HISTORY_MSG_1149;Local - Sigmoide Q e baseado em declive
-HISTORY_MSG_1150;Local - Codificação Log Q em vez de Sigmoide Q
+HISTORY_MSG_1142;Local - Intensidade da suavização
+HISTORY_MSG_1143;Local - Jz - EV do preto
+HISTORY_MSG_1144;Local - Jz - EV do branco
+HISTORY_MSG_1145;Local - Codificação Log Jz
+HISTORY_MSG_1146;Local - Nível de cinza-alvo da codificação Log Jz
+HISTORY_MSG_1147;Local - Jz - Escala Yb da cena
+HISTORY_MSG_1148;Local - Sigmoide Jz
+HISTORY_MSG_1149;Local - Sigmoide Q e método baseado em declive
+HISTORY_MSG_1150;Local - Codificação Log de Q em vez da sigmoide Q
 HISTORY_MSG_BLSHAPE;Desfoque por nível
 HISTORY_MSG_BLURCWAV;Desfoque de croma
 HISTORY_MSG_BLURWAV;Desfoque de luminância
@@ -1399,18 +1400,18 @@ HISTORY_MSG_CATSCHROMABLUE;CAM02 - Saturação azul
 HISTORY_MSG_CATSCHROMAGREEN;CAM02 - Saturação verde
 HISTORY_MSG_CATSCHROMARED;CAM02 - Saturação vermelho
 HISTORY_MSG_CG_COLORSPACE;Compressão da gama de cores - Alvo
-HISTORY_MSG_CG_CYANDC_AUTO;Compressão da gama de cores - Limites automáticos ciano
-HISTORY_MSG_CG_CYANDM_AUTO;Compressão da gama de cores - Limites automáticos magenta
-HISTORY_MSG_CG_CYANDY_AUTO;Compressão da gama de cores - Limites automáticos amarelo
-HISTORY_MSG_CG_CYANLIM;Compressão da gama de cores - Limites máximos ciano
-HISTORY_MSG_CG_CYANTH;Compressão da gama de cores - Limite ciano
-HISTORY_MSG_CG_ENABLED;Compressão da gama de cores - Ativado
-HISTORY_MSG_CG_MAGENTALIM;Compressão da gama de cores - Limites máximos magenta
-HISTORY_MSG_CG_MAGENTATH;Compressão da gama de cores - Limite magenta
+HISTORY_MSG_CG_CYANDC_AUTO;Compressão da gama de cores - Limites automáticos do ciano
+HISTORY_MSG_CG_CYANDM_AUTO;Compressão da gama de cores - Limites automáticos do magenta
+HISTORY_MSG_CG_CYANDY_AUTO;Compressão da gama de cores - Limites automáticos do amarelo
+HISTORY_MSG_CG_CYANLIM;Compressão da gama de cores - Limite máximo do ciano
+HISTORY_MSG_CG_CYANTH;Compressão da gama de cores - Limite do ciano
+HISTORY_MSG_CG_ENABLED;Compressão da gama de cores - Ativada
+HISTORY_MSG_CG_MAGENTALIM;Compressão da gama de cores - Limite máximo do magenta
+HISTORY_MSG_CG_MAGENTATH;Compressão da gama de cores - Limite do magenta
 HISTORY_MSG_CG_ROLLOFF;Compressão da gama de cores - Rolloff
 HISTORY_MSG_CG_VALUE;Compressão da gama de cores - Potência
-HISTORY_MSG_CG_YELLOWLIM;Compressão da gama de cores - Limites máximos amarelo
-HISTORY_MSG_CG_YELLOWTH;Compressão da gama de cores - Limite amarelo
+HISTORY_MSG_CG_YELLOWLIM;Compressão da gama de cores - Limite máximo do amarelo
+HISTORY_MSG_CG_YELLOWTH;Compressão da gama de cores - Limite do amarelo
 HISTORY_MSG_CLAMPOOG;Recortar cores fora da gama
 HISTORY_MSG_COLORTONING_LABGRID_VALUE;CT - Correção de cor
 HISTORY_MSG_COLORTONING_LABREGION_AB;CT - Correção de cor
@@ -1433,8 +1434,8 @@ HISTORY_MSG_CROP_GUIDE_BLEED_BASIS_CHANGED;Guia de corte - Base da sangria
 HISTORY_MSG_CROP_GUIDE_BLEED_CHANGED;Guia de corte - Sangria
 HISTORY_MSG_CROP_GUIDE_ENABLED;Guia de corte
 HISTORY_MSG_CROP_GUIDE_PRESET_CHANGED;Guia de corte - Predefinição
-HISTORY_MSG_DEHABLACK;Remover neblina preto Bayer
-HISTORY_MSG_DEHABLACKX;Remover neblina preto X-Trans
+HISTORY_MSG_DEHABLACK;Remover neblina - Preto Bayer
+HISTORY_MSG_DEHABLACKX;Remover neblina - Preto X-Trans
 HISTORY_MSG_DEHAZE_DEPTH;Remover neblina - Profundidade
 HISTORY_MSG_DEHAZE_ENABLED;Remover neblina
 HISTORY_MSG_DEHAZE_SATURATION;Remover neblina - Saturação
@@ -1470,24 +1471,24 @@ HISTORY_MSG_FRAMING_MIN_HEIGHT;Moldura - Altura mínima
 HISTORY_MSG_FRAMING_MIN_SIZE_ENABLED;Moldura - Tamanho mínimo
 HISTORY_MSG_FRAMING_MIN_WIDTH;Moldura - Largura mínima
 HISTORY_MSG_FRAMING_ORIENTATION;Moldura - Orientação
-HISTORY_MSG_GAMUTMUNSEL;Gama de cores-Munsell
+HISTORY_MSG_GAMUTMUNSEL;Gama de cores Munsell
 HISTORY_MSG_HISTMATCHING;Curva de Tom Auto-compatível
 HISTORY_MSG_HLBL;Propagação de cor - desfoque
 HISTORY_MSG_HLTH;Inpaint opposed - limite de ganho
-HISTORY_MSG_ICL_LABGRIDCIEXY;Cie xy
+HISTORY_MSG_ICL_LABGRIDCIEXY;CIE xy
 HISTORY_MSG_ICM_AINTENT;Intenção do perfil abstrato
 HISTORY_MSG_ICM_APSAT;Saturação do perfil abstrato
-HISTORY_MSG_ICM_BLUROT;Primárias Rotação do azul
-HISTORY_MSG_ICM_BLUSAT;Primárias Saturação do azul
-HISTORY_MSG_ICM_BLUX;Primárias Azul X
-HISTORY_MSG_ICM_BLUY;Primárias Azul Y
+HISTORY_MSG_ICM_BLUROT;Primárias - Rotação do azul
+HISTORY_MSG_ICM_BLUSAT;Primárias - Saturação do azul
+HISTORY_MSG_ICM_BLUX;Primárias - Azul X
+HISTORY_MSG_ICM_BLUY;Primárias - Azul Y
 HISTORY_MSG_ICM_CAT;Adaptação da matriz
 HISTORY_MSG_ICM_FBW;Preto e Branco
 HISTORY_MSG_ICM_GAMUT;Controle da gama de cores
-HISTORY_MSG_ICM_GREROT;Primárias Rotação do verde
-HISTORY_MSG_ICM_GRESAT;Primárias Saturação do verde
-HISTORY_MSG_ICM_GREX;Primárias Verde X
-HISTORY_MSG_ICM_GREY;Primárias Verde Y
+HISTORY_MSG_ICM_GREROT;Primárias - Rotação do verde
+HISTORY_MSG_ICM_GRESAT;Primárias - Saturação do verde
+HISTORY_MSG_ICM_GREX;Primárias - Verde X
+HISTORY_MSG_ICM_GREY;Primárias - Verde Y
 HISTORY_MSG_ICM_MIDTCIE;Tons médios
 HISTORY_MSG_ICM_OFFSTRC;Compensação
 HISTORY_MSG_ICM_OPACITYW;Compensação
@@ -1496,15 +1497,15 @@ HISTORY_MSG_ICM_OUTPUT_TEMP;Saída IccV4 D iluminante
 HISTORY_MSG_ICM_OUTPUT_TYPE;Tipo de perfil de saída
 HISTORY_MSG_ICM_PRESER;Preservar neutros
 HISTORY_MSG_ICM_PYRWAVTRC;Perfil de contraste
-HISTORY_MSG_ICM_REDROT;Primárias Rotação do vermelho
-HISTORY_MSG_ICM_REDSAT;Primárias Saturação do vermelho
-HISTORY_MSG_ICM_REDX;Primárias Vermelho X
-HISTORY_MSG_ICM_REDY;Primárias Vermelho Y
+HISTORY_MSG_ICM_REDROT;Primárias - Rotação do vermelho
+HISTORY_MSG_ICM_REDSAT;Primárias - Saturação do vermelho
+HISTORY_MSG_ICM_REDX;Primárias - Vermelho X
+HISTORY_MSG_ICM_REDY;Primárias - Vermelho Y
 HISTORY_MSG_ICM_REFI;Refinamento das cores
 HISTORY_MSG_ICM_RESIDTRC;Contraste residual
 HISTORY_MSG_ICM_SHIFTX;Refinamento das cores - Deslocamento x
 HISTORY_MSG_ICM_SHIFTY;Refinamento das cores - Deslocamento y
-HISTORY_MSG_ICM_SIGMATRC;Contraste local Resposta da atenuação
+HISTORY_MSG_ICM_SIGMATRC;Resposta de atenuação do contraste local
 HISTORY_MSG_ICM_SMOOTHCIE;Suavizar realces
 HISTORY_MSG_ICM_SMOOTHCIESLI;Limite de atenuação
 HISTORY_MSG_ICM_TRCEXP;Perfil Abstrato
@@ -1524,22 +1525,22 @@ HISTORY_MSG_LOCALCONTRAST_ENABLED;Contraste Local
 HISTORY_MSG_LOCALCONTRAST_LIGHTNESS;Contraste Local - Claridade
 HISTORY_MSG_LOCALCONTRAST_RADIUS;Contraste Local - Raio
 HISTORY_MSG_LOCALLAB_TE_PIVOT;Local - Equalizador pivô
-HISTORY_MSG_LOCAL_AUTOCAPRADIUS;Local - Sh Raio de captura automático
-HISTORY_MSG_LOCAL_AUTOSHAR;Local - Sh Contraste automático
+HISTORY_MSG_LOCAL_AUTOCAPRADIUS;Local - Nitidez - Raio automático de captura
+HISTORY_MSG_LOCAL_AUTOSHAR;Local - Nitidez - Contraste automático
 HISTORY_MSG_LOCAL_AUTOSP;Local - GHS - SP automático
 HISTORY_MSG_LOCAL_AVOIDNEGATIVE;Local - SC - Pré-filtrar valores zero e negativos
-HISTORY_MSG_LOCAL_BLURCIEDE;Local - CIECAM - Desfoque da detecção de forma
-HISTORY_MSG_LOCAL_CAPRADIUS;Local - Sh Raio de captura
-HISTORY_MSG_LOCAL_CIEMASK_BLURCONT;Local - CIECAM - Máscara desfoque contraste
-HISTORY_MSG_LOCAL_CIEMASK_BLURFFT;Local - CIECAM - Máscara desfoque FFTW
-HISTORY_MSG_LOCAL_CIEMASK_BLURRAD;Local - CIECAM - Máscara raio do desfoque
-HISTORY_MSG_LOCAL_CIEMASK_CHH;Local - CIECAM - Máscara curva h(h)
-HISTORY_MSG_LOCAL_CIEMASK_HIGH;Local - CIECAM - Máscara realces
-HISTORY_MSG_LOCAL_CIEMASK_SHAD;Local - CIECAM - Máscara sombras
-HISTORY_MSG_LOCAL_CIEMASK_STRU;Local - CIECAM - Máscara estrutura
-HISTORY_MSG_LOCAL_CIEMASK_STRU_TOOL;Local - CIECAM - Máscara estrutura como ferramenta
+HISTORY_MSG_LOCAL_BLURCIEDE;Local - CIECAM - Desfoque para detecção de forma
+HISTORY_MSG_LOCAL_CAPRADIUS;Local - Nitidez - Raio de captura
+HISTORY_MSG_LOCAL_CIEMASK_BLURCONT;Local - CIECAM - Contraste do desfoque da máscara
+HISTORY_MSG_LOCAL_CIEMASK_BLURFFT;Local - CIECAM - Desfoque FFTW da máscara
+HISTORY_MSG_LOCAL_CIEMASK_BLURRAD;Local - CIECAM - Raio do desfoque da máscara
+HISTORY_MSG_LOCAL_CIEMASK_CHH;Local - CIECAM - Curva h(h) da máscara
+HISTORY_MSG_LOCAL_CIEMASK_HIGH;Local - CIECAM - Realces da máscara
+HISTORY_MSG_LOCAL_CIEMASK_SHAD;Local - CIECAM - Sombras da máscara
+HISTORY_MSG_LOCAL_CIEMASK_STRU;Local - CIECAM - Estrutura da máscara
+HISTORY_MSG_LOCAL_CIEMASK_STRU_TOOL;Local - CIECAM - Estrutura da máscara como ferramenta
 HISTORY_MSG_LOCAL_CIEMASK_WLC;Local - CIECAM - Máscara wavelet L(L)
-HISTORY_MSG_LOCAL_CIEMASK_WLEV;Local - CIECAM - Máscara níveis wavelet
+HISTORY_MSG_LOCAL_CIEMASK_WLEV;Local - CIECAM - Níveis de wavelet da máscara
 HISTORY_MSG_LOCAL_CIE_ANGGRAD;Local - CIECAM - Ângulo do gradiente
 HISTORY_MSG_LOCAL_CIE_BLACKS;Local - CIECAM - Distribuição dos pretos
 HISTORY_MSG_LOCAL_CIE_BLUXL;Local - CIECAM - Azul X
@@ -1564,7 +1565,7 @@ HISTORY_MSG_LOCAL_CIE_LOGCIEQ;Local - CIECAM - Codificação Log Q
 HISTORY_MSG_LOCAL_CIE_MIDT;Local - CIECAM - Tons médios
 HISTORY_MSG_LOCAL_CIE_MIDTMET;Local - CIECAM - Método dos tons médios
 HISTORY_MSG_LOCAL_CIE_NORM11;Local - CIECAM - Normalizar luminância 5.11
-HISTORY_MSG_LOCAL_CIE_PRIM;Local - CIECAM - Primárias TRC
+HISTORY_MSG_LOCAL_CIE_PRIM;Local - CIECAM - Primárias da TRC
 HISTORY_MSG_LOCAL_CIE_REDXL;Local - CIECAM - Vermelho X
 HISTORY_MSG_LOCAL_CIE_REDYL;Local - CIECAM - Vermelho Y
 HISTORY_MSG_LOCAL_CIE_REFI;Local - CIECAM - Refinamento das cores
@@ -1572,9 +1573,9 @@ HISTORY_MSG_LOCAL_CIE_RGB_BRIGHTHRES;Local - CIECAM - Limite das curvas de brilh
 HISTORY_MSG_LOCAL_CIE_RGB_COLORHBLUE;Local - CIECAM - Matiz azul
 HISTORY_MSG_LOCAL_CIE_RGB_COLORHGREEN;Local - CIECAM - Matiz verde
 HISTORY_MSG_LOCAL_CIE_RGB_COLORHRED;Local - CIECAM - Matiz vermelho
-HISTORY_MSG_LOCAL_CIE_RGB_SCHROMABLUE;Local - CIECAM - Sat azul
-HISTORY_MSG_LOCAL_CIE_RGB_SCHROMAGREEN;Local - CIECAM - Sat verde
-HISTORY_MSG_LOCAL_CIE_RGB_SCHROMARED;Local - CIECAM - Sat vermelho
+HISTORY_MSG_LOCAL_CIE_RGB_SCHROMABLUE;Local - CIECAM - Saturação azul
+HISTORY_MSG_LOCAL_CIE_RGB_SCHROMAGREEN;Local - CIECAM - Saturação verde
+HISTORY_MSG_LOCAL_CIE_RGB_SCHROMARED;Local - CIECAM - Saturação vermelho
 HISTORY_MSG_LOCAL_CIE_RGB_SHAPEBLUE;Local - CIECAM - Brilho azul
 HISTORY_MSG_LOCAL_CIE_RGB_SHAPEGREEN;Local - CIECAM - Brilho verde
 HISTORY_MSG_LOCAL_CIE_RGB_SHAPERED;Local - CIECAM - Brilho vermelho
@@ -1607,29 +1608,29 @@ HISTORY_MSG_LOCAL_CIE_SMOOTH_LUM;Local - CIECAM - Níveis - Modo de luminosidade
 HISTORY_MSG_LOCAL_CIE_STRGRAD;Local - CIECAM - Intensidade do gradiente L
 HISTORY_MSG_LOCAL_CIE_STRLOG;Local - CIECAM - Intensidade da codificação Log
 HISTORY_MSG_LOCAL_CIE_TRC;Local - CIECAM - TRC
-HISTORY_MSG_LOCAL_CIE_WEVMETHOD11;Local CIECAM - Black Ev White Ev
+HISTORY_MSG_LOCAL_CIE_WEVMETHOD11;Local CIECAM - EV do preto e EV do branco
 HISTORY_MSG_LOCAL_CIE_WHITES;Local - CIECAM - Distribuição dos brancos
-HISTORY_MSG_LOCAL_CIE_WHITSIG;Local CIECAM - Sigmoide Ponto branco da tela
-HISTORY_MSG_LOCAL_CONVBOOST;Local - Sh Raio dos cantos
-HISTORY_MSG_LOCAL_CONVGAM;Local - Sh Gama
-HISTORY_MSG_LOCAL_CONVLAT;Local - Sh Iterações dos cantos
-HISTORY_MSG_LOCAL_CONVPROT;Local - Sh Área central protegida
-HISTORY_MSG_LOCAL_DEHAZE_BLACK;Local - Remover neblina Preto
-HISTORY_MSG_LOCAL_DENOAUTO;Local - Redução de ruído Contraste automático
-HISTORY_MSG_LOCAL_DENOCONTRAST;Local - Redução de ruído Limite de contraste
-HISTORY_MSG_LOCAL_DENOCONTRSHOW;Local - Redução de ruído Mostrar máscara de contraste
-HISTORY_MSG_LOCAL_DENOENA;Local - Redução de ruído Ativar limite de contraste
-HISTORY_MSG_LOCAL_DENOMASK;Local - Redução de ruído Máscara de contraste
-HISTORY_MSG_LOCAL_DENOMASKCURV;Local - Redução de ruído Equalizador Máscara de redução de ruído
-HISTORY_MSG_LOCAL_DENORATIO;Local - Redução de ruído Proporção plano-estruturado
+HISTORY_MSG_LOCAL_CIE_WHITSIG;Local CIECAM - Ponto branco de exibição da sigmoide
+HISTORY_MSG_LOCAL_CONVBOOST;Local - Nitidez - Raio dos cantos
+HISTORY_MSG_LOCAL_CONVGAM;Local - Nitidez - Gama
+HISTORY_MSG_LOCAL_CONVLAT;Local - Nitidez - Iterações dos cantos
+HISTORY_MSG_LOCAL_CONVPROT;Local - Nitidez - Área central protegida
+HISTORY_MSG_LOCAL_DEHAZE_BLACK;Local - Remover neblina - Preto
+HISTORY_MSG_LOCAL_DENOAUTO;Local - Redução de ruído - Contraste automático
+HISTORY_MSG_LOCAL_DENOCONTRAST;Local - Redução de ruído - Limite de contraste
+HISTORY_MSG_LOCAL_DENOCONTRSHOW;Local - Redução de ruído - Mostrar máscara de contraste
+HISTORY_MSG_LOCAL_DENOENA;Local - Redução de ruído - Ativar limite de contraste
+HISTORY_MSG_LOCAL_DENOMASK;Local - Redução de ruído - Máscara de contraste
+HISTORY_MSG_LOCAL_DENOMASKCURV;Local - Redução de ruído - Equalizador da máscara de redução de ruído
+HISTORY_MSG_LOCAL_DENORATIO;Local - Redução de ruído - Proporção entre áreas planas e estruturadas
 HISTORY_MSG_LOCAL_FEATHERCIE;Local - CIECAM - Difusão do gradiente
-HISTORY_MSG_LOCAL_FEATHERCOL;Local - Cor Difusão do gradiente
-HISTORY_MSG_LOCAL_FEATHEREXE;Local - Exp Difusão do gradiente
-HISTORY_MSG_LOCAL_FEATHERLOG;Local - Log Difusão do gradiente
-HISTORY_MSG_LOCAL_FEATHERMAS;Local - Máscara comum Difusão do gradiente
-HISTORY_MSG_LOCAL_FEATHERSH;Local - SH Difusão do gradiente
-HISTORY_MSG_LOCAL_FEATHERVIB;Local - Vibração Difusão do gradiente
-HISTORY_MSG_LOCAL_FEATHERWAV;Local - Wavelet Difusão do gradiente
+HISTORY_MSG_LOCAL_FEATHERCOL;Local - Cor - Difusão do gradiente
+HISTORY_MSG_LOCAL_FEATHEREXE;Local - Exp - Difusão do gradiente
+HISTORY_MSG_LOCAL_FEATHERLOG;Local - Log - Difusão do gradiente
+HISTORY_MSG_LOCAL_FEATHERMAS;Local - Máscara comum - Difusão do gradiente
+HISTORY_MSG_LOCAL_FEATHERSH;Local - SH - Difusão do gradiente
+HISTORY_MSG_LOCAL_FEATHERVIB;Local - Vibração - Difusão do gradiente
+HISTORY_MSG_LOCAL_FEATHERWAV;Local - Wavelet - Difusão do gradiente
 HISTORY_MSG_LOCAL_GAMUTMUNSEL;Local - SC - Evitar mudança de cor
 HISTORY_MSG_LOCAL_GHSMETHOD;Local - GHS - Método
 HISTORY_MSG_LOCAL_GHS_AGX;Local - GHS - Matriz
@@ -1648,14 +1649,14 @@ HISTORY_MSG_LOCAL_GHS_MID;Local - GHS - Tons médios
 HISTORY_MSG_LOCAL_GHS_SLOPE;Local - GHS - Fator de declive Lab
 HISTORY_MSG_LOCAL_GHS_SMOOTH;Local - GHS - Atenuação dos realces
 HISTORY_MSG_LOCAL_GHS_SP;Local - GHS - Ponto de simetria
-HISTORY_MSG_LOCAL_GRADWAV;Local - Wavelet Níveis do gradiente
-HISTORY_MSG_LOCAL_LIMITWAV;Local - Wavelet Impedir decomposição
+HISTORY_MSG_LOCAL_GRADWAV;Local - Níveis do gradiente wavelet
+HISTORY_MSG_LOCAL_LIMITWAV;Local - Wavelet - Impedir decomposição
 HISTORY_MSG_LOCAL_LOCKMADL;Local - Redução de ruído Travar MadL
 HISTORY_MSG_LOCAL_LOCKMADL2;Local - MadL manual
 HISTORY_MSG_LOCAL_LOCKMADLS;Local - Redução de ruído - MadL
 HISTORY_MSG_LOCAL_LOGCIE12;Local - CIECAM - Codificação Log
 HISTORY_MSG_LOCAL_LOG_BLACKS;Local - Log Distribuição dos pretos
-HISTORY_MSG_LOCAL_LOG_COMPR;Local - Log Comprimir brilho
+HISTORY_MSG_LOCAL_LOG_COMPR;Local - Log - Compressão do brilho
 HISTORY_MSG_LOCAL_LOG_SAT;Local - Log Controle de saturação
 HISTORY_MSG_LOCAL_LOG_WHITES;Local - Log Distribuição dos brancos
 HISTORY_MSG_LOCAL_MICH_BLACK;Local - Michaelis-Menten Subtrair preto
@@ -1671,21 +1672,21 @@ HISTORY_MSG_LOCAL_NLITER;Local - Nlmeans - Iterações
 HISTORY_MSG_LOCAL_OFFSETWAV;Local - Wavelet Compensação
 HISTORY_MSG_LOCAL_PROCESSWAV;Local - Wavelet Mostrar modificações
 HISTORY_MSG_LOCAL_QJMETHOD;Local - CIECAM - Operador de mapeamento de tom Q e J
-HISTORY_MSG_LOCAL_SHARITERCHECK;Local - Sh Limitar iterações automaticamente
-HISTORY_MSG_LOCAL_SHARREPAR;Local - Sh Intensidade
-HISTORY_MSG_LOCAL_SHARSHOW;Local - Sh Mostrar máscara de contraste
+HISTORY_MSG_LOCAL_SHARITERCHECK;Local - Nitidez - Limitar iterações automaticamente
+HISTORY_MSG_LOCAL_SHARREPAR;Local - Nitidez - Intensidade
+HISTORY_MSG_LOCAL_SHARSHOW;Local - Nitidez - Mostrar máscara de contraste
 HISTORY_MSG_LOCAL_SIGBLCIE;Local - CIECAM Mistura 5.11
 HISTORY_MSG_LOCAL_SIGDACIE;Local - CIECAM Contraste 5.11
-HISTORY_MSG_LOCAL_SIGFORCEBW;Local - Jz White Ev e Black Ev 5.11
-HISTORY_MSG_LOCAL_SIGJZ11;Local - Jz Sigmoide J 5.11
-HISTORY_MSG_LOCAL_SIGJZ11BL;Local - Jz Mistura 5.11
-HISTORY_MSG_LOCAL_SIGJZ11CONT;Local - Jz Contraste 5.11
+HISTORY_MSG_LOCAL_SIGFORCEBW;Local - Jz - EV do branco e EV do preto 5.11
+HISTORY_MSG_LOCAL_SIGJZ11;Local - Jz - Sigmoide J 5.11
+HISTORY_MSG_LOCAL_SIGJZ11BL;Local - Jz - Mistura 5.11
+HISTORY_MSG_LOCAL_SIGJZ11CONT;Local - Jz - Contraste 5.11
 HISTORY_MSG_LOCAL_SIGJZ11GRAY;Local - Jz Limite 5.11
 HISTORY_MSG_LOCAL_SIGQ11;Local - CIECAM Sigmoide Q - obsoleto
-HISTORY_MSG_LOCAL_SIGQ12;Local - CIECAM Sigmoide Q e baseado em declive
+HISTORY_MSG_LOCAL_SIGQ12;Local - CIECAM - Sigmoide Q e método baseado em declive
 HISTORY_MSG_LOCAL_SIGSENSICIE;Local - CIECAM Adaptabilidade 5.11
 HISTORY_MSG_LOCAL_SIGTHCIE;Local - CIECAM Limite 5.11
-HISTORY_MSG_LOCAL_TMO_SATUR;Local Exp Fattal Saturação
+HISTORY_MSG_LOCAL_TMO_SATUR;Local - Exp - Saturação Fattal
 HISTORY_MSG_METADATA_MODE;Modo de cópia de metadados
 HISTORY_MSG_MICROCONTRAST_CONTRAST;Microcontraste - Limite de contraste
 HISTORY_MSG_PDSHARPEN_AUTO_CONTRAST;CS - Limite automático
@@ -1705,13 +1706,13 @@ HISTORY_MSG_PERSP_CAM_SHIFT;Perspectiva - Câmera
 HISTORY_MSG_PERSP_CTRL_LINE;Perspectiva - Linhas de controle
 HISTORY_MSG_PERSP_METHOD;Perspectiva - Método
 HISTORY_MSG_PERSP_PROJ_ANGLE;Perspectiva - Recuperação
-HISTORY_MSG_PERSP_PROJ_ROTATE;Perspectiva - Rotação PCA
-HISTORY_MSG_PERSP_PROJ_SHIFT;Perspectiva - PCA
+HISTORY_MSG_PERSP_PROJ_ROTATE;Perspectiva - Rotação do ajuste pós-correção
+HISTORY_MSG_PERSP_PROJ_SHIFT;Perspectiva - Ajuste pós-correção
 HISTORY_MSG_PIXELSHIFT_AVERAGE;PS - Média
 HISTORY_MSG_PIXELSHIFT_DEMOSAIC;PS - Método Demosaico para Movimento
 HISTORY_MSG_PREPROCESS_LINEDENOISE_DIRECTION;Direção do filtro de ruído de linha
 HISTORY_MSG_PREPROCESS_PDAFLINESFILTER;Filtros de linha PDAF
-HISTORY_MSG_PREPROCWB_MODE;Modo do WB de pré-processamento
+HISTORY_MSG_PREPROCWB_MODE;Modo do balanço de branco do pré-processamento
 HISTORY_MSG_PROTAB;Proteção
 HISTORY_MSG_PRSHARPEN_CONTRAST;PRS - Limite de contraste
 HISTORY_MSG_RANGEAB;Faixa ab
@@ -1724,15 +1725,15 @@ HISTORY_MSG_RESIZE_SHORTEDGE;Redimensionar - Lado menor
 HISTORY_MSG_SHARPENING_BLUR;Nitidez - Raio do desfoque
 HISTORY_MSG_SHARPENING_CONTRAST;Nitidez - Limite de contraste
 HISTORY_MSG_SH_COLORSPACE;S/H - Espaço de cor
-HISTORY_MSG_SIGMACOL;Croma Resposta da atenuação
-HISTORY_MSG_SIGMADIR;Dir Resposta da atenuação
-HISTORY_MSG_SIGMAFIN;Contraste final Resposta da atenuação
-HISTORY_MSG_SIGMATON;Tonificação Resposta da atenuação
+HISTORY_MSG_SIGMACOL;Resposta de atenuação do croma
+HISTORY_MSG_SIGMADIR;Resposta de atenuação direcional
+HISTORY_MSG_SIGMAFIN;Resposta de atenuação do contraste final
+HISTORY_MSG_SIGMATON;Resposta de atenuação da tonificação
 HISTORY_MSG_SOFTLIGHT_ENABLED;Luz suave
 HISTORY_MSG_SOFTLIGHT_STRENGTH;Luz suave - Intensidade
 HISTORY_MSG_SPOT;Remoção de manchas
-HISTORY_MSG_SPOT_ENTRY;Remoção de manchas - Ponto modif.
-HISTORY_MSG_TEMPOUT;CAM02 temperatura automática
+HISTORY_MSG_SPOT_ENTRY;Remoção de manchas - Modificação do ponto
+HISTORY_MSG_TEMPOUT;CAM02 - Temperatura automática
 HISTORY_MSG_THRESWAV;Limite de balanço
 HISTORY_MSG_TM_FATTAL_ANCHOR;DRC - Âncora
 HISTORY_MSG_TONE_EQUALIZER_BANDS;Equalizador de tons - Bandas
@@ -1748,18 +1749,18 @@ HISTORY_MSG_WAVBALCHROM;Equalizador de crominância
 HISTORY_MSG_WAVBALLUM;Equalizador de luminância
 HISTORY_MSG_WAVBL;Níveis de desfoque
 HISTORY_MSG_WAVCHR;Níveis de desfoque - desfoque de croma
-HISTORY_MSG_WAVCHROMCO;Croma grosso
+HISTORY_MSG_WAVCHROMCO;Croma grosseiro
 HISTORY_MSG_WAVCHROMFI;Croma fino
 HISTORY_MSG_WAVCLARI;Clareza
 HISTORY_MSG_WAVDENLH;Nível 5
 HISTORY_MSG_WAVDENOISE;Contraste local
-HISTORY_MSG_WAVDENOISEH;Níveis altos Contraste local
+HISTORY_MSG_WAVDENOISEH;Contraste local em níveis altos
 HISTORY_MSG_WAVDETEND;Detalhes suaves
-HISTORY_MSG_WAVEDGS;Parada nas bordas
-HISTORY_MSG_WAVGUIDH;Contraste local-Equalizador de matiz
+HISTORY_MSG_WAVEDGS;Preservação de bordas
+HISTORY_MSG_WAVGUIDH;Contraste local - Equalizador de matiz
 HISTORY_MSG_WAVHUE;Equalizador de matiz
 HISTORY_MSG_WAVLABGRID_VALUE;Tonificação - excluir cores
-HISTORY_MSG_WAVLEVDEN;Contraste local de nível alto
+HISTORY_MSG_WAVLEVDEN;Contraste local em níveis altos
 HISTORY_MSG_WAVLEVELSIGM;Redução de ruído - raio
 HISTORY_MSG_WAVLEVSIGM;Raio
 HISTORY_MSG_WAVLIMDEN;Interação 56 14
@@ -1770,7 +1771,7 @@ HISTORY_MSG_WAVMIXMET;Contraste local de referência
 HISTORY_MSG_WAVOFFSET;Compensação
 HISTORY_MSG_WAVOLDSH;Algoritmo antigo
 HISTORY_MSG_WAVQUAMET;Modo de redução de ruído
-HISTORY_MSG_WAVRADIUS;Raio sombras-realces
+HISTORY_MSG_WAVRADIUS;Raio de sombras/realces
 HISTORY_MSG_WAVSCALE;Escala
 HISTORY_MSG_WAVSHOWMASK;Mostrar máscara wavelet
 HISTORY_MSG_WAVSIGM;Sigma
@@ -1778,14 +1779,14 @@ HISTORY_MSG_WAVSIGMA;Resposta da atenuação
 HISTORY_MSG_WAVSLIMET;Método
 HISTORY_MSG_WAVSOFTRAD;Raio suave da clareza
 HISTORY_MSG_WAVSOFTRADEND;Raio suave final
-HISTORY_MSG_WAVSTREND;Intensidade suave
+HISTORY_MSG_WAVSTREND;Intensidade da suavização
 HISTORY_MSG_WAVTHRDEN;Limite do contraste local
 HISTORY_MSG_WAVTHREND;Limite do contraste local
 HISTORY_MSG_WAVUSHAMET;Método da clareza
 HISTORY_MSG_WBALANCE_OBSERVER10;Observador 10°
 HISTORY_MSG_WBITC_CUSTOM;Itcwb Personalizado
 HISTORY_MSG_WBITC_DELTA;Itcwb Delta do verde
-HISTORY_MSG_WBITC_FGREEN;Itcwb Verde - student
+HISTORY_MSG_WBITC_FGREEN;Itcwb Verde - Student
 HISTORY_MSG_WBITC_FORCE;Itcwb Forçar
 HISTORY_MSG_WBITC_GREEN;Refinamento do verde
 HISTORY_MSG_WBITC_MINSIZE;Tamanho mínimo do patch
@@ -2020,7 +2021,7 @@ PARTIALPASTE_FLATFIELDBLURRADIUS;Raio de desfoque de campo plano
 PARTIALPASTE_FLATFIELDBLURTYPE;Tipo de desfoque de campo plano
 PARTIALPASTE_FLATFIELDCLIPCONTROL;Controle de clipe de campo plano
 PARTIALPASTE_FLATFIELDFILE;Arquivo de campo plano
-PARTIALPASTE_FLATFIELDFROMMETADATA;Flat-field dos metadados
+PARTIALPASTE_FLATFIELDFROMMETADATA;Campo plano dos metadados
 PARTIALPASTE_FRAMING;Moldura
 PARTIALPASTE_GRADIENT;Filtro graduado
 PARTIALPASTE_HSVEQUALIZER;Equalizador HSV
@@ -2249,7 +2250,7 @@ PREFERENCES_RAW_DECODER_ENABLE_LIBRAW;Usar LibRaw
 PREFERENCES_REMEMBERZOOMPAN;Lembre-se de zoom % e compensar pan
 PREFERENCES_REMEMBERZOOMPAN_TOOLTIP;Lembre-se do zoom % e de compensar o pan da imagem atual ao abrir uma nova imagem.\n\nEsta opção só funciona em "Modo da Aba do Editor Único" e quando "o método Demosaico utilizado para a pré-visualização em <100% zoom" está definido como "Como no PP3".
 PREFERENCES_RESET_TO_DEFAULT;Restaurar Preferências
-PREFERENCES_RESET_TO_DEFAULT_CONFIRM_PROMPT;Restaurar todas as preferências para os valores padrão? Esta ação não pode ser desfeita.\n\nAlgumas alterações podem exigir que o aplicativo seja reiniciado para ter efeito completo.
+PREFERENCES_RESET_TO_DEFAULT_CONFIRM_PROMPT;Restaurar todas as preferências para os valores padrão? Esta ação não pode ser desfeita.\n\nAlgumas alterações podem exigir que o aplicativo seja reiniciado para serem aplicadas integralmente.
 PREFERENCES_SAVE_TP_OPEN_NOW;Salvar estado das ferramentas recolhidas/expandidas agora
 PREFERENCES_SELECTLANG;Selecione linguagem
 PREFERENCES_SERIALIZE_TIFF_READ;Configurações de leitura TIFF
@@ -2362,7 +2363,7 @@ QUEUE_DESTPREVIEW_TOOLTIP;O caminho de destino da primeira imagem selecionada ap
 QUEUE_FORMAT_TITLE;Formato de arquivo
 QUEUE_LOCATION_FOLDER;Salvar na pasta
 QUEUE_LOCATION_TEMPLATE;Use modelo
-QUEUE_LOCATION_TEMPLATE_HELP_BUTTON_TOOLTIP;Mostrar ou ocultar um painel de ajuda com instruções para criar modelos de local
+QUEUE_LOCATION_TEMPLATE_HELP_BUTTON_TOOLTIP;Mostrar ou ocultar um painel de ajuda com instruções para criar modelos de caminho de saída
 QUEUE_LOCATION_TEMPLATE_HELP_EXAMPLES_BODY;Se você quiser salvar a imagem de saída junto à imagem de origem, escreva:\n<b>%p1/%f</b>\n\nSe você quiser salvar a imagem de saída em uma pasta chamada '<i>converted</i>' localizada na pasta da foto de origem, escreva:\n<b>%p1/converted/%f</b>\n\nSe você quiser que o nome da pasta de saída inclua o formato (extensão do nome do arquivo) da imagem de saída, escreva:\n<b>%p1/converted_%e/%f</b>\n\nSe você quiser salvar a imagem de saída em\n'<i>/home/tom/photos/converted/2010-10-31</i>', escreva:\n<b>%p-3/converted/%P-4/%f</b>
 QUEUE_LOCATION_TEMPLATE_HELP_EXAMPLES_TITLE;Exemplos comuns
 QUEUE_LOCATION_TEMPLATE_HELP_FORMAT_BODY;<b>%e</b> será substituído pelo formato de saída da foto, determinado pela extensão do nome do arquivo de saída.
@@ -3167,7 +3168,7 @@ TP_LOCALLAB_BALANH;Balanço matiz-croma
 TP_LOCALLAB_BALAN_TOOLTIP;Altera os parâmetros do algoritmo ΔE.\nLeva em conta mais ou menos a*b* ou L*, ou mais ou menos C ou H.\nNão vale para a Redução de Ruído.
 TP_LOCALLAB_BASELOG;Faixa de sombras (base do logaritmo)
 TP_LOCALLAB_BILATERAL;Filtro bilateral
-TP_LOCALLAB_BLACK_EV;Black Ev
+TP_LOCALLAB_BLACK_EV;EV do preto
 TP_LOCALLAB_BLCO;Somente crominância
 TP_LOCALLAB_BLENDMASKCOL;Mistura
 TP_LOCALLAB_BLENDMASKMASK;Somar/subtrair máscara de luma
@@ -3206,7 +3207,7 @@ TP_LOCALLAB_BWEVNONE11;Nenhum
 TP_LOCALLAB_BWEVSIG;Sigmoide
 TP_LOCALLAB_BWEVSIG11;Ativado
 TP_LOCALLAB_BWEVSLOP;Baseado em declive
-TP_LOCALLAB_BWFORCE;Usa Black Ev e White Ev
+TP_LOCALLAB_BWFORCE;Usa EV do preto e EV do branco
 TP_LOCALLAB_CAM16PQREMAP;HDR PQ (Luminância de pico)
 TP_LOCALLAB_CAM16PQREMAP_TOOLTIP;PQ (Perceptual Quantizer) adaptado ao CAM16 (experimental). Permite mudar a função PQ interna (geralmente 10000 cd/m2 - padrão 100 cd/m2 - desativada em 100 cd/m2).\nPode ser usado para se adaptar a diferentes dispositivos e imagens, por exemplo, para casar o processamento CAM16 com o brilho máximo de um monitor de 400cd/m2.
 TP_LOCALLAB_CAM16_FRA;Ajustes de Imagem CAM16
@@ -3543,7 +3544,7 @@ TP_LOCALLAB_INVERS;Inverso
 TP_LOCALLAB_INVERS_TOOLTIP;Menos possibilidades se selecionado (Inverso).\n\nAlternativa: use dois pontos\nPrimeiro ponto:\n Imagem inteira\n \nSegundo ponto: Ponto de exclusão\n\n O Inverso ativa esta ferramenta na área fora do ponto, enquanto a área dentro do ponto não é afetada pela ferramenta.
 TP_LOCALLAB_INVMASK;Algoritmo inverso
 TP_LOCALLAB_ISOGR;Distribuição (ISO)
-TP_LOCALLAB_JAB;Usa Black Ev e White Ev
+TP_LOCALLAB_JAB;Usa EV do preto e EV do branco
 TP_LOCALLAB_JABADAP_TOOLTIP;Adaptação perceptualmente uniforme.\nAjusta automaticamente a relação entre Jz e a saturação levando em conta a 'Luminância absoluta'.
 TP_LOCALLAB_JZ100;Referência Jz 100cd/m2
 TP_LOCALLAB_JZ100_TOOLTIP;Ajusta automaticamente o nível de referência Jz de 100 cd/m2 (sinal da imagem).\nAltera o nível de saturação e a ação da 'Adaptação PU' (adaptação perceptualmente uniforme).
@@ -3561,7 +3562,7 @@ TP_LOCALLAB_JZHJZFRA;Curva Jz(Hz)
 TP_LOCALLAB_JZHUECIE;Rotação do matiz
 TP_LOCALLAB_JZLIGHT;Brilho
 TP_LOCALLAB_JZLOG;Codificação Log Jz
-TP_LOCALLAB_JZLOGWBS_TOOLTIP;Os ajustes de Black Ev e White Ev podem ser diferentes conforme se use a Codificação Log ou a Sigmoide.\nNa Sigmoide, pode ser preciso alterar (aumentar, na maioria dos casos) o White Ev para obter uma melhor renderização dos realces, do contraste e da saturação.
+TP_LOCALLAB_JZLOGWBS_TOOLTIP;Os ajustes de EV do preto e EV do branco podem ser diferentes conforme se use a Codificação Log ou a Sigmoide.\nNa Sigmoide, pode ser preciso alterar (aumentar, na maioria dos casos) o EV do branco para obter uma melhor renderização dos realces, do contraste e da saturação.
 TP_LOCALLAB_JZLOGWB_TOOLTIP;Se Auto estiver ativado, calcula e ajusta os níveis de Ev e a 'Luminância média Yb%' da área do ponto. Os valores resultantes serão usados por todas as operações Jz, incluindo a 'Codificação Log Jz'.\nTambém calcula a luminância absoluta no momento da captura.
 TP_LOCALLAB_JZLOGYBOUT_TOOLTIP;Yb é a luminância relativa do fundo, expressa em porcentagem de cinza. O cinza 18% corresponde a uma luminância de fundo de 50% quando expressa em CIE L.\nO dado se baseia na luminância média da imagem.\nQuando usada com a Codificação Log, a luminância média serve para determinar o ganho a aplicar ao sinal antes da Codificação Log. Valores menores de luminância média resultam em mais ganho.
 TP_LOCALLAB_JZMODECAM_TOOLTIP;Jz (só no modo 'Avançado'). Só funciona se o dispositivo de saída (monitor) for HDR (luminância de pico acima de 100 cd/m2 - idealmente entre 4000 e 10000 cd/m2. Luminância do ponto preto abaixo de 0.005 cd/m2). Isso pressupõe a) que o ICC-PCS da tela use Jzazbz (ou XYZ), b) que trabalhe em precisão real, c) que o monitor esteja calibrado (se possível com gama de cores DCI-P3 ou Rec-2020), d) que o gama usual (sRGB ou BT709) seja substituído por uma função Perceptual Quantiser (PQ).
@@ -3607,7 +3608,7 @@ TP_LOCALLAB_LIMITWAV;Proteger sombras e realces extremos
 TP_LOCALLAB_LIMITWAV_TOOLTIP;Impede que as funções wavelet modifiquem o contraste nas sombras e nos realces extremos.
 TP_LOCALLAB_LINEAR;Linearidade
 TP_LOCALLAB_LIST_NAME;Adicionar ferramenta ao ponto atual...
-TP_LOCALLAB_LIST_TOOLTIP;Você pode escolher 3 níveis de complexidade para cada ferramenta: Básico, Padrão e Avançado.\nA configuração padrão de todas as ferramentas é Básico, mas isso pode ser alterado na janela Preferências.\nVocê também pode mudar o nível de complexidade de cada ferramenta durante a edição.
+TP_LOCALLAB_LIST_TOOLTIP;Você pode escolher 3 níveis de complexidade para cada ferramenta: Básico, Padrão e Avançado.\nO nível padrão de todas as ferramentas é Básico, mas isso pode ser alterado na janela Preferências.\nVocê também pode mudar o nível de complexidade de cada ferramenta durante a edição.
 TP_LOCALLAB_LMASK_LEVEL_TOOLTIP;Permite diminuir ou aumentar o efeito em níveis de detalhe específicos da máscara, atingindo certas zonas de luminância (em geral as mais claras).
 TP_LOCALLAB_LMASK_LL_TOOLTIP;Permite alterar livremente o contraste da máscara.\n Tem função parecida com a dos controles Gama e Declive.\n Permite atingir certas partes da imagem (geralmente as partes mais claras da máscara, usando a curva para excluir as partes mais escuras). Pode criar artefatos.
 TP_LOCALLAB_LOCCONT;Máscara de Nitidez
@@ -3633,8 +3634,8 @@ TP_LOCALLAB_LOGBASE_TOOLTIP;Padrão = 2.\nValores menores que 2 reduzem a ação
 TP_LOCALLAB_LOGCATAD_TOOLTIP;A adaptação cromática permite interpretar uma cor de acordo com seu ambiente espaço-temporal.\nÚtil quando o balanço de branco se afasta muito da referência D50.\nAdapta as cores ao iluminante do dispositivo de saída.
 TP_LOCALLAB_LOGCIE;Codificação Log
 TP_LOCALLAB_LOGCIEQ;Codificação Log Q com CIECAM (obsoleto)
-TP_LOCALLAB_LOGCIEQ_TOOLTIP;Marcar a caixa permite alternar entre a Codificação Log baseada nos 3 canais RGB e a Codificação Log baseada só no canal de brilho (Q) do CIECAM.\nUsar o canal Q em vez dos canais RGB ajuda a evitar efeitos de borda indesejados, como desvios de matiz e de saturação.\nPorém, as configurações são mais difíceis de otimizar, porque o Q não tem limite e o CIECAM altera os dados para levar em conta as condições de ambiente, o contraste simultâneo etc.\nPode ser preciso ajustar o seguinte:\n   Condições de Cena: Luminância média (Yb), Distribuição dos brancos e pretos, Black Ev, White Ev.\n   Ajustes dos Dados de Origem: Compressão do brilho, Intensidade.\n\nObservação: ao usar a Codificação Log (Q), cuidado para não ativar a opção Desativar CIECAM no menu Ambiente das Condições de Cena.
-TP_LOCALLAB_LOGCIE_TOOLTIP;Permite usar Black Ev, White Ev, Distribuição dos brancos e pretos, Luminância média da cena (Yb%) e Luminância média da visualização (Yb%) para o mapeamento de tom usando a 'Codificação Log' com Compressão do brilho.
+TP_LOCALLAB_LOGCIEQ_TOOLTIP;Marcar a caixa permite alternar entre a Codificação Log baseada nos 3 canais RGB e a Codificação Log baseada só no canal de brilho (Q) do CIECAM.\nUsar o canal Q em vez dos canais RGB ajuda a evitar efeitos de borda indesejados, como desvios de matiz e de saturação.\nPorém, as configurações são mais difíceis de otimizar, porque o Q não tem limite e o CIECAM altera os dados para levar em conta as condições de ambiente, o contraste simultâneo etc.\nPode ser preciso ajustar o seguinte:\n   Condições de Cena: Luminância média (Yb), Distribuição dos brancos e pretos, EV do preto, EV do branco.\n   Ajustes dos Dados de Origem: Compressão do brilho, Intensidade.\n\nObservação: ao usar a Codificação Log (Q), cuidado para não ativar a opção Desativar CIECAM no menu Ambiente das Condições de Cena.
+TP_LOCALLAB_LOGCIE_TOOLTIP;Permite usar EV do preto, EV do branco, Distribuição dos brancos e pretos, Luminância média da cena (Yb%) e Luminância média da visualização (Yb%) para o mapeamento de tom usando a 'Codificação Log' com Compressão do brilho.
 TP_LOCALLAB_LOGCOLORFL;Colorido (M)
 TP_LOCALLAB_LOGCOLORF_TOOLTIP;Quantidade percebida de matiz em relação ao cinza.\nIndica se um estímulo parece mais ou menos colorido.
 TP_LOCALLAB_LOGCONQL;Contraste (Q)
@@ -3755,7 +3756,7 @@ TP_LOCALLAB_MERNIN;Tela
 TP_LOCALLAB_MERONE;Normal
 TP_LOCALLAB_MERSAT;Saturação
 TP_LOCALLAB_MERSEV;Luz Suave (antiga)
-TP_LOCALLAB_MERSEV0;Luz Suave Ilusão
+TP_LOCALLAB_MERSEV0;Ilusão de Luz Suave
 TP_LOCALLAB_MERSEV1;Luz Suave W3C
 TP_LOCALLAB_MERSEV2;Luz Forte
 TP_LOCALLAB_MERSIX;Divisão
@@ -3769,7 +3770,7 @@ TP_LOCALLAB_METHOD_TOOLTIP;'Aprimorado + redução de ruído de croma' aumenta b
 TP_LOCALLAB_MICHBLACK;Subtrair preto linear
 TP_LOCALLAB_MICHBLWH;Subtrair preto=%1 Ponto branco=%2
 TP_LOCALLAB_MICHBLWHNO;---
-TP_LOCALLAB_MICHBLWH_TOOLTIP;Permite ver o efeito das duas caixas de seleção:\n * Subtrair preto: reduz o valor do ponto preto linear quase a zero, subtraindo o valor indicado.\n * Ponto branco: depois de subtrair o ponto preto, os valores RGB são divididos pela ‘Amplitude dinâmica linear’ (ou seja, o valor do ponto branco exibido menos o ponto preto antigo).\n\n Reduzir o ponto preto quase a zero e levar em conta a amplitude dinâmica linear como descrito permite ao algoritmo produzir um contraste melhor e considerar melhor a gama de cores real).\n Ativar a ‘Matriz JDx’ reduz a ‘Amplitude dinâmica linear’ e altera o equilíbrio de cores.
+TP_LOCALLAB_MICHBLWH_TOOLTIP;Permite ver o efeito das duas caixas de seleção:\n * Subtrair preto: reduz o valor do ponto preto linear quase a zero, subtraindo o valor indicado.\n * Ponto branco: depois de subtrair o ponto preto, os valores RGB são divididos pela ‘Amplitude dinâmica linear’ (ou seja, o valor do ponto branco exibido menos o ponto preto antigo).\n\n Reduzir o ponto preto quase a zero e levar em conta a amplitude dinâmica linear como descrito permite ao algoritmo produzir um contraste melhor e considerar melhor a gama de cores real.\n Ativar a ‘Matriz JDx’ reduz a ‘Amplitude dinâmica linear’ e altera o equilíbrio de cores.
 TP_LOCALLAB_MICHDR_TOOLTIP; Subtrair preto linear: reduz os valores do ponto preto linear quase a zero. Isso aproveita ao máximo os dados disponíveis, aumentando o contraste geral e reduzindo os efeitos de névoa.\n\nAmplitude dinâmica linear: permite incluir os dados que estão fora da gama de cores (no caso de pores do sol, por exemplo). Ativar ‘Reconstrução de realce’ > Propagação de Cor pode trazer uma melhora significativa.\n\nLimite de atenuação: usa uma função exponencial para reduzir os realces que podem causar ultrapassagem da gama de cores.
 TP_LOCALLAB_MICHEXP;Exposição (Ev)
 TP_LOCALLAB_MICHFRA;Configurações de Michaelis-Menten
@@ -3813,14 +3814,14 @@ TP_LOCALLAB_NLITER;Iterações
 TP_LOCALLAB_NLLUM;Intensidade
 TP_LOCALLAB_NLPAT;Tamanho máximo do patch
 TP_LOCALLAB_NLRAD;Tamanho máximo do raio
-TP_LOCALLAB_NOISECHROCOARSE;Croma grosso (Wav)
-TP_LOCALLAB_NOISECHROC_TOOLTIP;Se maior que zero, o algoritmo de alta qualidade é ativado.\nO grosso vale para o controle >=0.02.
+TP_LOCALLAB_NOISECHROCOARSE;Croma grosseiro (Wav)
+TP_LOCALLAB_NOISECHROC_TOOLTIP;Se maior que zero, o algoritmo de alta qualidade é ativado.\nO grosseiro vale para o controle >=0.02.
 TP_LOCALLAB_NOISECHRODETAIL;Recuperação de detalhes de croma
 TP_LOCALLAB_NOISECHROFINE;Croma fino (Wav)
 TP_LOCALLAB_NOISEGAM;Gama
 TP_LOCALLAB_NOISEGAM_TOOLTIP;Se gama = 1, é usada a luminância 'Lab'. Se gama = 3.0, é usada a luminância 'linear'.\nValores menores preservam detalhes e textura, valores maiores aumentam a redução de ruído.
 TP_LOCALLAB_NOISELEQUAL;Equalizador branco-preto
-TP_LOCALLAB_NOISELUMCOARSE;Luminância grossa (Wav)
+TP_LOCALLAB_NOISELUMCOARSE;Luminância grosseira (Wav)
 TP_LOCALLAB_NOISELUMDETAIL;Recuperação de detalhes de luma
 TP_LOCALLAB_NOISELUMFINE;Luminância fina 1 (Wav)
 TP_LOCALLAB_NOISELUMFINETWO;Luminância fina 2 (Wav)
@@ -3917,7 +3918,7 @@ TP_LOCALLAB_SENSIEXCLU_TOOLTIP;Ajusta as cores a excluir.
 TP_LOCALLAB_SENSIMASK_TOOLTIP;Ajuste de escopo específico da ferramenta de máscara comum.\nAtua na diferença entre a imagem original e a máscara.\nUsa as referências de luma, croma e matiz do centro do ponto\n\nVocê também pode ajustar o ΔE da própria máscara usando 'Escopo (máscara de imagem ΔE)' em 'Configurações' > 'Máscara e Mesclagem'.
 TP_LOCALLAB_SENSI_TOOLTIP;Ajusta o escopo da ação:\nValores pequenos limitam a ação a cores parecidas com as do centro do ponto.\nValores altos deixam a ferramenta atuar numa faixa maior de cores.
 TP_LOCALLAB_SETTINGS;Configurações
-TP_LOCALLAB_SH1;Sombras Realces
+TP_LOCALLAB_SH1;Sombras/Realces
 TP_LOCALLAB_SH2;Equalizador
 TP_LOCALLAB_SH3;Estiramento Hiperbólico Generalizado (GHS)
 TP_LOCALLAB_SH4;Mapeador de Tom Michaelis-Menten (MM)
@@ -3926,7 +3927,7 @@ TP_LOCALLAB_SHADEXCOMP;Compressão das sombras
 TP_LOCALLAB_SHADHIGH;Equalização e Pré-Mapeamento de Tom
 TP_LOCALLAB_SHADHMASK_TOOLTIP;Abaixa os realces da máscara do mesmo jeito que o algoritmo de sombras/realces.
 TP_LOCALLAB_SHADMASK_TOOLTIP;Levanta as sombras da máscara do mesmo jeito que o algoritmo de sombras/realces.
-TP_LOCALLAB_SHADOWHIGHLIGHT_TOOLTIP;Ajuste as sombras e os realces com os controles de 'Sombras Realces', o 'Equalizador de Tons', o 'Estiramento Hiperbólico Generalizado' (GHS) ou o 'Mapeamento de tom de Michaelis-Menten' (MM).\nPode ser usado no lugar do módulo Exposição ou junto com ele, ou, no caso do GHS / MM, como mapeador de tom.
+TP_LOCALLAB_SHADOWHIGHLIGHT_TOOLTIP;Ajuste as sombras e os realces com os controles de 'Sombras/Realces', o 'Equalizador de Tons', o 'Estiramento Hiperbólico Generalizado' (GHS) ou o 'Mapeamento de tom de Michaelis-Menten' (MM).\nPode ser usado no lugar do módulo Exposição ou junto com ele, ou, no caso do GHS / MM, como mapeador de tom.
 TP_LOCALLAB_SHAMASKCOL;Sombras
 TP_LOCALLAB_SHAPETYPE;Forma do ponto
 TP_LOCALLAB_SHAPE_TOOLTIP;'Elipse' é o modo normal.\n 'Retângulo' pode ser usado em certos casos, por exemplo para trabalhar no modo imagem inteira colocando os delimitadores fora da área de pré-visualização. Nesse caso, defina transição = 100.\n\nDesenvolvimentos futuros vão incluir formas poligonais e curvas de Bézier.
@@ -3987,19 +3988,19 @@ TP_LOCALLAB_SIGMOIDBL;Ponto branco da tela (cd/m2)
 TP_LOCALLAB_SIGMOIDBL11;Mistura
 TP_LOCALLAB_SIGMOIDLAMBDA;Contraste
 TP_LOCALLAB_SIGMOIDLOGAUTO;Limite automático
-TP_LOCALLAB_SIGMOIDLOGEV_TOOLTIP;Se a seleção da caixa de combinação 'Black Ev e White Ev' for 'Sigmoide e Codificação Log' em vez de 'Somente Sigmoide', os dois algoritmos, 'Codificação Log' e 'Sigmoide', são usados juntos.
+TP_LOCALLAB_SIGMOIDLOGEV_TOOLTIP;Se a seleção da caixa de combinação 'EV do preto e EV do branco' for 'Sigmoide e Codificação Log' em vez de 'Somente Sigmoide', os dois algoritmos, 'Codificação Log' e 'Sigmoide', são usados juntos.
 TP_LOCALLAB_SIGMOIDNORMCIE;Escala Yb da Cena
 TP_LOCALLAB_SIGMOIDNORMCIE11;Normalizar Luminância
 TP_LOCALLAB_SIGMOIDNORMCIEBLEND_TOOLTIP;A Mistura atua no aspecto final da imagem, no contraste e na luminância. Proporção entre a imagem original e a de saída.
 TP_LOCALLAB_SIGMOIDNORMCIEDISP_TOOLTIP;Permite adaptar o ponto branco à luminância de pico do dispositivo de exibição. Sua posição no pipeline de processamento não é a ideal, então use com cautela.
 TP_LOCALLAB_SIGMOIDNORMCIE_TOOLTIP;Reconstrói a luminância para que a média e a variância da imagem de saída levem em conta as da original.\nTodos os ajustes que atuam em J ou Q são levados em conta, incluindo os que não se referem à Sigmoide Q.
 TP_LOCALLAB_SIGMOIDQJ;Mapeamento de tom Q
-TP_LOCALLAB_SIGMOIDQJ11;Black Ev e White Ev
-TP_LOCALLAB_SIGMOIDQJCOMPRCIE_TOOLTIP;Quando a seleção da caixa de combinação 'Usa Black Ev e White Ev' for 'Sigmoide e Codificação Log Q' ou 'Codificação Log em vez de Sigmoide' estiver marcada. Este algoritmo comprime os dados acima do valor do controle de limite. O último valor representa o brilho (Q) e deve ficar o mais próximo possível do valor de 'Limite de compressão' (calculado quando 'Limite automático' está marcado, muitas vezes > 1).
+TP_LOCALLAB_SIGMOIDQJ11;EV do preto e EV do branco
+TP_LOCALLAB_SIGMOIDQJCOMPRCIE_TOOLTIP;Quando, na caixa de combinação 'Usa EV do preto e EV do branco', estiver selecionado 'Sigmoide e Codificação Log Q', ou quando 'Codificação Log em vez de Sigmoide' estiver marcada, este algoritmo comprime os dados acima do valor do controle de limite. O último valor representa o brilho (Q) e deve ficar o mais próximo possível do valor de 'Limite de compressão' (calculado quando 'Limite automático' está marcado, muitas vezes > 1).
 TP_LOCALLAB_SIGMOIDSENSI;Adaptabilidade
 TP_LOCALLAB_SIGMOIDTH;Assimetria
 TP_LOCALLAB_SIGMOIDTH11;Limite (ponto de cinza)
-TP_LOCALLAB_SIGMOIDWHITESCIE_TOOLTIP;Permite, no modo Automático e quando a amplitude dinâmica da imagem é alta, mudar a distribuição das luzes nos brancos e nos pretos profundos.\nPode ser usado com a Codificação Log ou a Sigmoide com Black Ev e White Ev ativados.\n\nO algoritmo não altera os dados básicos, mas atua nos componentes necessários para calcular a Amplitude dinâmica, o Black Ev, o White Ev e o ponto de cinza.
+TP_LOCALLAB_SIGMOIDWHITESCIE_TOOLTIP;Permite, no modo Automático e quando a amplitude dinâmica da imagem é alta, mudar a distribuição das luzes nos brancos e nos pretos profundos.\nPode ser usado com a Codificação Log ou a Sigmoide com EV do preto e EV do branco ativados.\n\nO algoritmo não altera os dados básicos, mas atua nos componentes necessários para calcular a Amplitude dinâmica, o EV do preto, o EV do branco e o ponto de cinza.
 TP_LOCALLAB_SIGMOID_TOOLTIP;Permite simular a aparência de um mapeamento de tom usando as funções 'Jz' e 'Sigmoide'. Dois controles:\na) O Contraste atua na forma da curva sigmoide e, portanto, na intensidade\nb) A Assimetria (ponto de cinza) distribui a ação conforme a luminância.\n\nEsta nova versão da Sigmoide é incompatível com as versões 5.11 e anteriores.
 TP_LOCALLAB_SIGSLOPJCIE;Declive
 TP_LOCALLAB_SIGTRCCIE;Ajustes dos Dados de Origem
@@ -4022,7 +4023,7 @@ TP_LOCALLAB_SMOOTHCIE_INV;Inverter cor
 TP_LOCALLAB_SMOOTHCIE_LNK;Vincular R, G e B
 TP_LOCALLAB_SMOOTHCIE_LUM;Modo de luminosidade
 TP_LOCALLAB_SMOOTHCIE_SCA;Escala Yb da Cena
-TP_LOCALLAB_SMOOTHCIE_TOOLTIP;Complementa o processamento feito por Gama, Declive e Tons médios aplicando:\n* uma atenuação assintótica dos realces,\n* ou um mapeamento de tom.\nObserve que isso não substitui a reconstrução de realce.\n\n* Baseado em Ev: atenua os realces usando uma função exponencial.\n\n* Baseado em gama: atenua os realces usando uma função hiperbólica e um mapeamento de tom parcial.\n\n* Baseado em declive: usa mapeamento de tom. O declive (balanço do cinza) atua na amplitude dinâmica e afeta as sombras e o contraste. 'Escala Yb da cena' é função do White Ev.\n\n* Declive por canal RGB: parecido com 'Baseado em declive', mas diferenciável para cada canal R, G, B. O limite de atenuação modifica o cinza médio e o equilíbrio entre sombras e realces.\n\n* Baseado em sigmoide: aplica o mapeamento de tom Sigmoide com os controles Contraste e Assimetria. O ponto branco da tela (cd/m2) ajusta a luminância máxima da tela. Esta nova versão da Sigmoide é incompatível com as versões 5.11 e anteriores..\n\n* Baseado em TRC: aplica uma Curva de Resposta do Tom (TRC) simplificada a cada canal R, G, B individualmente. Modifica o gama ajustando a distribuição entre sombras e realces (níveis). O modo 'Gama relativa' é um método simplificado que leva em conta o Declive. O 'Limite de atenuação dos realces' reduz o efeito nos realces.\n\n* Nos operadores RGB 'Declive por canal RGB' e 'Baseado em TRC', a caixa 'Inverter cor' simula uma função de negativo de filme.
+TP_LOCALLAB_SMOOTHCIE_TOOLTIP;Complementa o processamento feito por Gama, Declive e Tons médios aplicando:\n* uma atenuação assintótica dos realces,\n* ou um mapeamento de tom.\nObserve que isso não substitui a reconstrução de realce.\n\n* Baseado em Ev: atenua os realces usando uma função exponencial.\n\n* Baseado em gama: atenua os realces usando uma função hiperbólica e um mapeamento de tom parcial.\n\n* Baseado em declive: usa mapeamento de tom. O declive (balanço do cinza) atua na amplitude dinâmica e afeta as sombras e o contraste. 'Escala Yb da cena' é função do EV do branco.\n\n* Declive por canal RGB: parecido com 'Baseado em declive', mas diferenciável para cada canal R, G, B. O limite de atenuação modifica o cinza médio e o equilíbrio entre sombras e realces.\n\n* Baseado em sigmoide: aplica o mapeamento de tom Sigmoide com os controles Contraste e Assimetria. O ponto branco da tela (cd/m2) ajusta a luminância máxima da tela. Esta nova versão da Sigmoide é incompatível com as versões 5.11 e anteriores.\n\n* Baseado em TRC: aplica uma Curva de Resposta do Tom (TRC) simplificada a cada canal R, G, B individualmente. Modifica o gama ajustando a distribuição entre sombras e realces (níveis). O modo 'Gama relativa' é um método simplificado que leva em conta o Declive. O 'Limite de atenuação dos realces' reduz o efeito nos realces.\n\n* Nos operadores RGB 'Declive por canal RGB' e 'Baseado em TRC', a caixa 'Inverter cor' simula uma função de negativo de filme.
 TP_LOCALLAB_SMOOTHCIE_TRC;Inverter cor
 TP_LOCALLAB_SMOOTHCIE_TRCREL;Modo de gama relativa
 TP_LOCALLAB_SMOOTHCIE_YB;Escala Yb da Visualização
@@ -4104,7 +4105,7 @@ TP_LOCALLAB_VIB_TOOLNAME;Vibração e Quente/Frio
 TP_LOCALLAB_VIS_TOOLTIP;<b>Clique</b> para mostrar/ocultar o Ponto de Controle selecionado.\n<b>Ctrl</b>+<b>clique</b> para mostrar/ocultar todos os Pontos de Controle.
 TP_LOCALLAB_WARM;Quente/Frio e Artefatos de cor
 TP_LOCALLAB_WARM_TOOLTIP;Este controle usa o algoritmo CIECAM e atua como um controle de Balanço de Branco para deixar a temperatura de cor da área selecionada mais quente ou mais fria.\nEm alguns casos, também pode reduzir artefatos de cor.
-TP_LOCALLAB_WASDEN_TOOLTIP;Redução de ruído de luminância: o lado esquerdo da curva, incluindo o limite entre cinza-escuro e cinza-claro, corresponde aos 3 primeiros níveis 0, 1, 2 (detalhes finos). O lado direito da curva corresponde aos detalhes mais grossos (níveis 3, 4, 5, 6).
+TP_LOCALLAB_WASDEN_TOOLTIP;Redução de ruído de luminância: o lado esquerdo da curva, incluindo o limite entre cinza-escuro e cinza-claro, corresponde aos 3 primeiros níveis 0, 1, 2 (detalhes finos). O lado direito da curva corresponde aos detalhes mais grosseiros (níveis 3, 4, 5, 6).
 TP_LOCALLAB_WAT_BALTHRES_TOOLTIP;Equilibra a ação dentro de cada nível.
 TP_LOCALLAB_WAT_BLURLC_TOOLTIP;A configuração padrão de desfoque afeta os 3 componentes L*a* b* (luminância e cor).\nQuando marcada, só a luminância é desfocada.
 TP_LOCALLAB_WAT_CLARIC_TOOLTIP;'Mesclar croma' serve para escolher a intensidade do efeito desejado na crominância.
@@ -4123,21 +4124,21 @@ TP_LOCALLAB_WAT_SIGMALC_TOOLTIP;O efeito do ajuste de contraste local é mais fo
 TP_LOCALLAB_WAT_STRENGTHW_TOOLTIP;Intensidade da detecção do efeito de borda.
 TP_LOCALLAB_WAT_STRWAV_TOOLTIP;Permite variar o contraste local conforme um gradiente e um ângulo escolhidos. É levada em conta a variação do sinal de luminância, e não a luminância.
 TP_LOCALLAB_WAT_THRESHOLDWAV_TOOLTIP;Faixa de níveis wavelet usada em todo o módulo Wavelets.\n\n Os números associados ao canto superior esquerdo e ao inferior esquerdo representam os níveis mínimos de decomposição usados. Os números associados ao canto superior direito e ao inferior direito representam os níveis máximos de decomposição usados.\n Se os respectivos valores do superior esquerdo e do inferior esquerdo, ou do superior direito e do inferior direito, forem diferentes, é aplicada uma transição.\n\n0 - significa uma decomposição de 2x2 pixels. \n1 - significa uma decomposição de 4x4 pixels.\n2 - significa uma decomposição de 8x8 pixels.\n3 - significa uma decomposição de 16x16 pixels.\n4 - significa uma decomposição de 32x32 pixels.\n5 - significa uma decomposição de 64x64 pixels.\n6 - significa uma decomposição de 128x128 pixels.\n7 - significa uma decomposição de 256x256 pixels.\n8 - significa uma decomposição de 512x512 pixels.\n9 - significa uma decomposição de 1024x1024 pixels.\n\n Para serem percebidos na pré-visualização, os valores 8 e 9 pressupõem que o tamanho da pré-visualização seja suficiente.
-TP_LOCALLAB_WAT_WAVBLURCURV_TOOLTIP;Permite desfocar cada nível da decomposição.\nOs níveis de decomposição vão do mais fino ao mais grosso, da esquerda para a direita.
-TP_LOCALLAB_WAT_WAVCBDL_TOOLTIP;Parecido com o Contraste por Níveis de Detalhe. Níveis de detalhe do fino ao grosso, da esquerda para a direita no eixo x.
+TP_LOCALLAB_WAT_WAVBLURCURV_TOOLTIP;Permite desfocar cada nível da decomposição.\nOs níveis de decomposição vão do mais fino ao mais grosseiro, da esquerda para a direita.
+TP_LOCALLAB_WAT_WAVCBDL_TOOLTIP;Parecido com o Contraste por Níveis de Detalhe. Níveis de detalhe do fino ao grosseiro, da esquerda para a direita no eixo x.
 TP_LOCALLAB_WAT_WAVDELTABAL_TOOLTIP;Atua no equilíbrio das três direções (horizontal, vertical e diagonal) com base na luminância da imagem.\nPor padrão, as sombras ou os realces são reduzidos para evitar artefatos.
 TP_LOCALLAB_WAT_WAVESHOW_TOOLTIP;Mostra todas as ferramentas de 'Nitidez de borda'. É recomendável ler a documentação de Níveis Wavelet.
 TP_LOCALLAB_WAT_WAVLEVELBLUR_TOOLTIP;Permite ajustar o efeito máximo do desfoque nos níveis.
 TP_LOCALLAB_WAT_WAVSHAPE_TOOLTIP;Contraste local de baixo a alto, da esquerda para a direita no eixo x\nAumenta ou diminui o contraste local no eixo y.\n\nPara cada nível decomposto, cada direção (horizontal, vertical e diagonal) e valores positivos ou negativos, o sistema calcula o valor correspondente ao sinal predominante. Isso corresponde aproximadamente ao ponto médio do eixo x.
-TP_LOCALLAB_WAT_WAVTM_TOOLTIP;A parte inferior (negativa) comprime cada nível da decomposição, criando um efeito de mapeamento de tom.\nA parte superior (positiva) atenua o contraste por nível.\nOs níveis de decomposição vão do mais fino ao mais grosso, da esquerda para a direita no eixo x.
+TP_LOCALLAB_WAT_WAVTM_TOOLTIP;A parte inferior (negativa) comprime cada nível da decomposição, criando um efeito de mapeamento de tom.\nA parte superior (positiva) atenua o contraste por nível.\nOs níveis de decomposição vão do mais fino ao mais grosseiro, da esquerda para a direita no eixo x.
 TP_LOCALLAB_WAV;Contraste local
 TP_LOCALLAB_WAVBLUR_TOOLTIP;Permite desfocar cada nível da decomposição, bem como a imagem residual.
 TP_LOCALLAB_WAVCOMP;Compressão por nível
 TP_LOCALLAB_WAVCOMPRE;Compressão por nível
-TP_LOCALLAB_WAVCOMPRE_TOOLTIP;Permite aplicar mapeamento de tom ou reduzir o contraste local em níveis individuais.\nNíveis de detalhe do fino ao grosso, da esquerda para a direita no eixo x.
+TP_LOCALLAB_WAVCOMPRE_TOOLTIP;Permite aplicar mapeamento de tom ou reduzir o contraste local em níveis individuais.\nNíveis de detalhe do fino ao grosseiro, da esquerda para a direita no eixo x.
 TP_LOCALLAB_WAVCOMP_TOOLTIP;Permite aplicar contraste local com base na direção da decomposição wavelet: horizontal, vertical, diagonal.
 TP_LOCALLAB_WAVCON;Contraste por nível
-TP_LOCALLAB_WAVCONTF_TOOLTIP;Parecido com o Contraste por Níveis de Detalhe. Níveis de detalhe do fino ao grosso, da esquerda para a direita no eixo x.
+TP_LOCALLAB_WAVCONTF_TOOLTIP;Parecido com o Contraste por Níveis de Detalhe. Níveis de detalhe do fino ao grosseiro, da esquerda para a direita no eixo x.
 TP_LOCALLAB_WAVDEN;Redução de ruído de luminância
 TP_LOCALLAB_WAVE;Wavelets
 TP_LOCALLAB_WAVEDG;Contraste local
@@ -4149,7 +4150,7 @@ TP_LOCALLAB_WAVLEV;Desfoque por nível
 TP_LOCALLAB_WAVMASK;Contraste local
 TP_LOCALLAB_WAVMASK_TOOLTIP;Usa wavelets para modificar o contraste local da máscara e reforçar ou reduzir a estrutura (pele, prédios etc.).
 TP_LOCALLAB_WEDIANHI;Mediana alta
-TP_LOCALLAB_WHITE_EV;White Ev
+TP_LOCALLAB_WHITE_EV;EV do branco
 TP_LOCALLAB_ZCAMFRA;Ajustes de Imagem ZCAM
 TP_LOCALLAB_ZCAMTHRES;Recuperar dados altos
 TP_LOCAL_HEIGHT;Inferior
@@ -4180,7 +4181,7 @@ TP_PDSHARPENING_NOISE;Redução de ruído pré-nitidez
 TP_PDSHARPENING_NOISEAFTER;Redução de ruído pós-nitidez
 TP_PDSHARPENING_NOISEAFTER_TOOLTIP;Em imagens raw, permite uma redução de ruído inicial depois da Nitidez de Captura, levando em conta as informações da máscara.\n * Seu uso principal é separar a ação entre as áreas estruturadas, onde o ruído quase não aparece, e o fundo muitas vezes liso (áreas planas), onde o ruído é bem visível.\n\nCuidado para não usar valores altos demais; você pode fazer o ajuste fino da redução de ruído depois.
 TP_PDSHARPENING_NOISECAPTYPE;Usar Wavelets em vez de Mediana
-TP_PDSHARPENING_NOISE_TOOLTIP;Para que a Nitidez de Captura funcione em imagens ruidosas ou muito ruidosas, aplica:\n * Um filtro mediano de redução de ruído, do leve '3x3 suave' ao bem forte '5x5 forte', em iterações graduais sucessivas antes da Nitidez de Captura.\n * Uma redução de ruído wavelet, que tem uma ação diferente, mais progressiva, principalmente nos 4 primeiros níveis da decomposição (frequências alta e média).\n * Isso ajuda a deixar a máscara de contraste mais nítida e permite que o Limite de Contraste funcione e, assim, que a Nitidez de Captura funcione direito.\n * Também ajuda a reduzir o ruído na imagem de saída.\n\nCuidado para não usar valores altos demais, para não degradar a imagem. O valor que faz a máscara aparecer (ou um pouco mais) costuma bastar.
+TP_PDSHARPENING_NOISE_TOOLTIP;Para que a Nitidez de Captura funcione em imagens ruidosas ou muito ruidosas, aplica:\n * Um filtro mediano de redução de ruído, do leve '3x3 suave' ao bem forte '5x5 forte', em iterações graduais sucessivas antes da Nitidez de Captura.\n * Uma redução de ruído wavelet, que tem uma ação diferente, mais progressiva, principalmente nos 4 primeiros níveis da decomposição (frequências alta e média).\n * Isso ajuda a tornar a máscara de contraste mais clara e permite que o Limite de Contraste funcione e, assim, que a Nitidez de Captura funcione adequadamente.\n * Também ajuda a reduzir o ruído na imagem de saída.\n\nCuidado para não usar valores altos demais, para não degradar a imagem. O valor que faz a máscara aparecer (ou um pouco mais) costuma bastar.
 TP_PDSHARPENING_RADIUSOFFSETSE_TOOLTIP;Muitas vezes as imagens ficam mais suaves ou desfocadas nos cantos do que no centro. O controle Aumento do raio nos cantos permite compensar isso aumentando ou diminuindo o raio nessas áreas.\nMovê-lo para a direita aumenta a nitidez nas áreas externas, e para a esquerda reduz a nitidez.\nOs resultados nas saídas TIF/JPG correspondem aos da visualização 'ajustar à tela'.
 TP_PDSHARPENING_RADIUSOFFSET_TOOLTIP;Muitas vezes as imagens ficam mais suaves ou desfocadas nos cantos do que no centro. O controle Aumento do raio nos cantos permite compensar isso aumentando ou diminuindo o raio nessas áreas.\nMovê-lo para a direita aumenta a nitidez nas áreas externas, e para a esquerda reduz a nitidez.
 TP_PDSHARPENING_RADIUS_TOOLTIP;Quando ocorre desfoque na câmera, a resolução efetiva deixa de depender do tamanho do pixel e passa a ter um raio que aumenta em proporção ao desfoque.\n O objetivo desta ferramenta é reduzir esse desfoque tentando adivinhar automaticamente o raio necessário para neutralizar o efeito.\n\n Você também pode ajustar o raio por conta própria, lembrando que, se o valor for baixo demais, a nitidez será insuficiente, e se for alto demais, vai gerar halos fortes nas bordas. Não esqueça que você só está tentando desfazer o desfoque que ocorreu na câmera.
@@ -4540,7 +4541,7 @@ TP_WAVELET_BALANCE_TOOLTIP;Altera o equilíbrio entre as direções wavelet: ver
 TP_WAVELET_BALCHRO;Balanço cromático
 TP_WAVELET_BALCHROM;Equalizador de cor
 TP_WAVELET_BALCHRO_TOOLTIP;Se ativado, a curva de 'Balanço de contraste' ou controlo deslizante também altera o balanço cromático.
-TP_WAVELET_BALLUM;Equalizador de redução de ruído branco-preto
+TP_WAVELET_BALLUM;Equalizador de redução de ruído: branco a preto
 TP_WAVELET_BANONE;Nenhum
 TP_WAVELET_BASLI;Controle deslizante
 TP_WAVELET_BATYPE;Método de balanço de contraste
@@ -4559,7 +4560,7 @@ TP_WAVELET_CHR;Intensidade de ligação do contraste cromático
 TP_WAVELET_CHRO;Limite saturado/pastel
 TP_WAVELET_CHROFRAME;Redução de ruído de crominância
 TP_WAVELET_CHROMAFRAME;Croma
-TP_WAVELET_CHROMCO;Crominância grossa
+TP_WAVELET_CHROMCO;Crominância grosseira
 TP_WAVELET_CHROMFI;Crominância fina
 TP_WAVELET_CHRO_TOOLTIP;Define o nível de wavelet que será o limite entre as cores saturadas e pastel.\n1-x: saturada\nx-9: pastel\n\nSe o valor exceder o montante de níveis de wavelet que estiveres usando, ele será ignorado.
 TP_WAVELET_CHRWAV;Desfoque de croma
@@ -4606,7 +4607,7 @@ TP_WAVELET_DAUB_TOOLTIP;Altera coeficientes Daubechies:\nD4 = Padrão,\nD14 = Fr
 TP_WAVELET_DEN5THR;Limite guiado
 TP_WAVELET_DENCURV;Curva
 TP_WAVELET_DENL;Estrutura da correção
-TP_WAVELET_DENLH;Limite guiado níveis 1-4
+TP_WAVELET_DENLH;Limite guiado dos níveis 1-4
 TP_WAVELET_DENLOCAL_TOOLTIP;Usa uma curva para guiar a redução de ruído conforme o contraste local.\nAs áreas recebem redução de ruído e as estruturas são mantidas.
 TP_WAVELET_DENMIX_TOOLTIP;O valor de referência de contraste local usado pelo filtro guiado.\nConforme a imagem, os resultados podem variar se o ruído for medido antes ou depois da redução de ruído. Estas quatro opções permitem considerar várias combinações das imagens original e modificada (com redução de ruído) para achar o melhor equilíbrio.
 TP_WAVELET_DENOISE;Curva guia baseada no Contraste local
@@ -4663,7 +4664,7 @@ TP_WAVELET_LABEL;Níveis Wavelet
 TP_WAVELET_LABGRID_VALUES;Alto(a)=%1 Alto(b)=%2\nBaixo(a)=%3 Baixo(b)=%4
 TP_WAVELET_LARGEST;Grosseiro
 TP_WAVELET_LEVCH;Croma
-TP_WAVELET_LEVDEN;Redução de ruído níveis 5-6
+TP_WAVELET_LEVDEN;Redução de ruído dos níveis 5-6
 TP_WAVELET_LEVDIR_ALL;Todos os níveis em todas as direções
 TP_WAVELET_LEVDIR_INF;Abaixo ou igual ao nível
 TP_WAVELET_LEVDIR_ONE;Um nível
@@ -4674,7 +4675,7 @@ TP_WAVELET_LEVELS;Níveis Wavelet
 TP_WAVELET_LEVELSIGM;Raio
 TP_WAVELET_LEVELS_TOOLTIP;Escolha o número de níveis de detalhes para os quais a imagem será decomposta. Mais níveis requerem mais RAM e requerem um tempo de processamento mais longo.
 TP_WAVELET_LEVF;Contraste
-TP_WAVELET_LEVFOUR;Redução de ruído níveis 5-6 e limite guiado
+TP_WAVELET_LEVFOUR;Redução de ruído dos níveis 5-6 e limite guiado
 TP_WAVELET_LEVLABEL;Visualizar níveis máximos possíveis = %1
 TP_WAVELET_LEVLOCLABEL;Aumente o tamanho da janela de pré-visualização
 TP_WAVELET_LEVONE;Nível 2
@@ -4694,8 +4695,8 @@ TP_WAVELET_MERGEC;Mesclar croma
 TP_WAVELET_MERGEL;Mesclar luma
 TP_WAVELET_MIXCONTRAST;Referência
 TP_WAVELET_MIXDENOISE;Redução de ruído
-TP_WAVELET_MIXMIX;Misto 50% ruído - 50% redução de ruído
-TP_WAVELET_MIXMIX70;Misto 30% ruído - 70% redução de ruído
+TP_WAVELET_MIXMIX;Mistura de 50% de ruído e 50% de redução de ruído
+TP_WAVELET_MIXMIX70;Mistura de 30% de ruído e 70% de redução de ruído
 TP_WAVELET_MIXNOISE;Ruído
 TP_WAVELET_NEUTRAL;Neutro
 TP_WAVELET_NOIS;Remoção de Ruído
@@ -4719,11 +4720,11 @@ TP_WAVELET_PYRWAVTRC;Perfil de contraste
 TP_WAVELET_PYRWAVTRC_CURVE_TOOLTIP;A extremidade esquerda do eixo horizontal corresponde a um contraste próximo de zero, enquanto a extremidade direita corresponde ao contraste mais forte da imagem. O ponto médio do eixo horizontal corresponde à intensidade de contraste predominante em todos os níveis de detalhe.\n\nO efeito desta curva é menor nas predefinições mais altas de Perfil de contraste.\n\nPara evitar contraste agressivo e halos, evite levantar a metade direita da curva.
 TP_WAVELET_PYRWAVTRC_RESID_TOOLTIP;Ajusta o contraste de todos os níveis de detalhe maiores que os cobertos pelo Perfil de contraste selecionado.
 TP_WAVELET_PYRWAVTRC_SIGMA_TOOLTIP;Estica a largura da curva "Contraste variável". O valor 1 significa nenhum estiramento.
-TP_WAVELET_PYRWAVTRC_TOOLTIP;Uma série de predefinições que definem a intensidade do ajuste de contraste em diferentes níveis de detalhe. As predefinições mais baixas só afetam os detalhes finos, enquanto as mais altas afetam os detalhes finos e os grossos.\n\nObservação: o efeito nos detalhes grossos pode não ficar visível na pré-visualização se ela for pequena demais.
+TP_WAVELET_PYRWAVTRC_TOOLTIP;Uma série de predefinições que definem a intensidade do ajuste de contraste em diferentes níveis de detalhe. As predefinições mais baixas só afetam os detalhes finos, enquanto as mais altas afetam os detalhes finos e os grosseiros.\n\nObservação: o efeito nos detalhes grosseiros pode não ficar visível na pré-visualização se ela for pequena demais.
 TP_WAVELET_QUAAGRES;Agressivo
 TP_WAVELET_QUACONSER;Conservador
-TP_WAVELET_RADIUS;Raio sombras - realces
-TP_WAVELET_RANGEAB;Faixa a e b %
+TP_WAVELET_RADIUS;Raio de sombras/realces
+TP_WAVELET_RANGEAB;Faixa dos canais a e b (%)
 TP_WAVELET_RE1;Reforçado
 TP_WAVELET_RE2;Inalterado
 TP_WAVELET_RE3;Reduzido
@@ -4739,7 +4740,7 @@ TP_WAVELET_SAT;Croma saturado
 TP_WAVELET_SETTINGS;Configurações Wavelet
 TP_WAVELET_SHA;Máscara de nitidez
 TP_WAVELET_SHFRAME;Sombras/Realces
-TP_WAVELET_SHOWMASK;Mostrar 'máscara' wavelet
+TP_WAVELET_SHOWMASK;Mostrar a 'máscara' wavelet
 TP_WAVELET_SIGM;Raio
 TP_WAVELET_SIGMA;Resposta da atenuação
 TP_WAVELET_SIGMAFIN;Resposta da atenuação
@@ -4775,7 +4776,7 @@ TP_WAVELET_TONFRAME;Cores excluídas
 TP_WAVELET_USH;Nenhum
 TP_WAVELET_USHARP;Método da clareza
 TP_WAVELET_USH_TOOLTIP;Se você selecionar Máscara de nitidez, pode escolher qualquer nível (em Configurações) de 1 a 4 para o processamento.\nSe selecionar Clareza, pode escolher qualquer nível (em Configurações) entre 5 e Extra.
-TP_WAVELET_WAVLOWTHR;Limite de contraste baixo
+TP_WAVELET_WAVLOWTHR;Limite de baixo contraste
 TP_WAVELET_WAVOFFSET;Compensação
 TP_WBALANCE_AUTO;Automático
 TP_WBALANCE_AUTOITCGREEN;Correlação de temperatura
@@ -4832,7 +4833,7 @@ TP_WBALANCE_ITCWB_PRIM_ADOB;Amostragem média
 TP_WBALANCE_ITCWB_PRIM_BETA;Amostragem média - próximo da gama de Pointer
 TP_WBALANCE_ITCWB_PRIM_JDCMAX;Próximo do diagrama CIE completo
 TP_WBALANCE_ITCWB_PRIM_REC;Amostragem alta
-TP_WBALANCE_ITCWB_PRIM_SRGB;Amostragem baixa e Ignorar configurações da câmera
+TP_WBALANCE_ITCWB_PRIM_SRGB;Amostragem baixa e ignorar as configurações da câmera
 TP_WBALANCE_ITCWB_PRIM_XYZCAM;Matriz XYZ da câmera
 TP_WBALANCE_ITCWB_PRIM_XYZCAM2;JDCmax depois da matriz XYZ da câmera
 TP_WBALANCE_ITCWB_RGREEN;Faixa do verde
