@@ -775,22 +775,22 @@ HISTORY_MSG_526;Local - Curva H
 HISTORY_MSG_527;Local - Inversão da cor
 HISTORY_MSG_528;Local - Exposição
 HISTORY_MSG_529;Local - Compensação da exposição
-HISTORY_MSG_530;Local - Exp Compr. realces
+HISTORY_MSG_530;Local - Compressão de realces (Exp.)
 HISTORY_MSG_531;Local - Limite da compressão de realces (Exp.)
 HISTORY_MSG_532;Local - Nível de preto (Exp.)
-HISTORY_MSG_533;Local - Exp Compr. sombras
+HISTORY_MSG_533;Local - Compressão das sombras (Exp.)
 HISTORY_MSG_534;Local - Quente Frio
-HISTORY_MSG_535;Local - Exp Escopo
+HISTORY_MSG_535;Local - Escopo da exposição
 HISTORY_MSG_536;Local - Curva de contraste da exposição
 HISTORY_MSG_537;Local - Vibração
-HISTORY_MSG_538;Local - Vib Saturados
-HISTORY_MSG_539;Local - Vib Pastéis
-HISTORY_MSG_540;Local - Vib Limite
-HISTORY_MSG_541;Local - Vib Proteger tons de pele
-HISTORY_MSG_542;Local - Vib Evitar mudança de cor
-HISTORY_MSG_543;Local - Vib Vincular
-HISTORY_MSG_544;Local - Vib Escopo
-HISTORY_MSG_545;Local - Vib Curva H
+HISTORY_MSG_538;Local - Vibração - Tons saturados
+HISTORY_MSG_539;Local - Vibração - Tons pastéis
+HISTORY_MSG_540;Local - Vibração - Limite
+HISTORY_MSG_541;Local - Vibração - Proteger tons de pele
+HISTORY_MSG_542;Local - Vibração - Evitar mudança de cor
+HISTORY_MSG_543;Local - Vibração - Vincular
+HISTORY_MSG_544;Local - Vibração - Escopo
+HISTORY_MSG_545;Local - Vibração - Curva H
 HISTORY_MSG_546;Local - Desfoque e ruído
 HISTORY_MSG_547;Local - Raio
 HISTORY_MSG_548;Local - Ruído
@@ -798,12 +798,12 @@ HISTORY_MSG_549;Local - Escopo do desfoque
 HISTORY_MSG_550;Local - Método de desfoque
 HISTORY_MSG_551;Local - Desfoque só da luminância
 HISTORY_MSG_552;Local - Mapeamento de tom
-HISTORY_MSG_553;Local - TM Intensidade da compressão
-HISTORY_MSG_554;Local - TM Gama
+HISTORY_MSG_553;Local - TM - Intensidade da compressão
+HISTORY_MSG_554;Local - TM - Gama
 HISTORY_MSG_555;Local - TM - Preservação de bordas
-HISTORY_MSG_556;Local - TM Escala
-HISTORY_MSG_557;Local - TM Reponderação
-HISTORY_MSG_558;Local - TM Escopo
+HISTORY_MSG_556;Local - TM - Escala
+HISTORY_MSG_557;Local - TM - Reponderação
+HISTORY_MSG_558;Local - TM - Escopo
 HISTORY_MSG_559;Local - Retinex
 HISTORY_MSG_560;Local - Método Retinex
 HISTORY_MSG_561;Local - Intensidade do Retinex
@@ -812,7 +812,7 @@ HISTORY_MSG_563;Local - Raio do Retinex
 HISTORY_MSG_564;Local - Contraste do Retinex
 HISTORY_MSG_565;Local - Escopo
 HISTORY_MSG_566;Local - Curva de ganho do Retinex
-HISTORY_MSG_567;Local - Retinex Inverso
+HISTORY_MSG_567;Local - Retinex - Inverso
 HISTORY_MSG_568;Local - Nitidez
 HISTORY_MSG_569;Local - Nitidez - Raio
 HISTORY_MSG_570;Local - Nitidez - Montante
@@ -822,18 +822,18 @@ HISTORY_MSG_573;Local - Nitidez - Escopo
 HISTORY_MSG_574;Local - Nitidez - Inverso
 HISTORY_MSG_575;Local - CBDL
 HISTORY_MSG_576;Local - Multiplicador CBDL
-HISTORY_MSG_577;Local - cbdl croma
-HISTORY_MSG_578;Local - cbdl limite
-HISTORY_MSG_579;Local - cbdl escopo
+HISTORY_MSG_577;Local - CBDL - Croma
+HISTORY_MSG_578;Local - CBDL - Limite
+HISTORY_MSG_579;Local - CBDL - Escopo
 HISTORY_MSG_580;--não usado--
 HISTORY_MSG_581;Local - Redução de ruído de luminância fina 1
 HISTORY_MSG_582;Local - Redução de ruído de luminância grosseira
 HISTORY_MSG_583;Local - Recuperação de detalhes de luminância
-HISTORY_MSG_584;Local - Redução de ruído equalizador branco-preto
+HISTORY_MSG_584;Local - Equalizador de redução de ruído branco-preto
 HISTORY_MSG_585;Local - Redução de ruído de croma fino
 HISTORY_MSG_586;Local - Redução de ruído de croma grosseiro
 HISTORY_MSG_587;Local - Recuperação de detalhes de croma
-HISTORY_MSG_588;Local - Redução de ruído equalizador azul-vermelho
+HISTORY_MSG_588;Local - Equalizador de redução de ruído azul-vermelho
 HISTORY_MSG_589;Local - Redução de ruído bilateral
 HISTORY_MSG_590;Local - Escopo da redução de ruído
 HISTORY_MSG_591;Local - Evitar mudança de cor
@@ -872,22 +872,22 @@ HISTORY_MSG_624;Local - Grade de correção de cor
 HISTORY_MSG_625;Local - Intensidade da correção de cor
 HISTORY_MSG_626;Local - Método da correção de cor
 HISTORY_MSG_627;Local - Sombras/Realces
-HISTORY_MSG_628;Local - SH Realces
-HISTORY_MSG_629;Local - SH Largura tonal R
-HISTORY_MSG_630;Local - SH Sombras
-HISTORY_MSG_631;Local - SH Largura tonal S
-HISTORY_MSG_632;Local - SH raio
-HISTORY_MSG_633;Local - SH Escopo
+HISTORY_MSG_628;Local - SH - Realces
+HISTORY_MSG_629;Local - SH - Largura tonal dos realces
+HISTORY_MSG_630;Local - SH - Sombras
+HISTORY_MSG_631;Local - SH - Largura tonal das sombras
+HISTORY_MSG_632;Local - SH - Raio
+HISTORY_MSG_633;Local - SH - Escopo
 HISTORY_MSG_634;Local - Raio da máscara de cor
 HISTORY_MSG_635;Local - Raio da máscara Exp
 HISTORY_MSG_636;Local - Ferramenta adicionada
-HISTORY_MSG_637;Local - SH Máscara C
-HISTORY_MSG_638;Local - SH Máscara L
-HISTORY_MSG_639;Local - SH Máscara H
+HISTORY_MSG_637;Local - Máscara SH C
+HISTORY_MSG_638;Local - Máscara SH L
+HISTORY_MSG_639;Local - Máscara SH H
 HISTORY_MSG_640;Local - SH - Mistura
 HISTORY_MSG_641;Local - Usar máscara SH
-HISTORY_MSG_642;Local - raio SH
-HISTORY_MSG_643;Local - Desfoque SH
+HISTORY_MSG_642;Local - Raio da máscara SH
+HISTORY_MSG_643;Local - Desfoque da máscara SH
 HISTORY_MSG_644;Local - Inverter máscara SH
 HISTORY_MSG_645;Local - SD - Balanço entre claridade e croma
 HISTORY_MSG_646;Local - Croma da máscara Exp
@@ -919,10 +919,10 @@ HISTORY_MSG_671;Local - CBDL - Máscara L
 HISTORY_MSG_672;Local - CBDL - Máscara CL
 HISTORY_MSG_673;Local - Usar máscara CBDL
 HISTORY_MSG_674;Local - Ferramenta removida
-HISTORY_MSG_675;Local - TM raio suave
+HISTORY_MSG_675;Local - TM - Raio suave
 HISTORY_MSG_676;Local - TG - Diferenciação da transição
-HISTORY_MSG_677;Local - TM montante
-HISTORY_MSG_678;Local - TM saturação
+HISTORY_MSG_677;Local - TM - Montante
+HISTORY_MSG_678;Local - TM - Saturação
 HISTORY_MSG_679;Local - Retinex - Máscara C
 HISTORY_MSG_680;Local - Retinex - Máscara L
 HISTORY_MSG_681;Local - Retinex - Máscara CL
@@ -934,21 +934,21 @@ HISTORY_MSG_686;Local - Retinex - Gama da máscara
 HISTORY_MSG_687;Local - Retinex - Declive da máscara
 HISTORY_MSG_688;Local - Ferramenta removida
 HISTORY_MSG_689;Local - Retinex - Mapa de transmissão da máscara
-HISTORY_MSG_690;Local - Retinex escala
-HISTORY_MSG_691;Local - Retinex escuridão
-HISTORY_MSG_692;Local - Retinex claridade
-HISTORY_MSG_693;Local - Retinex limite
-HISTORY_MSG_694;Local - Retinex limite Laplaciano
+HISTORY_MSG_690;Local - Retinex - Escala
+HISTORY_MSG_691;Local - Retinex - Escuridão
+HISTORY_MSG_692;Local - Retinex - Claridade
+HISTORY_MSG_693;Local - Retinex - Limite
+HISTORY_MSG_694;Local - Retinex - Limite Laplaciano
 HISTORY_MSG_695;Local - Método suave
-HISTORY_MSG_696;Local - Retinex Normalizar
-HISTORY_MSG_697;Local - TM Normalizar
+HISTORY_MSG_696;Local - Retinex - Normalizar
+HISTORY_MSG_697;Local - TM - Normalizar
 HISTORY_MSG_698;Local - Contraste local - Transformada rápida de Fourier
 HISTORY_MSG_699;Local - Retinex - Transformada rápida de Fourier
-HISTORY_MSG_701;Local - Exp Sombras
-HISTORY_MSG_702;Local - Exp Método
-HISTORY_MSG_703;Local - Exp limite Laplaciano
-HISTORY_MSG_704;Local - Exp balanço PDE
-HISTORY_MSG_705;Local - Exp linearidade
+HISTORY_MSG_701;Local - Exp - Sombras
+HISTORY_MSG_702;Local - Exp - Método
+HISTORY_MSG_703;Local - Exp - Limite Laplaciano
+HISTORY_MSG_704;Local - Exp - Balanço PDE
+HISTORY_MSG_705;Local - Exp - Linearidade
 HISTORY_MSG_706;Local - Máscara TM - C
 HISTORY_MSG_707;Local - Máscara TM - L
 HISTORY_MSG_708;Local - Máscara TM - CL
@@ -1288,25 +1288,25 @@ HISTORY_MSG_1053;Local - Gama da redução de ruído
 HISTORY_MSG_1054;Local - Gama do processamento wavelet
 HISTORY_MSG_1055;Local - Gama da operação Cor e Luz
 HISTORY_MSG_1056;Local - Gama de DR e Exposição
-HISTORY_MSG_1057;Local - CIECAM Ativado
-HISTORY_MSG_1058;Local - CIECAM Intensidade geral
-HISTORY_MSG_1059;Local - CIECAM Cinza automático
-HISTORY_MSG_1060;Local - CIECAM Luminância média da origem
-HISTORY_MSG_1061;Local - CIECAM Absoluta da origem
+HISTORY_MSG_1057;Local - CIECAM - Ativado
+HISTORY_MSG_1058;Local - CIECAM - Intensidade geral
+HISTORY_MSG_1059;Local - CIECAM - Cinza automático
+HISTORY_MSG_1060;Local - CIECAM - Luminância média da origem
+HISTORY_MSG_1061;Local - CIECAM - Luminância absoluta da origem
 HISTORY_MSG_1062;Local - CIECAM - Ambiente de visualização da origem
-HISTORY_MSG_1063;Local - CIECAM Saturação
-HISTORY_MSG_1064;Local - CIECAM Croma
-HISTORY_MSG_1065;Local - CIECAM claridade J
-HISTORY_MSG_1066;Local - CIECAM brilho
-HISTORY_MSG_1067;Local - CIECAM Contraste J
-HISTORY_MSG_1068;Local - CIECAM limite
-HISTORY_MSG_1069;Local - CIECAM contraste Q
-HISTORY_MSG_1070;Local - CIECAM colorido
-HISTORY_MSG_1071;Local - CIECAM Luminância absoluta
-HISTORY_MSG_1072;Local - CIECAM Luminância média
-HISTORY_MSG_1073;Local - CIECAM Cat16
-HISTORY_MSG_1074;Local - CIECAM Contraste local
-HISTORY_MSG_1075;Local - CIECAM Ambiente de visualização
+HISTORY_MSG_1063;Local - CIECAM - Saturação
+HISTORY_MSG_1064;Local - CIECAM - Croma
+HISTORY_MSG_1065;Local - CIECAM - Claridade J
+HISTORY_MSG_1066;Local - CIECAM - Brilho
+HISTORY_MSG_1067;Local - CIECAM - Contraste J
+HISTORY_MSG_1068;Local - CIECAM - Limite
+HISTORY_MSG_1069;Local - CIECAM - Contraste Q
+HISTORY_MSG_1070;Local - CIECAM - Colorido
+HISTORY_MSG_1071;Local - CIECAM - Luminância absoluta
+HISTORY_MSG_1072;Local - CIECAM - Luminância média
+HISTORY_MSG_1073;Local - CIECAM - Cat16
+HISTORY_MSG_1074;Local - CIECAM - Contraste local
+HISTORY_MSG_1075;Local - CIECAM - Ambiente de visualização
 HISTORY_MSG_1076;Local - Escopo do CIECAM
 HISTORY_MSG_1077;Local - Modo do CIECAM
 HISTORY_MSG_1078;Local - Proteção dos tons vermelhos e dos tons de pele
@@ -1316,23 +1316,23 @@ HISTORY_MSG_1081;Local - Ponto branco de exibição da curva sigmoide Q do CIECA
 HISTORY_MSG_1082;Local - Limite automático do CIECAM
 HISTORY_MSG_1083;Local - Matiz do CIECAM
 HISTORY_MSG_1084;Local - Usa EV do preto - EV do branco
-HISTORY_MSG_1085;Local - Jz claridade
-HISTORY_MSG_1086;Local - Jz contraste
-HISTORY_MSG_1087;Local - Jz croma
-HISTORY_MSG_1088;Local - Jz matiz
+HISTORY_MSG_1085;Local - Jz - Claridade
+HISTORY_MSG_1086;Local - Jz - Contraste
+HISTORY_MSG_1087;Local - Jz - Croma
+HISTORY_MSG_1088;Local - Jz - Matiz
 HISTORY_MSG_1089;Local - Contraste da sigmoide Jz
 HISTORY_MSG_1090;Local - Assimetria da curva sigmoide Jz
 HISTORY_MSG_1091;Local - Ponto branco de exibição da curva sigmoide Jz
-HISTORY_MSG_1092;Local - Jz adaptação
+HISTORY_MSG_1092;Local - Jz - Adaptação
 HISTORY_MSG_1093;Local - Modelo CAM
-HISTORY_MSG_1094;Local - Jz realces
-HISTORY_MSG_1095;Local - Jz limite dos realces
-HISTORY_MSG_1096;Local - Jz sombras
-HISTORY_MSG_1097;Local - Jz limite das sombras
-HISTORY_MSG_1098;Local - Jz raio SH
+HISTORY_MSG_1094;Local - Jz - Realces
+HISTORY_MSG_1095;Local - Jz - Limite dos realces
+HISTORY_MSG_1096;Local - Jz - Sombras
+HISTORY_MSG_1097;Local - Jz - Limite das sombras
+HISTORY_MSG_1098;Local - Jz - Raio SH
 HISTORY_MSG_1099;Local - Curva Cz(Hz)
-HISTORY_MSG_1100;Local - Jz referência 100
-HISTORY_MSG_1101;Local - Jz remapeamento PQ
+HISTORY_MSG_1100;Local - Jz - Referência 100
+HISTORY_MSG_1101;Local - Jz - Remapeamento PQ
 HISTORY_MSG_1102;Local - Curva Jz(Hz)
 HISTORY_MSG_1103;Local - Gama da vibração
 HISTORY_MSG_1104;Local - Gama da nitidez
@@ -1370,7 +1370,7 @@ HISTORY_MSG_1135;Local - Clareza Jz da wavelet CIE
 HISTORY_MSG_1136;Local - Clareza Cz da wavelet CIE
 HISTORY_MSG_1137;Local - Suavização da clareza na wavelet CIE
 HISTORY_MSG_1138;Local - Curva Hz(Hz)
-HISTORY_MSG_1139;Local - Jz Curvas suaves H
+HISTORY_MSG_1139;Local - Jz - Curvas suaves H
 HISTORY_MSG_1140;Local - Limite de croma Jz
 HISTORY_MSG_1141;Local - curva de croma Jz(Hz)
 HISTORY_MSG_1142;Local - Intensidade da suavização
@@ -1524,7 +1524,7 @@ HISTORY_MSG_LOCALCONTRAST_DARKNESS;Contraste Local - Escuridão
 HISTORY_MSG_LOCALCONTRAST_ENABLED;Contraste Local
 HISTORY_MSG_LOCALCONTRAST_LIGHTNESS;Contraste Local - Claridade
 HISTORY_MSG_LOCALCONTRAST_RADIUS;Contraste Local - Raio
-HISTORY_MSG_LOCALLAB_TE_PIVOT;Local - Equalizador pivô
+HISTORY_MSG_LOCALLAB_TE_PIVOT;Local - Pivô do equalizador
 HISTORY_MSG_LOCAL_AUTOCAPRADIUS;Local - Nitidez - Raio automático de captura
 HISTORY_MSG_LOCAL_AUTOSHAR;Local - Nitidez - Contraste automático
 HISTORY_MSG_LOCAL_AUTOSP;Local - GHS - SP automático
@@ -1651,41 +1651,41 @@ HISTORY_MSG_LOCAL_GHS_SMOOTH;Local - GHS - Atenuação dos realces
 HISTORY_MSG_LOCAL_GHS_SP;Local - GHS - Ponto de simetria
 HISTORY_MSG_LOCAL_GRADWAV;Local - Níveis do gradiente wavelet
 HISTORY_MSG_LOCAL_LIMITWAV;Local - Wavelet - Impedir decomposição
-HISTORY_MSG_LOCAL_LOCKMADL;Local - Redução de ruído Travar MadL
+HISTORY_MSG_LOCAL_LOCKMADL;Local - Redução de ruído - Travar MadL
 HISTORY_MSG_LOCAL_LOCKMADL2;Local - MadL manual
 HISTORY_MSG_LOCAL_LOCKMADLS;Local - Redução de ruído - MadL
 HISTORY_MSG_LOCAL_LOGCIE12;Local - CIECAM - Codificação Log
-HISTORY_MSG_LOCAL_LOG_BLACKS;Local - Log Distribuição dos pretos
+HISTORY_MSG_LOCAL_LOG_BLACKS;Local - Log - Distribuição dos pretos
 HISTORY_MSG_LOCAL_LOG_COMPR;Local - Log - Compressão do brilho
-HISTORY_MSG_LOCAL_LOG_SAT;Local - Log Controle de saturação
-HISTORY_MSG_LOCAL_LOG_WHITES;Local - Log Distribuição dos brancos
-HISTORY_MSG_LOCAL_MICH_BLACK;Local - Michaelis-Menten Subtrair preto
-HISTORY_MSG_LOCAL_MICH_EXP;Local - Michaelis-Menten Exposição
-HISTORY_MSG_LOCAL_MICH_HIGH;Local - Michaelis-Menten Limite de atenuação
-HISTORY_MSG_LOCAL_MICH_JDX;Local - Michaelis-Menten Matriz JDx
-HISTORY_MSG_LOCAL_MICH_KPAR;Local - Michaelis-Menten Intensidade do joelho
-HISTORY_MSG_LOCAL_MICH_OUT;Local - Michaelis-Menten Limitação máxima da saída
-HISTORY_MSG_LOCAL_MICH_SAT;Local - Michaelis-Menten Saturação
-HISTORY_MSG_LOCAL_MICH_SPAR;Local - Michaelis-Menten Escala de saída
-HISTORY_MSG_LOCAL_MICH_WHITE;Local - Michaelis-Menten Amplitude dinâmica
+HISTORY_MSG_LOCAL_LOG_SAT;Local - Log - Controle de saturação
+HISTORY_MSG_LOCAL_LOG_WHITES;Local - Log - Distribuição dos brancos
+HISTORY_MSG_LOCAL_MICH_BLACK;Local - Michaelis-Menten - Subtrair preto
+HISTORY_MSG_LOCAL_MICH_EXP;Local - Michaelis-Menten - Exposição
+HISTORY_MSG_LOCAL_MICH_HIGH;Local - Michaelis-Menten - Limite de atenuação
+HISTORY_MSG_LOCAL_MICH_JDX;Local - Michaelis-Menten - Matriz JDx
+HISTORY_MSG_LOCAL_MICH_KPAR;Local - Michaelis-Menten - Intensidade do joelho
+HISTORY_MSG_LOCAL_MICH_OUT;Local - Michaelis-Menten - Limitação máxima da saída
+HISTORY_MSG_LOCAL_MICH_SAT;Local - Michaelis-Menten - Saturação
+HISTORY_MSG_LOCAL_MICH_SPAR;Local - Michaelis-Menten - Escala de saída
+HISTORY_MSG_LOCAL_MICH_WHITE;Local - Michaelis-Menten - Amplitude dinâmica
 HISTORY_MSG_LOCAL_NLITER;Local - Nlmeans - Iterações
-HISTORY_MSG_LOCAL_OFFSETWAV;Local - Wavelet Compensação
-HISTORY_MSG_LOCAL_PROCESSWAV;Local - Wavelet Mostrar modificações
+HISTORY_MSG_LOCAL_OFFSETWAV;Local - Wavelet - Compensação
+HISTORY_MSG_LOCAL_PROCESSWAV;Local - Wavelet - Mostrar modificações
 HISTORY_MSG_LOCAL_QJMETHOD;Local - CIECAM - Operador de mapeamento de tom Q e J
 HISTORY_MSG_LOCAL_SHARITERCHECK;Local - Nitidez - Limitar iterações automaticamente
 HISTORY_MSG_LOCAL_SHARREPAR;Local - Nitidez - Intensidade
 HISTORY_MSG_LOCAL_SHARSHOW;Local - Nitidez - Mostrar máscara de contraste
-HISTORY_MSG_LOCAL_SIGBLCIE;Local - CIECAM Mistura 5.11
-HISTORY_MSG_LOCAL_SIGDACIE;Local - CIECAM Contraste 5.11
+HISTORY_MSG_LOCAL_SIGBLCIE;Local - CIECAM - Mistura 5.11
+HISTORY_MSG_LOCAL_SIGDACIE;Local - CIECAM - Contraste 5.11
 HISTORY_MSG_LOCAL_SIGFORCEBW;Local - Jz - EV do branco e EV do preto 5.11
 HISTORY_MSG_LOCAL_SIGJZ11;Local - Jz - Sigmoide J 5.11
 HISTORY_MSG_LOCAL_SIGJZ11BL;Local - Jz - Mistura 5.11
 HISTORY_MSG_LOCAL_SIGJZ11CONT;Local - Jz - Contraste 5.11
-HISTORY_MSG_LOCAL_SIGJZ11GRAY;Local - Jz Limite 5.11
-HISTORY_MSG_LOCAL_SIGQ11;Local - CIECAM Sigmoide Q - obsoleto
+HISTORY_MSG_LOCAL_SIGJZ11GRAY;Local - Jz - Limite 5.11
+HISTORY_MSG_LOCAL_SIGQ11;Local - CIECAM - Sigmoide Q - obsoleto
 HISTORY_MSG_LOCAL_SIGQ12;Local - CIECAM - Sigmoide Q e método baseado em declive
-HISTORY_MSG_LOCAL_SIGSENSICIE;Local - CIECAM Adaptabilidade 5.11
-HISTORY_MSG_LOCAL_SIGTHCIE;Local - CIECAM Limite 5.11
+HISTORY_MSG_LOCAL_SIGSENSICIE;Local - CIECAM - Adaptabilidade 5.11
+HISTORY_MSG_LOCAL_SIGTHCIE;Local - CIECAM - Limite 5.11
 HISTORY_MSG_LOCAL_TMO_SATUR;Local - Exp - Saturação Fattal
 HISTORY_MSG_METADATA_MODE;Modo de cópia de metadados
 HISTORY_MSG_MICROCONTRAST_CONTRAST;Microcontraste - Limite de contraste
@@ -3364,7 +3364,7 @@ TP_LOCALLAB_ENHDEN;Aprimorado + redução de ruído de croma
 TP_LOCALLAB_EPSBL;Detalhe
 TP_LOCALLAB_EQUIL;Normalizar luminância
 TP_LOCALLAB_EQUILTM_TOOLTIP;Reconstrói a luminância para que a média e a variância da imagem de saída sejam iguais às da original.
-TP_LOCALLAB_ESTOP;Parada nas bordas
+TP_LOCALLAB_ESTOP;Preservação de bordas
 TP_LOCALLAB_EV_DUPL;Cópia de
 TP_LOCALLAB_EV_NVIS;Ocultar
 TP_LOCALLAB_EV_NVIS_ALL;Ocultar tudo
@@ -3696,7 +3696,7 @@ TP_LOCALLAB_MASKHIGTHRESD_TOOLTIP; A redução de ruído diminui progressivament
 TP_LOCALLAB_MASKHIGTHRESE_TOOLTIP;Limite dos tons claros acima do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de 'Amplitude Dinâmica e Exposição'.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
 TP_LOCALLAB_MASKHIGTHRESL_TOOLTIP;Limite dos tons claros acima do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações da Codificação Log.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
 TP_LOCALLAB_MASKHIGTHRESRETI_TOOLTIP;Limite dos tons claros acima do qual os parâmetros do Retinex (somente luminância) são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações do Retinex.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
-TP_LOCALLAB_MASKHIGTHRESS_TOOLTIP;Limite dos tons claros acima do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Sombras Realces.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
+TP_LOCALLAB_MASKHIGTHRESS_TOOLTIP;Limite dos tons claros acima do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Sombras/Realces.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
 TP_LOCALLAB_MASKHIGTHRESTM_TOOLTIP;Limite dos tons claros acima do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações do Mapeamento de Tom.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
 TP_LOCALLAB_MASKHIGTHRESVIB_TOOLTIP;Limite dos tons claros acima do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Vibração e Quente Frio.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
 TP_LOCALLAB_MASKHIGTHRESWAV_TOOLTIP;Limite dos tons claros acima do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Contraste local e Wavelet.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
@@ -3715,7 +3715,7 @@ TP_LOCALLAB_MASKLOWTHRESD_TOOLTIP;A redução de ruído aumenta progressivamente
 TP_LOCALLAB_MASKLOWTHRESE_TOOLTIP;Limite dos tons escuros abaixo do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de 'Amplitude Dinâmica e Exposição'.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
 TP_LOCALLAB_MASKLOWTHRESL_TOOLTIP;Limite dos tons escuros abaixo do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações da Codificação Log.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
 TP_LOCALLAB_MASKLOWTHRESRETI_TOOLTIP;Limite dos tons escuros abaixo do qual os parâmetros do Retinex (somente luminância) são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações do Retinex.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
-TP_LOCALLAB_MASKLOWTHRESS_TOOLTIP;Limite dos tons escuros abaixo do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Sombras Realces.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
+TP_LOCALLAB_MASKLOWTHRESS_TOOLTIP;Limite dos tons escuros abaixo do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Sombras/Realces.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
 TP_LOCALLAB_MASKLOWTHRESTM_TOOLTIP;Limite dos tons escuros abaixo do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações do Mapeamento de Tom.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
 TP_LOCALLAB_MASKLOWTHRESVIB_TOOLTIP;Limite dos tons escuros abaixo do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Vibração e Quente Frio.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
 TP_LOCALLAB_MASKLOWTHRESWAV_TOOLTIP;Limite dos tons escuros abaixo do qual os parâmetros são restaurados progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Contraste local e Wavelet.\n Você pode usar certas ferramentas em 'Máscara e Modificações' para alterar os níveis de cinza: 'Raio de suavização', Gama e Declive, 'Curva de contraste'.\n Use um 'seletor de cores com trava' na máscara para ver quais áreas serão afetadas. Defina 'Máscara de cor do fundo' = 0 em Configurações.
@@ -3725,7 +3725,7 @@ TP_LOCALLAB_MASKRECOTHRES;Limite de recuperação
 TP_LOCALLAB_MASKREEXP_TOOLTIP;Usado para modular o efeito das configurações de 'Amplitude Dinâmica e Exposição' com base nas informações de luminância da imagem contidas nas máscaras L(L) ou LC(H) (Máscara e Modificações).\n A máscara L(L) ou a máscara LC(H) precisa estar ativada para usar esta função.\n As áreas 'escuras' e 'claras' abaixo do limite escuro e acima do limite claro são restauradas progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de 'Amplitude Dinâmica e Exposição' \n Entre essas duas áreas, o valor total das configurações de 'Amplitude Dinâmica e Exposição' é aplicado.
 TP_LOCALLAB_MASKRELOG_TOOLTIP;Usado para modular o efeito das configurações da Codificação Log com base nas informações de luminância da imagem contidas nas máscaras L(L) ou LC(H) (Máscara e Modificações).\n A máscara L(L) ou a máscara LC(H) precisa estar ativada para usar esta função.\n As áreas 'escuras' e 'claras' abaixo do limite escuro e acima do limite claro são restauradas progressivamente aos valores originais, anteriores às modificações feitas pelas configurações da Codificação Log - pode ser usado para restaurar realces reconstruídos pela Propagação de cor \n Entre essas duas áreas, o valor total das configurações da Codificação Log é aplicado.
 TP_LOCALLAB_MASKRESCB_TOOLTIP;Usado para modular o efeito das configurações do CBDL (somente luminância) com base nas informações de luminância da imagem contidas nas máscaras L(L) ou LC(H) (Máscara e Modificações).\n A máscara L(L) ou a máscara LC(H) precisa estar ativada para usar esta função.\n As áreas 'escuras' e 'claras' abaixo do limite escuro e acima do limite claro são restauradas progressivamente aos valores originais, anteriores às modificações feitas pelas configurações do CBDL \n Entre essas duas áreas, o valor total das configurações do CBDL é aplicado.
-TP_LOCALLAB_MASKRESH_TOOLTIP;Usado para modular o efeito das configurações de Sombras Realces com base nas informações de luminância da imagem contidas nas máscaras L(L) ou LC(H) (Máscara e Modificações).\n A máscara L(L) ou a máscara LC(H) precisa estar ativada para usar esta função.\n As áreas 'escuras' e 'claras' abaixo do limite escuro e acima do limite claro são restauradas progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Sombras Realces \n Entre essas duas áreas, o valor total das configurações de Sombras Realces é aplicado.
+TP_LOCALLAB_MASKRESH_TOOLTIP;Usado para modular o efeito das configurações de Sombras/Realces com base nas informações de luminância da imagem contidas nas máscaras L(L) ou LC(H) (Máscara e Modificações).\n A máscara L(L) ou a máscara LC(H) precisa estar ativada para usar esta função.\n As áreas 'escuras' e 'claras' abaixo do limite escuro e acima do limite claro são restauradas progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Sombras/Realces \n Entre essas duas áreas, o valor total das configurações de Sombras/Realces é aplicado.
 TP_LOCALLAB_MASKRESRETI_TOOLTIP;Usado para modular o efeito das configurações do Retinex (somente luminância) com base nas informações de luminância da imagem contidas nas máscaras L(L) ou LC(H) (Máscara e Modificações).\n A máscara L(L) ou a máscara LC(H) precisa estar ativada para usar esta função.\n As áreas 'escuras' e 'claras' abaixo do limite escuro e acima do limite claro são restauradas progressivamente aos valores originais, anteriores às modificações feitas pelas configurações do Retinex \n Entre essas duas áreas, o valor total das configurações do Retinex é aplicado.
 TP_LOCALLAB_MASKRESTM_TOOLTIP;Usado para modular o efeito das configurações do Mapeamento de Tom com base nas informações de luminância da imagem contidas nas máscaras L(L) ou LC(H) (Máscara e Modificações).\n A máscara L(L) ou a máscara LC(H) precisa estar ativada para usar esta função.\n As áreas 'escuras' e 'claras' abaixo do limite escuro e acima do limite claro são restauradas progressivamente aos valores originais, anteriores às modificações feitas pelas configurações do Mapeamento de Tom \n Entre essas duas áreas, o valor total das configurações do Mapeamento de Tom é aplicado.
 TP_LOCALLAB_MASKRESVIB_TOOLTIP;Usado para modular o efeito das configurações de Vibração e Quente Frio com base nas informações de luminância da imagem contidas nas máscaras L(L) ou LC(H) (Máscara e Modificações).\n A máscara L(L) ou a máscara LC(H) precisa estar ativada para usar esta função.\n As áreas 'escuras' e 'claras' abaixo do limite escuro e acima do limite claro são restauradas progressivamente aos valores originais, anteriores às modificações feitas pelas configurações de Vibração e Quente Frio \n Entre essas duas áreas, o valor total das configurações de Vibração e Quente Frio é aplicado.
@@ -4766,7 +4766,7 @@ TP_WAVELET_TILESBIG;Mosaicos grandes
 TP_WAVELET_TILESFULL;Imagem cheia
 TP_WAVELET_TILESIZE;Método de mosaicos
 TP_WAVELET_TILES_TOOLTIP;O processamento da imagem cheia leva a uma melhor qualidade e é a opção recomendada, enquanto o uso de mosaicos é uma solução de retorno para usuários com pouca RAM. Consulte o RawPedia para requisitos de memória.
-TP_WAVELET_TMEDGS;Parada nas bordas
+TP_WAVELET_TMEDGS;Preservação de bordas
 TP_WAVELET_TMSCALE;Escala
 TP_WAVELET_TMSTRENGTH;Intensidade de compressão
 TP_WAVELET_TMSTRENGTH_TOOLTIP;Controla a intensidade do mapeamento de tom ou a compressão de contraste da imagem residual. Quando o valor for diferente de 0, os controles deslizantes Intensidade e Gama da ferramenta Mapeamento de Tom na guia Exposição ficarão esmaecidos.
